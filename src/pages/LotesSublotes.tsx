@@ -12,6 +12,7 @@ import { usePermisos } from '../hooks/permisos/usePermisos';
 import { disenoTerrenoApi } from '../api/disenoTerreno/disenoTerreno';
 import { mensajeError } from '../api/errores/errores';
 import { PERMISOS_TERRENO } from '../types/disenoTerreno/disenoTerreno';
+import PanelDetalleLote from '../components/lotes/PanelDetalleLote';
 
 const PALETA = ['#2d7a3e', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
 
@@ -124,7 +125,14 @@ const LotesSublotes = () => {
                                                     />
                                                 ))}
                                             {loteActivo && (loteActivo.vertices?.length ?? 0) >= 3 && (
-                                                <Poligono vertices={loteActivo.vertices} color={colorLote} opacidad={0.2} grosor={3} zIndex={2} />
+                                                <Poligono
+                                                    vertices={loteActivo.vertices}
+                                                    color={colorLote}
+                                                    opacidad={0.2}
+                                                    grosor={3}
+                                                    zIndex={2}
+                                                    onClick={() => setSubloteResaltado(null)}
+                                                />
                                             )}
                                             {hijos.filter((s) => (s.vertices?.length ?? 0) >= 3).map((s, i) => {
                                                 const resaltado = subloteResaltado === s.id;
@@ -277,6 +285,15 @@ const LotesSublotes = () => {
                                             </div>
                                         )}
                                     </Card>
+                                )}
+
+                                {loteActivo && (
+                                    <PanelDetalleLote
+                                        loteId={loteActivo.id}
+                                        nombreLote={loteActivo.nombre}
+                                        subLoteId={subloteActivo?.id ?? null}
+                                        nombreSublote={subloteActivo?.nombre}
+                                    />
                                 )}
                             </div>
                         )}
