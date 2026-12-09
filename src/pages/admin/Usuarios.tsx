@@ -29,9 +29,10 @@ const hace = (valor: string | null) => {
 };
 
 /** El diseño pinta el chip del rol de distinto color según cuál sea. */
-const COLOR_ROL: Record<string, 'danger' | 'primary' | 'success'> = {
-    Administrador: 'danger',
-    Instructor: 'primary',
+/** Un color por rol, el mismo del Perfil. */
+const COLOR_ROL: Record<string, 'violet' | 'sky' | 'success'> = {
+    Administrador: 'violet',
+    Instructor: 'sky',
     Aprendiz: 'success',
 };
 

@@ -1,5 +1,5 @@
 import { AlertTriangle, Radio, WifiOff } from 'lucide-react';
-import { Badge, Card, StatusBadge } from '../ui/AgroUI';
+import { Card, StatusBadge } from '../ui/AgroUI';
 import type { EstacionLote } from '../../hooks/sensores/useSensoresPorLote';
 import type { Sensor } from '../../types/sensor';
 import {
@@ -52,9 +52,9 @@ const Medida = ({ sensor }: { sensor: Sensor }) => {
         const luz = nivelLuz(sensor.valor ?? 0);
         return (
             <div className="flex items-center gap-2">
-                <Icono size={14} className={fuera ? 'text-[#F16C07]' : luz.color} />
+                <Icono size={14} className={fuera ? 'text-[#F16C07]' : 'text-yellow-500'} />
                 <div className="flex flex-1 items-center justify-between text-xs">
-                    <span className={`font-semibold ${luz.color}`}>{textoValor(sensor)}</span>
+                    <span className="font-semibold text-foreground">{textoValor(sensor)}</span>
                     <span className="text-muted-foreground">{luz.label}</span>
                 </div>
             </div>
@@ -106,7 +106,6 @@ export default function EstacionCard({ estacion, onClick }: Props) {
                             className={conAlerta ? 'text-red-600' : desconectada ? 'text-muted-foreground' : 'text-primary'}
                         />
                     </div>
-                    {conAlerta && <Badge color="danger">Alerta</Badge>}
                 </div>
                 <StatusBadge status={estacion.estado === 'conectada' ? 'connected' : estacion.estado === 'alerta' ? 'alert' : 'disconnected'} />
             </div>

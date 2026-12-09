@@ -35,6 +35,12 @@ const textoPlazo = (dias: number) => {
     return 'Vence en ' + dias + ' días';
 };
 
+// "14 de nov de 2026": la fecha real del plazo (el "vence en" ya va en Valor)
+const fechaLarga = (iso: string) => {
+    const [anio, mes, dia] = iso.slice(0, 10).split('-').map(Number);
+    return new Date(anio, mes - 1, dia).toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
+};
+
 // Solo las que siguen abiertas entran como alerta
 const ABIERTAS = ['Pendiente', 'En_progreso'];
 
@@ -82,7 +88,8 @@ export function useAlertas() {
         const sensor = sensores.find((s) => s.id === a.sensorId);
         const nombre = sensor?.nombreSensor ?? 'Sensor #' + a.sensorId;
         const desviacion = a.umbral ? Math.abs(a.valor - a.umbral) / Math.abs(a.umbral) : 0;
-        const severidad: SeveridadAlerta = desviacion > 0.2 ? 'high' : 'medium';
+        // Alta si se pasa mas del 20 %, baja si apenas roza el umbral (menos del 5 %)
+        const severidad: SeveridadAlerta = desviacion > 0.2 ? 'high' : desviacion < 0.05 ? 'low' : 'medium';
 
         // El diseño muestra la medida ("Temperatura", "Indice UV"), no el
         // 'min'/'max' que guarda la alerta: eso va en el umbral.
@@ -104,6 +111,8 @@ export function useAlertas() {
             medicion: medida,
             valor: num(a.valor) + unidad,
             umbral: lado + num(a.umbral) + unidad,
+            // Sin min/max en el dato, se deduce comparando valor y umbral
+            comparador: (tipo.startsWith('min') || (!tipo.startsWith('max') && a.valor < a.umbral) ? '<' : '>') as '<' | '>',
             estado: (a.estado ?? 'activa') === 'activa' ? 'Activa' : 'Normalizada',
         };
     });
@@ -121,6 +130,7 @@ export function useAlertas() {
         medicion: 'Stock',
         valor: num(i.stockDisponible) + ' ' + i.unidadUso,
         umbral: num(i.stockMinimo) + ' ' + i.unidadUso,
+        comparador: '<',
         estado: 'Activa',
     }));
 
@@ -133,20 +143,22 @@ export function useAlertas() {
             id: 'task-' + actividad.id,
             idOriginal: actividad.id,
             tipo: 'task' as const,
-            severidad: (dias < 0 ? 'high' : 'medium') as SeveridadAlerta,
+            // Vencida alta, hoy o manana media, y la de 2 o 3 dias baja
+            severidad: (dias < 0 ? 'high' : dias <= 1 ? 'medium' : 'low') as SeveridadAlerta,
             titulo: (dias < 0 ? 'Tarea vencida: ' : 'Tarea pendiente: ') + actividad.nombre,
             descripcion: actividad.tipo + ' · Lote ' + actividad.loteId,
-            fecha: textoPlazo(dias),
+            fecha: fechaLarga(actividad.fecha),
             origen: actividad.nombre,
             medicion: 'Plazo',
             valor: textoPlazo(dias),
             // El plazo no se compara contra un umbral numérico
             umbral: '',
+            dias,
             estado: 'Activa' as const,
         }));
 
     // Primero las activas y, dentro de cada grupo, las más graves
-    const PESO: Record<SeveridadAlerta, number> = { high: 0, medium: 1 };
+    const PESO: Record<SeveridadAlerta, number> = { high: 0, medium: 1, low: 2 };
     const alertas = [...alertasSensor, ...alertasStock, ...alertasTarea].sort(
         (a, b) =>
             Number(a.estado === 'Normalizada') - Number(b.estado === 'Normalizada') ||

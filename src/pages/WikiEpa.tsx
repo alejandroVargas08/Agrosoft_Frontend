@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertCircle, AlertTriangle, BookOpen, Bug, CheckCircle, ImageOff, Leaf } from 'lucide-react';
+import { AlertCircle, AlertTriangle, BookOpen, Bug, CheckCircle, ImageOff, Microscope, Sprout } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import { Badge, Btn, Card, EmptyState, PageHeader, SearchBar } from '../components/ui/AgroUI';
 import { FILTROS, useWikiEpa } from '../hooks/useWikiEpa';
@@ -43,9 +43,9 @@ const FotoEpa = ({ url, alt, className }: { url: string; alt: string; className:
 };
 
 const ICONO: Record<TipoEpa, typeof Bug> = {
-    ENFERMEDAD: Bug,
-    PLAGA: AlertTriangle,
-    ARVENSE: Leaf,
+    ENFERMEDAD: Microscope,
+    PLAGA: Bug,
+    ARVENSE: Sprout,
 };
 
 const COLOR_ICONO: Record<TipoEpa, string> = {
@@ -180,7 +180,7 @@ const WikiEpa = () => {
                                     <h3 className="font-semibold text-foreground mb-2">Cultivos susceptibles</h3>
                                     <div className="flex flex-wrap gap-1">
                                         {(seleccionada.cultivosSusceptibles ?? []).map((cultivo) => (
-                                            <Badge key={cultivo.id} color="warning">{cultivo.nombre}</Badge>
+                                            <Badge key={cultivo.id} color="success">{cultivo.nombre}</Badge>
                                         ))}
                                     </div>
                                 </Card>
@@ -298,7 +298,7 @@ const WikiEpa = () => {
                                     {(epa.cultivosSusceptibles ?? []).length > 0 && (
                                         <div className="mt-2 flex flex-wrap gap-1">
                                             {(epa.cultivosSusceptibles ?? []).slice(0, 2).map((cultivo) => (
-                                                <Badge key={cultivo.id} color="warning">{cultivo.nombre}</Badge>
+                                                <Badge key={cultivo.id} color="success">{cultivo.nombre}</Badge>
                                             ))}
                                             {(epa.cultivosSusceptibles ?? []).length > 2 && (
                                                 <span className="text-xs text-muted-foreground">

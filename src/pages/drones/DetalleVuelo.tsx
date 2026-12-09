@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-    AlertCircle, AlertTriangle, BarChart3, Bot, Check, CheckCircle, ChevronDown, ChevronUp, Cpu, Download, Droplets, Images, Info, Loader2, MapPin, Plane,
-    RotateCcw, Sparkles, Thermometer, Trash2,
+    AlertCircle, AlertTriangle, BarChart3, Bot, Check, CheckCircle, ChevronDown, ChevronUp, Cpu, Download, Droplets, HeartPulse, Images, Info, Leaf, Loader2, MapPin, Rainbow, RotateCcw, Sparkles, Thermometer, Trash2, Trees,
 } from 'lucide-react';
+import { IconoDron } from '../../components/drones/IconoDron';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import { Badge, Btn, Card, EmptyState, Input, Modal, PageHeader, Tab } from '../../components/ui/AgroUI';
 import { BarraDistribucion, EstadoVueloBadge, ImagenCaptura } from '../../components/drones/ComponentesDron';
@@ -191,7 +191,7 @@ const DetalleVuelo = () => {
             <DashboardLayout>
                 <div className="max-w-6xl mx-auto p-6">
                     <EmptyState
-                        icon={Plane}
+                        icon={IconoDron}
                         title="No se pudo abrir el vuelo"
                         description={mensajeError(vuelo.error, 'El vuelo no existe o no tienes acceso a él.')}
                         action={<Btn onClick={() => navigate('/drones/vuelos')}>Volver a vuelos</Btn>}
@@ -418,16 +418,26 @@ const DetalleVuelo = () => {
                         {!analisis.isLoading && resumen && ultimoCompletado && (
                             <>
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                    <div className="p-4 bg-primary/5 border border-primary/15 rounded-xl text-center">
-                                        <p className="text-3xl font-bold text-primary">{resumen.distribucionNdvi.SALUDABLE.toFixed(0)}%</p>
-                                        <p className="text-xs text-muted-foreground mt-0.5">Vegetación saludable</p>
-                                    </div>
+                                    {(() => {
+                                        // Verde si casi todo esta sano, naranja si es la mitad, rojo si es poco
+                                        const sano = resumen.distribucionNdvi.SALUDABLE;
+                                        const tono = sano >= 70 ? 'bg-emerald-100 text-emerald-700'
+                                            : sano >= 40 ? 'bg-[#FFF3E0] text-[#F16C07]' : 'bg-red-100 text-red-700';
+                                        return (
+                                            <div className="p-4 bg-card border border-border rounded-xl text-center">
+                                                <div className={`mx-auto mb-1.5 w-9 h-9 rounded-lg flex items-center justify-center ${tono}`}><HeartPulse size={18} /></div>
+                                                <p className={`text-3xl font-bold ${tono.split(' ')[1]}`}>{sano.toFixed(0)}%</p>
+                                                <p className="text-xs text-muted-foreground mt-0.5">Vegetación saludable</p>
+                                            </div>
+                                        );
+                                    })()}
                                     {[
-                                        { label: 'NDVI prom.', val: resumen.ndvi ? resumen.ndvi.promedio.toFixed(2) : '—' },
-                                        { label: 'NDRE prom.', val: resumen.ndre ? resumen.ndre.promedio.toFixed(2) : '—' },
-                                        { label: 'Cobertura', val: resumen.cobertura ? `${resumen.cobertura.VEGETACION.toFixed(0)}%` : '—' },
+                                        { label: 'NDVI prom.', val: resumen.ndvi ? resumen.ndvi.promedio.toFixed(2) : '—', icono: Leaf, tono: 'bg-emerald-100 text-emerald-700' },
+                                        { label: 'NDRE prom.', val: resumen.ndre ? resumen.ndre.promedio.toFixed(2) : '—', icono: Rainbow, tono: 'bg-teal-100 text-teal-700' },
+                                        { label: 'Cobertura', val: resumen.cobertura ? `${resumen.cobertura.VEGETACION.toFixed(0)}%` : '—', icono: Trees, tono: 'bg-sky-100 text-sky-700' },
                                     ].map((dato) => (
-                                        <div key={dato.label} className="p-4 bg-muted rounded-xl text-center">
+                                        <div key={dato.label} className="p-4 bg-card border border-border rounded-xl text-center">
+                                            <div className={`mx-auto mb-1.5 w-9 h-9 rounded-lg flex items-center justify-center ${dato.tono}`}><dato.icono size={18} /></div>
                                             <p className="text-2xl font-bold text-foreground">{dato.val}</p>
                                             <p className="text-xs text-muted-foreground mt-0.5">{dato.label}</p>
                                         </div>
@@ -534,7 +544,7 @@ const DetalleVuelo = () => {
                         <p className="text-sm text-muted-foreground">Vuelos anteriores en el mismo lote.</p>
                         {vuelosDelLote.isLoading && <div className="h-16 rounded-xl bg-muted animate-pulse" />}
                         {!vuelosDelLote.isLoading && otrosVuelos.length === 0 && (
-                            <EmptyState icon={Plane} title="Sin otros vuelos" description="Este es el único vuelo registrado en el lote." />
+                            <EmptyState icon={IconoDron} title="Sin otros vuelos" description="Este es el único vuelo registrado en el lote." />
                         )}
                         {otrosVuelos.map((v) => {
                             const salud = v.ultimoAnalisis?.estado === 'COMPLETADO' ? v.ultimoAnalisis.saludablePct : null;

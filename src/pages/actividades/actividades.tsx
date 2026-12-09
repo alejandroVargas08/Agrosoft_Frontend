@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ClipboardList, Package, Plus, UserCheck } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Btn, EmptyState, Input, Modal, PageHeader, Select, Textarea } from '../../components/ui/AgroUI';
+import { BarraProgreso, Btn, EmptyState, Input, Modal, PageHeader, Select, Textarea } from '../../components/ui/AgroUI';
 import ModalProductos from '../../components/actividadDetalle/ModalProductos';
 import { useActividadInsumoReserva } from '../../hooks/Actividades/useActividadInsumoReserva';
 import { actividadInsumoReservaApi } from '../../api/actividades/actividadInsumoReserva';
@@ -13,16 +13,18 @@ import { useActividadForm } from '../../hooks/Actividades/useActividadForm';
 import { useAsignarAprendices } from '../../hooks/Actividades/useAsignarAprendices';
 import { usePermisos } from '../../hooks/permisos/usePermisos';
 import { useMisTareas } from '../../hooks/instructor/useMisTareas';
+import { iconoActividad } from '../../components/cultivos/iconoActividad';
+import { fechaCorta } from '../../utils/fechaCorta';
 
 const FILTROS = ['Todas', 'Pendiente', 'En progreso', 'Finalizada'];
 
 // El chip del estado, con los colores del sistema.
 // El backend guarda "Completada"; se deja "Finalizada" por si llega así.
 const ESTILO_ESTADO: Record<string, string> = {
-    Completada: 'bg-chip-bg text-chip-fg',
-    Finalizada: 'bg-chip-bg text-chip-fg',
+    Completada: 'bg-emerald-100 text-emerald-700',
+    Finalizada: 'bg-emerald-100 text-emerald-700',
     En_progreso: 'bg-[#FFF3E0] text-[#F16C07]',
-    Pendiente: 'bg-red-100 text-red-700',
+    Pendiente: 'bg-[#FFFAD1] text-[#E6B800]',
 };
 
 // El diseño muestra "Finalizada" donde el backend dice "Completada"
@@ -254,9 +256,15 @@ const Actividades = () => {
                                     className="cursor-pointer rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-md"
                                 >
                                     <div className="mb-2 flex items-start justify-between gap-2">
-                                        <p className="text-[15px] font-semibold leading-tight text-foreground">
-                                            {actividad.tipo}{actividad.subtipo ? ' — ' + actividad.subtipo : ''}
-                                        </p>
+                                        <div className="flex min-w-0 items-center gap-2">
+                                            {(() => {
+                                                const { icono: Icono, tono } = iconoActividad(actividad.tipo + ' ' + (actividad.subtipo ?? ''));
+                                                return <span className={`shrink-0 rounded-lg p-1.5 ${tono}`}><Icono size={16} /></span>;
+                                            })()}
+                                            <p className="text-[15px] font-semibold leading-tight text-foreground">
+                                                {actividad.tipo}{actividad.subtipo ? ' — ' + actividad.subtipo : ''}
+                                            </p>
+                                        </div>
                                         <span
                                             onClick={(e) => {
                                                 e.stopPropagation();
@@ -296,17 +304,12 @@ const Actividades = () => {
                                                     {p.aprobadas} de {p.total} aprobadas
                                                 </span>
                                             </div>
-                                            <div className="h-1.5 w-full rounded-full bg-muted">
-                                                <div
-                                                    className="h-1.5 rounded-full bg-primary transition-all"
-                                                    style={{ width: p.porcentaje + '%' }}
-                                                />
-                                            </div>
+                                            <BarraProgreso porcentaje={p.porcentaje} />
                                         </div>
                                     )}
 
                                     <div className="flex items-center justify-between border-t border-border pt-2">
-                                        <p className="text-xs text-muted-foreground">{actividad.fecha}</p>
+                                        <p className="text-xs text-muted-foreground">{fechaCorta(actividad.fecha)}</p>
                                         <div className="flex items-center gap-2">
                                             {asignacion.puedeAsignar ? (
                                                 <button

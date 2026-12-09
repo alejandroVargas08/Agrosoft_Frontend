@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-    Activity, Award, BookOpen, Calendar, CheckCircle, GraduationCap, Hash,
+    Activity, AlertCircle, Award, BookOpen, Calendar, CheckCircle, Clock, GraduationCap, Hash,
     Mail, MapPin, Pencil, Phone,
 } from 'lucide-react';
+import { useMisTareas } from '../hooks/instructor/useMisTareas';
+import { useMisNovedades } from '../hooks/novedades/useMisNovedades';
 import logoAgrosoft from '../assets/img/logo-agrosoft.png';
 import { usePerfil } from '../hooks/usePerfil';
 import DashboardLayout from '../components/layout/DashboardLayout';
@@ -23,7 +25,7 @@ const Dato = ({ icono: Icono, etiqueta, valor }: {
     icono: typeof Mail; etiqueta: string; valor: ReactNode;
 }) => (
     <div className="flex items-center gap-3 border-b border-border py-2 last:border-0">
-        <Icono size={14} className="shrink-0 text-muted-foreground" />
+        <span className="shrink-0 rounded-lg bg-primary/10 p-1.5 text-primary"><Icono size={14} /></span>
         <div className="min-w-0">
             <p className="text-xs text-muted-foreground">{etiqueta}</p>
             {typeof valor === 'string'
@@ -32,6 +34,37 @@ const Dato = ({ icono: Icono, etiqueta, valor }: {
         </div>
     </div>
 );
+
+/** Mismo color de rol que la lista de Usuarios. */
+const COLOR_ROL: Record<string, 'violet' | 'sky' | 'success'> = {
+    Administrador: 'violet',
+    Instructor: 'sky',
+    Aprendiz: 'success',
+};
+
+/** El resumen del aprendiz, con los colores del Inicio. Va aparte por los hooks. */
+const ResumenAprendiz = () => {
+    const { todas, conteos } = useMisTareas();
+    const { novedades } = useMisNovedades();
+    const horas = todas.reduce((suma, t) => suma + (t.asignacion.horasTrabajadas ?? 0), 0);
+    const filas = [
+        { icono: CheckCircle, etiqueta: 'Tareas aprobadas', valor: conteos.Aprobadas, tono: 'bg-emerald-100 text-emerald-700' },
+        { icono: Clock, etiqueta: 'Horas acumuladas', valor: horas + 'h', tono: 'bg-violet-100 text-violet-700' },
+        { icono: AlertCircle, etiqueta: 'Novedades reportadas', valor: novedades.length, tono: 'bg-amber-100 text-amber-700' },
+    ];
+    return (
+        <Card>
+            <h3 className="mb-2 font-semibold text-foreground">Mi resumen</h3>
+            {filas.map(({ icono: Icono, etiqueta, valor, tono }) => (
+                <div key={etiqueta} className="flex items-center gap-3 border-b border-border py-2.5 last:border-0">
+                    <span className={`rounded-lg p-2 ${tono}`}><Icono size={16} /></span>
+                    <p className="flex-1 text-sm text-muted-foreground">{etiqueta}</p>
+                    <p className="text-lg font-bold text-foreground">{valor}</p>
+                </div>
+            ))}
+        </Card>
+    );
+};
 
 export default function Perfil() {
     const navigate = useNavigate();
@@ -70,7 +103,7 @@ export default function Perfil() {
                     </div>
                     <h2 className="font-bold text-foreground">{nombreCompleto}</h2>
                     <p className="text-sm text-muted-foreground break-words">{correo || 'Correo no registrado'}</p>
-                    <div className="mt-2"><Badge color="primary">{rol || 'Usuario'}</Badge></div>
+                    <div className="mt-2"><Badge color={COLOR_ROL[rol ?? ''] ?? 'primary'}>{rol || 'Usuario'}</Badge></div>
                     {correoVerificado && (
                         <div className="mt-2 flex items-center justify-center gap-1 text-xs text-emerald-600">
                             <CheckCircle size={12} />Correo verificado
@@ -78,10 +111,9 @@ export default function Perfil() {
                     )}
                 </Card>
 
-                {/* El Figma deja este espacio vacio, pero con dos tarjetas a la
-                    derecha queda un hueco grande: va el logo para cerrarlo.
-                    En movil las tarjetas se apilan y no sobra nada, asi que
-                    alli no se muestra. */}
+                {/* El aprendiz ve su resumen; los demas roles, el logo para
+                    cerrar el hueco (en movil no se muestra). */}
+                    {rol === 'Aprendiz' ? <ResumenAprendiz /> : (
                     <div className="hidden flex-1 flex-col items-center justify-center gap-3 py-6 opacity-40 lg:flex">
                         <img src={logoAgrosoft} alt="" className="w-full max-w-[220px] rounded-3xl object-cover" />
                         <div className="text-center">
@@ -89,6 +121,7 @@ export default function Perfil() {
                             <p className="text-sm uppercase tracking-widest text-muted-foreground">SENA</p>
                         </div>
                     </div>
+                    )}
                 </div>
 
                 <div className="lg:col-span-2 space-y-4">

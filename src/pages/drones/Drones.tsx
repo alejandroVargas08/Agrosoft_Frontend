@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Edit2, Plane, Plus, Power, Trash2 } from 'lucide-react';
+import { Edit2, Plus, Power, Trash2 } from 'lucide-react';
+import { IconoDron } from '../../components/drones/IconoDron';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Badge, Btn, Card, EmptyState, Input, Modal, PageHeader, StatusBadge } from '../../components/ui/AgroUI';
+import { Badge, Btn, Card, EmptyState, Input, Modal, PageHeader } from '../../components/ui/AgroUI';
 import { dronesApi, vuelosApi } from '../../api/drones/drones';
 import { mensajeError } from '../../api/errores/errores';
 import { usePermisos } from '../../hooks/permisos/usePermisos';
@@ -109,7 +110,7 @@ const Drones = () => {
                     subtitle="Gestión de drones de inspección"
                     action={
                         <div className="flex gap-2">
-                            <Btn variant="outline" onClick={() => navigate('/drones/vuelos')}><Plane size={16} />Vuelos</Btn>
+                            <Btn variant="outline" onClick={() => navigate('/drones/vuelos')}><IconoDron size={16} />Vuelos</Btn>
                             {puedeGestionar && <Btn onClick={abrirNuevo}><Plus size={16} />Registrar dron</Btn>}
                         </div>
                     }
@@ -136,7 +137,7 @@ const Drones = () => {
 
                 {!drones.isLoading && !drones.error && lista.length === 0 && (
                     <EmptyState
-                        icon={Plane}
+                        icon={IconoDron}
                         title="Sin drones registrados"
                         description="Registra tu primer dron para analizar tus lotes desde el aire."
                         action={puedeGestionar ? <Btn onClick={abrirNuevo}><Plus size={16} />Registrar dron</Btn> : undefined}
@@ -150,13 +151,13 @@ const Drones = () => {
                             <Card key={dron.id} className={dron.activo ? '' : 'opacity-70'}>
                                 <div className="flex items-start justify-between mb-3">
                                     <div className="flex items-center gap-2">
-                                        <div className="p-2 bg-icon-bg rounded-lg"><Plane size={20} className="text-primary" /></div>
+                                        <div className="p-2 bg-sky-100 rounded-lg"><IconoDron size={20} className="text-sky-700" /></div>
                                         <div className="flex gap-1 flex-wrap">
                                             <Badge color={dron.tipoCamara === 'MULTIESPECTRAL' ? 'info' : 'muted'}>{dron.tipoCamara === 'MULTIESPECTRAL' ? 'Multiespectral' : 'RGB'}</Badge>
-                                            {dron.tieneRtk && <Badge color="primary">RTK</Badge>}
+                                            {dron.tieneRtk && <Badge color="success">RTK</Badge>}
                                         </div>
                                     </div>
-                                    <StatusBadge status={dron.activo ? 'activo' : 'inactivo'} />
+                                    <Badge color={dron.activo ? 'success' : 'muted'}>{dron.activo ? 'Activo' : 'Inactivo'}</Badge>
                                 </div>
                                 <p className="font-semibold text-foreground mb-0.5">{dron.nombre}</p>
                                 <p className="text-xs text-muted-foreground mb-1">{dron.modelo}</p>

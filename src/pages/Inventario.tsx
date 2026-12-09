@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-    Plus, AlertCircle, FlaskConical, Wrench, Warehouse, MapPin,
+    Plus, AlertCircle, FlaskConical, Warehouse, MapPin,
     ArrowUp, ArrowDown, Minus, Truck,
 } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
@@ -10,6 +10,7 @@ import {
 import { useInventario } from '../hooks/useInventario';
 import { usePermisos } from '../hooks/permisos/usePermisos';
 import FormularioInsumo from '../components/inventario/FormularioInsumo';
+import { iconoInsumo } from '../components/inventario/iconoInsumo';
 import { toast } from 'sonner';
 import type { TipoMovimiento } from '../types/inventario';
 
@@ -89,11 +90,16 @@ const Inventario = () => {
                                     <Card key={item.id} className={esBajo ? 'border-red-200 bg-red-50/30' : ''}>
                                         <div className="flex items-start justify-between mb-2">
                                             <div className="flex items-center gap-3">
-                                                <div className={`p-2 rounded-lg ${item.tipoInsumo === 'herramienta' ? 'bg-[#FFF3E0]' : 'bg-icon-bg'}`}>
-                                                    {item.tipoInsumo === 'herramienta'
-                                                        ? <Wrench size={18} className="text-[#F16C07]" />
-                                                        : <FlaskConical size={18} className="text-primary" />}
-                                                </div>
+                                                {(() => {
+                                                    const { icono: Icono, color } = iconoInsumo(
+                                                        item.nombre, nombreCategoria(item.categoriaId) ?? '', item.tipoInsumo === 'herramienta',
+                                                    );
+                                                    return (
+                                                        <div className={`p-2 rounded-lg ${color}`}>
+                                                            <Icono size={18} />
+                                                        </div>
+                                                    );
+                                                })()}
                                                 <div>
                                                     <p className="font-semibold text-foreground">{item.nombre}</p>
                                                     <p className="text-xs text-muted-foreground">
@@ -156,7 +162,7 @@ const Inventario = () => {
                         {almacenes.map((w) => (
                             <Card key={w.id}>
                                 <div className="flex items-center gap-3 mb-3">
-                                    <div className="p-2 bg-icon-bg rounded-lg"><Warehouse size={18} className="text-primary" /></div>
+                                    <div className="p-2 bg-sky-100 rounded-lg"><Warehouse size={18} className="text-sky-700" /></div>
                                     <div>
                                         <p className="font-semibold text-foreground">{w.nombre}</p>
                                         {w.ubicacion && (

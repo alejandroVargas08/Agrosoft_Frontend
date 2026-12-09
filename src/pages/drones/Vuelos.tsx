@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plane, Plus, Upload } from 'lucide-react';
+import { Plus, Upload } from 'lucide-react';
+import { IconoDron } from '../../components/drones/IconoDron';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import { Btn, EmptyState, Input, Modal, PageHeader, SearchBar, Select, Textarea } from '../../components/ui/AgroUI';
 import { EstadoVueloBadge } from '../../components/drones/ComponentesDron';
@@ -182,7 +183,7 @@ const Vuelos = () => {
 
                 {!vuelos.isLoading && !vuelos.error && lista.length === 0 && (
                     <EmptyState
-                        icon={Plane}
+                        icon={IconoDron}
                         title={(vuelos.data ?? []).length === 0 ? 'Sin vuelos registrados' : 'Ningún vuelo coincide'}
                         description={
                             (vuelos.data ?? []).length === 0

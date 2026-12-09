@@ -3,7 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Package, Search, X } from 'lucide-react';
 import { categoriasApi, insumosApi } from '../../api/inventario';
 import { Btn } from '../ui/AgroUI';
-import type { Insumo } from '../../types/inventario';
+import type { Insumo } from '../../types/inventario';
+import { iconoInsumo } from '../inventario/iconoInsumo';
 
 interface Props {
     abierto: boolean;
@@ -139,9 +140,13 @@ export default function ModalProductos({ abierto, onCerrar, yaReservados, onConf
                                         elegido ? 'border-primary bg-primary/5' : 'border-border bg-card'
                                     } ${sinStock ? 'pointer-events-none opacity-50' : ''}`}
                                 >
-                                    <div className="shrink-0 rounded-lg bg-icon-bg p-2">
-                                        <Package size={16} className="text-primary" />
-                                    </div>
+                                    {(() => {
+                                        // El mismo icono del insumo que en Inventario
+                                        const { icono: Icono, color } = iconoInsumo(
+                                            insumo.nombre, nombreCategoria(insumo.categoriaId), insumo.tipoInsumo === 'herramienta',
+                                        );
+                                        return <div className={`shrink-0 rounded-lg p-2 ${color}`}><Icono size={16} /></div>;
+                                    })()}
 
                                     <div className="min-w-0 flex-1">
                                         <div className="mb-0.5 flex flex-wrap items-center gap-1.5">

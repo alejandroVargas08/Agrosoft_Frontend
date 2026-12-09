@@ -1,10 +1,11 @@
 // Componentes compartidos del diseño AgroSoft (Figma Make).
 // Se usan en todas las pantallas para que se vean igual al diseño.
-import type { ElementType, ReactNode } from 'react';
-import { ChevronLeft, Search, X, Leaf } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { Check, ChevronDown, ChevronLeft, Search, X, Leaf } from 'lucide-react';
 
 // ─── Badge ──────────────────────────────────────────────────────────────────
-type BadgeColor = 'primary' | 'secondary' | 'success' | 'vivid' | 'progress' | 'warning' | 'danger' | 'info' | 'muted';
+type BadgeColor = 'primary' | 'secondary' | 'success' | 'vivid' | 'progress' | 'warning' | 'danger' | 'info' | 'muted' | 'yellow' | 'sky' | 'violet';
 
 const BADGE_COLORS: Record<BadgeColor, string> = {
     primary: 'bg-chip-bg text-chip-fg',
@@ -15,6 +16,9 @@ const BADGE_COLORS: Record<BadgeColor, string> = {
     warning: 'bg-[#FFF3E0] text-[#F16C07]',
     danger: 'bg-red-100 text-red-700',
     info: 'bg-blue-100 text-blue-700',
+    yellow: 'bg-[#FFFAD1] text-[#E6B800]',
+    sky: 'bg-sky-100 text-sky-700',
+    violet: 'bg-violet-100 text-violet-700',
     muted: 'bg-muted text-muted-foreground',
 };
 
@@ -27,10 +31,10 @@ export const Badge = ({ children, color = 'primary' }: { children: ReactNode; co
 // ─── StatusBadge: traduce un estado a color + texto ──────────────────────────
 const STATUS_MAP: Record<string, [BadgeColor, string]> = {
     // Estados del backend (espanol)
-    activo: ['vivid', 'Activo'],
+    activo: ['success', 'Activo'],
     inactivo: ['muted', 'Inactivo'],
     en_preparacion: ['progress', 'En preparación'],
-    finalizado: ['vivid', 'Finalizado'],
+    finalizado: ['muted', 'Finalizado'],
     cancelado: ['danger', 'Cancelado'],
     pagada: ['vivid', 'Pagada'],
     anulada: ['danger', 'Anulada'],
@@ -39,24 +43,24 @@ const STATUS_MAP: Record<string, [BadgeColor, string]> = {
     suspendido: ['danger', 'Suspendido'],
     rechazado: ['danger', 'Rechazado'],
     // Estados del diseno
-    active: ['vivid', 'Activo'], inactive: ['muted', 'Inactivo'],
-    finished: ['vivid', 'Finalizado'],
+    active: ['success', 'Activo'], inactive: ['muted', 'Inactivo'],
+    finished: ['muted', 'Finalizado'],
     open: ['danger', 'Abierta'], in_treatment: ['progress', 'En tratamiento'],
     resolved: ['vivid', 'Resuelta'],
     pending: ['danger', 'Pendiente'], in_progress: ['progress', 'En progreso'],
-    completed: ['vivid', 'Completada'], scheduled: ['info', 'Programado'],
+    completed: ['success', 'Completada'], scheduled: ['info', 'Programado'],
     applied: ['vivid', 'Aplicado'],
     paid: ['vivid', 'Pagada'], cancelled: ['danger', 'Anulada'],
     online: ['vivid', 'En línea'], offline: ['danger', 'Desconectado'],
     upcoming: ['info', 'Próximo'],
     A: ['vivid', 'Calidad A'], B: ['progress', 'Calidad B'], C: ['danger', 'Calidad C'],
-    low: ['vivid', 'Baja'], medium: ['progress', 'Media'], high: ['danger', 'Alta'],
+    low: ['yellow', 'Baja'], medium: ['progress', 'Media'], high: ['danger', 'Alta'],
     plot: ['primary', 'Lote'], subplot: ['info', 'Sublote'],
-    assigned: ['info', 'Asignada'], delivered: ['progress', 'Entregada'],
-    approved: ['vivid', 'Aprobada'], returned: ['danger', 'Devuelta'],
+    assigned: ['yellow', 'Asignada'], delivered: ['progress', 'Entregada'],
+    approved: ['success', 'Aprobada'], returned: ['danger', 'Devuelta'],
     overdue: ['danger', 'Vencida'],
     pending_approval: ['progress', 'Pendiente de aprobación'],
-    connected: ['vivid', 'Conectada'], disconnected: ['muted', 'Desconectada'],
+    connected: ['success', 'Conectada'], disconnected: ['muted', 'Desconectada'],
     alert: ['danger', 'Con alerta'], registered: ['info', 'Registrado'],
     with_images: ['progress', 'Con imágenes'],
     analyzing: ['progress', 'Analizando'], analyzed: ['vivid', 'Analizado'],
@@ -67,20 +71,20 @@ const STATUS_MAP: Record<string, [BadgeColor, string]> = {
     ANALIZANDO: ['progress', 'Analizando'],
     ANALIZADO: ['vivid', 'Analizado'],
     ERROR: ['danger', 'Error'],
-    attended: ['vivid', 'Atendida'], discarded: ['muted', 'Descartada'],
+    attended: ['success', 'Atendida'], discarded: ['muted', 'Descartada'],
     // Asignaciones de actividades (el backend las guarda en mayuscula)
-    ASIGNADA: ['info', 'Asignada'],
+    ASIGNADA: ['yellow', 'Asignada'],
     EN_PROGRESO: ['progress', 'En progreso'],
     ENTREGADA: ['progress', 'Entregada'],
-    APROBADA: ['vivid', 'Aprobada'],
+    APROBADA: ['success', 'Aprobada'],
     DEVUELTA: ['danger', 'Devuelta'],
     // Actividades (el backend las guarda capitalizadas y con guion bajo)
-    Pendiente: ['danger', 'Pendiente'],
+    Pendiente: ['yellow', 'Pendiente'],
     En_progreso: ['progress', 'En progreso'],
-    Completada: ['vivid', 'Completada'],
+    Completada: ['success', 'Completada'],
     // Novedades
-    pendiente: ['danger', 'Pendiente'],
-    atendida: ['vivid', 'Atendida'],
+    pendiente: ['yellow', 'Pendiente'],
+    atendida: ['success', 'Atendida'],
     descartada: ['muted', 'Descartada'],
 };
 
@@ -154,6 +158,11 @@ const STAT_COLORS = {
     emerald: 'bg-emerald-100 text-emerald-700',
     red: 'bg-red-100 text-red-700',
     blue: 'bg-blue-100 text-blue-700',
+    violet: 'bg-violet-100 text-violet-700',
+    sky: 'bg-sky-100 text-sky-700',
+    orange: 'bg-[#FFF3E0] text-[#F16C07]',
+    yellow: 'bg-[#FFF0A0] text-[#E6B800]',
+    gray: 'bg-gray-100 text-gray-500',
 };
 
 interface StatCardProps {
@@ -331,18 +340,122 @@ interface SelectProps {
     className?: string;
 }
 
-export const Select = ({ label, value, onChange, options, className = '' }: SelectProps) => (
-    <div className={`flex flex-col gap-1 ${className}`}>
-        {label && <label className="text-sm font-semibold text-foreground">{label}</label>}
-        <select value={value} onChange={(e) => onChange(e.target.value)} className={FIELD_CLASS}>
-            {options.map((o) => {
-                const val = typeof o === 'string' ? o : o.value;
-                const text = typeof o === 'string' ? o : o.label;
-                return <option key={val} value={val}>{text}</option>;
-            })}
-        </select>
-    </div>
-);
+/**
+ * Lista desplegable propia, redondeada como el resto del diseño. La nativa
+ * del navegador sale cuadrada y con el azul del sistema, y no se puede pintar.
+ * La lista va en un portal con posicion fija para que no la recorte un modal,
+ * y siempre abre hacia abajo.
+ */
+export const Select = ({ label, value, onChange, options, className = '' }: SelectProps) => {
+    const [abierto, setAbierto] = useState(false);
+    const [resaltado, setResaltado] = useState(-1);
+    const [posicion, setPosicion] = useState<{ top: number; left: number; width: number; alto: number }>();
+    const boton = useRef<HTMLButtonElement>(null);
+    const lista = useRef<HTMLUListElement>(null);
+
+    const opciones = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o));
+    const elegida = opciones.find((o) => o.value === value);
+
+    const ubicar = () => {
+        const r = boton.current?.getBoundingClientRect();
+        if (!r) return;
+        // Siempre abre hacia abajo; si queda poco espacio, la lista se acorta y se desplaza
+        const alto = Math.max(120, Math.min(240, window.innerHeight - r.bottom - 12));
+        setPosicion({ top: r.bottom + 4, left: r.left, width: r.width, alto });
+    };
+
+    useLayoutEffect(() => {
+        if (abierto) ubicar();
+    }, [abierto]);
+
+    useEffect(() => {
+        if (!abierto) return;
+        const fuera = (e: MouseEvent) => {
+            const t = e.target as Node;
+            if (!boton.current?.contains(t) && !lista.current?.contains(t)) setAbierto(false);
+        };
+        document.addEventListener('mousedown', fuera);
+        window.addEventListener('resize', ubicar);
+        window.addEventListener('scroll', ubicar, true);
+        return () => {
+            document.removeEventListener('mousedown', fuera);
+            window.removeEventListener('resize', ubicar);
+            window.removeEventListener('scroll', ubicar, true);
+        };
+    }, [abierto]);
+
+    const elegir = (v: string) => {
+        onChange(v);
+        setAbierto(false);
+        boton.current?.focus();
+    };
+
+    const teclado = (e: React.KeyboardEvent) => {
+        if (e.key === 'Escape') { setAbierto(false); return; }
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!abierto) { setAbierto(true); setResaltado(Math.max(0, opciones.findIndex((o) => o.value === value))); return; }
+            const paso = e.key === 'ArrowDown' ? 1 : -1;
+            setResaltado((i) => (i + paso + opciones.length) % opciones.length);
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && abierto && resaltado >= 0) {
+            e.preventDefault();
+            elegir(opciones[resaltado].value);
+        }
+    };
+
+    return (
+        <div className={`flex flex-col gap-1 ${className}`}>
+            {label && <label className="text-sm font-semibold text-foreground">{label}</label>}
+            <button
+                ref={boton}
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={abierto}
+                onClick={() => { setAbierto((a) => !a); setResaltado(opciones.findIndex((o) => o.value === value)); }}
+                onKeyDown={teclado}
+                className={`${FIELD_CLASS} flex items-center justify-between gap-2 text-left ${abierto ? 'border-primary ring-2 ring-primary/30' : ''}`}
+            >
+                <span className={`truncate ${elegida ? '' : 'text-muted-foreground'}`}>{elegida?.label ?? 'Seleccionar...'}</span>
+                <ChevronDown size={16} className={`shrink-0 text-muted-foreground transition-transform ${abierto ? 'rotate-180' : ''}`} />
+            </button>
+
+            {abierto && posicion && createPortal(
+                <ul
+                    ref={lista}
+                    role="listbox"
+                    style={{
+                        position: 'fixed', left: posicion.left, width: posicion.width,
+                        top: posicion.top, maxHeight: posicion.alto,
+                    }}
+                    className="z-[60] overflow-y-auto rounded-xl border border-border bg-white p-1 shadow-lg"
+                >
+                    {opciones.map((o, i) => {
+                        const activa = o.value === value;
+                        return (
+                            <li
+                                key={o.value}
+                                role="option"
+                                aria-selected={activa}
+                                onMouseEnter={() => setResaltado(i)}
+                                onMouseDown={(e) => e.preventDefault()}
+                                onClick={() => elegir(o.value)}
+                                className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
+                                    activa ? 'bg-primary/10 font-semibold text-primary'
+                                        : i === resaltado ? 'bg-muted text-foreground' : 'text-foreground'
+                                }`}
+                            >
+                                <span className="truncate">{o.label}</span>
+                                {activa && <Check size={14} className="shrink-0" />}
+                            </li>
+                        );
+                    })}
+                </ul>,
+                document.body,
+            )}
+        </div>
+    );
+};
 
 interface TextareaProps {
     label?: string;
@@ -371,3 +484,31 @@ export const Textarea = ({ label, value, onChange, placeholder = '', rows = 3, r
         />
     </div>
 );
+
+/**
+ * Barra de progreso con movimiento: al aparecer se llena desde cero hasta su
+ * valor, y si cambia avanza suave. Mientras no esta completa lleva franjas que
+ * se mueven; al llegar al 100 % se queda quieta y verde.
+ */
+export const BarraProgreso = ({ porcentaje, className = '' }: { porcentaje: number; className?: string }) => {
+    const [ancho, setAncho] = useState(0);
+    useEffect(() => {
+        // Un cuadro despues de montar, para que el navegador anime desde 0
+        const t = requestAnimationFrame(() => setAncho(Math.max(0, Math.min(100, porcentaje))));
+        return () => cancelAnimationFrame(t);
+    }, [porcentaje]);
+    const completa = porcentaje >= 100;
+    return (
+        <div
+            role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(porcentaje)}
+            className={`h-1.5 w-full overflow-hidden rounded-full bg-muted ${className}`}
+        >
+            <div
+                className={`h-full rounded-full transition-[width] duration-1000 ease-out ${
+                    completa ? 'bg-primary' : 'bg-primary/90 barra-en-curso'
+                }`}
+                style={{ width: ancho + '%' }}
+            />
+        </div>
+    );
+};

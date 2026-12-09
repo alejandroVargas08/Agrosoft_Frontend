@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AlertCircle, Leaf, Package, Plus, Wrench } from 'lucide-react';
+import { AlertCircle, MessageCircle, Package, Plus, Sprout, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import { Btn, Card, EmptyState, Modal, PageHeader, Select, StatusBadge, Textarea } from '../../components/ui/AgroUI';
@@ -8,17 +8,20 @@ import { useMisNovedades } from '../../hooks/novedades/useMisNovedades';
 import type { TipoNovedad, UrgenciaNovedad } from '../../types/novedades';
 
 // El diseño muestra cada tipo con una descripción secundaria debajo
-const TIPOS: { valor: TipoNovedad; etiqueta: string; descripcion: string; icono: typeof Package }[] = [
-    { valor: 'insumo_bajo', etiqueta: 'Insumo por acabarse', descripcion: 'Producto próximo a agotarse', icono: Package },
-    { valor: 'herramienta_danada', etiqueta: 'Herramienta dañada', descripcion: 'Equipo dañado o perdido', icono: Wrench },
-    { valor: 'problema_cultivo', etiqueta: 'Problema en el cultivo', descripcion: 'Enfermedad, plaga u otro', icono: Leaf },
-    { valor: 'otro', etiqueta: 'Otro', descripcion: 'Cualquier otra novedad', icono: AlertCircle },
+// Cada tipo con su color: insumo naranja (como el stock bajo), herramienta azul,
+// cultivo rojo (planta enferma) y otro gris.
+const TIPOS: { valor: TipoNovedad; etiqueta: string; descripcion: string; icono: typeof Package; tono: string }[] = [
+    { valor: 'insumo_bajo', etiqueta: 'Insumo por acabarse', descripcion: 'Producto próximo a agotarse', icono: Package, tono: 'bg-[#FFF3E0] text-[#F16C07]' },
+    { valor: 'herramienta_danada', etiqueta: 'Herramienta dañada', descripcion: 'Equipo dañado o perdido', icono: Wrench, tono: 'bg-sky-100 text-sky-700' },
+    { valor: 'problema_cultivo', etiqueta: 'Problema en el cultivo', descripcion: 'Enfermedad, plaga u otro', icono: Sprout, tono: 'bg-red-100 text-red-600' },
+    { valor: 'otro', etiqueta: 'Otro', descripcion: 'Cualquier otra novedad', icono: MessageCircle, tono: 'bg-muted text-muted-foreground' },
 ];
 
-const URGENCIAS: { valor: UrgenciaNovedad; etiqueta: string }[] = [
-    { valor: 'low', etiqueta: 'Baja' },
-    { valor: 'medium', etiqueta: 'Media' },
-    { valor: 'high', etiqueta: 'Alta' },
+// Elegida, cada urgencia se pinta con su color: amarillo, naranja, rojo.
+const URGENCIAS: { valor: UrgenciaNovedad; etiqueta: string; activa: string }[] = [
+    { valor: 'low', etiqueta: 'Baja', activa: 'bg-[#FFFAD1] text-[#B08D00] border-[#E6B800]' },
+    { valor: 'medium', etiqueta: 'Media', activa: 'bg-[#FFF3E0] text-[#F16C07] border-[#F16C07]' },
+    { valor: 'high', etiqueta: 'Alta', activa: 'bg-red-100 text-red-700 border-red-500' },
 ];
 
 /**
@@ -123,15 +126,18 @@ const MisNovedades = () => {
                     />
                 ) : (
                     <div className="space-y-3">
-                        {novedades.map((n) => {
+                        {[...novedades]
+                            // La mas reciente arriba
+                            .sort((a, b) => new Date(b.creadoEn).getTime() - new Date(a.creadoEn).getTime())
+                            .map((n) => {
                             const meta = TIPOS.find((t) => t.valor === n.tipo) ?? TIPOS[3];
                             const Icono = meta.icono;
                             return (
                                 <Card key={n.id}>
                                     <div className="flex items-start justify-between mb-2">
                                         <div className="flex items-center gap-2">
-                                            <div className="p-2 bg-icon-bg rounded-lg">
-                                                <Icono size={16} className="text-primary" />
+                                            <div className={`p-2 rounded-lg ${meta.tono}`}>
+                                                <Icono size={16} />
                                             </div>
                                             <div>
                                                 <p className="text-sm font-semibold text-foreground">{meta.etiqueta}</p>
@@ -147,11 +153,11 @@ const MisNovedades = () => {
                                     <p className="text-sm text-muted-foreground mb-2">{n.descripcion}</p>
 
                                     {n.respuestaInstructor && (
-                                        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
-                                            <p className="text-xs font-semibold text-emerald-700 mb-0.5">
+                                        <div className={`p-3 border rounded-xl ${n.estado === 'descartada' ? 'bg-muted border-border' : 'bg-emerald-50 border-emerald-200'}`}>
+                                            <p className={`text-xs font-semibold mb-0.5 ${n.estado === 'descartada' ? 'text-foreground' : 'text-emerald-700'}`}>
                                                 Respuesta del instructor:
                                             </p>
-                                            <p className="text-xs text-emerald-600">{n.respuestaInstructor}</p>
+                                            <p className={`text-xs ${n.estado === 'descartada' ? 'text-muted-foreground' : 'text-emerald-600'}`}>{n.respuestaInstructor}</p>
                                             {n.respondidaEn && (
                                                 <p className="text-[10px] text-muted-foreground mt-1">
                                                     {hace(n.respondidaEn)}
@@ -183,7 +189,7 @@ const MisNovedades = () => {
                                             activo ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted'
                                         }`}
                                     >
-                                        <Icono size={18} className={activo ? 'text-primary' : 'text-muted-foreground'} />
+                                        <span className={`rounded-lg p-2 ${t.tono}`}><Icono size={18} /></span>
                                         <div>
                                             <p className="text-xs font-semibold text-foreground">{t.etiqueta}</p>
                                             <p className="text-[10px] text-muted-foreground">{t.descripcion}</p>
@@ -239,7 +245,7 @@ const MisNovedades = () => {
                                     onClick={() => setUrgencia(u.valor)}
                                     className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-all border ${
                                         urgencia === u.valor
-                                            ? 'bg-primary text-white border-primary'
+                                            ? u.activa
                                             : 'border-border bg-white text-foreground hover:bg-muted'
                                     }`}
                                 >

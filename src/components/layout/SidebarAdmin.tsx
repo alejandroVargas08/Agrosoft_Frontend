@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Sprout, Package, Radio, BarChart3, Bell, User, Settings, X, ChevronDown, LogOut, Bot, Leaf, Plane, GraduationCap, UserCheck, Users, Shield } from "lucide-react";
+import { Sprout, Package, Radio, BarChart3, Bell, User, Settings, X, ChevronDown, LogOut, Bot, Leaf, GraduationCap, UserCheck, Users, Shield } from "lucide-react";
+import { IconoDron } from '../drones/IconoDron';
 import { useSolicitudesPendientes } from "../../hooks/admin/useDatosAdmin";
 import logoAgrosoft from "../../assets/img/logo-agrosoft.png";
 import { cerrarSesion } from "../../hooks/useAuth";
@@ -31,7 +32,7 @@ const adminItems: MenuItem[] = [
     { icon: Shield, label: 'Roles y Permisos', path: '/roles' },
     { icon: GraduationCap, label: 'Programas SENA', path: '/programas' },
     { icon: Radio, label: 'Sensores IoT', path: '/sensores-iot' },
-    { icon: Plane, label: 'Drones', path: '/drones' },
+    { icon: IconoDron, label: 'Drones', path: '/drones' },
     { icon: Package, label: 'Inventario', path: '/inventario' },
     { icon: BarChart3, label: 'Reportes', path: '/reportes' },
     { icon: Bot, label: 'Consultas', path: '/agrobot' },

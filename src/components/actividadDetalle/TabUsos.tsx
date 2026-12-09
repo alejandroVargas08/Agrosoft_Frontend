@@ -13,7 +13,8 @@ const pesos = (valor: number) =>
 const numero = (valor: number) =>
     new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 }).format(valor || 0);
 
-export function TabUsos({ actividadId }: { actividadId: number | undefined }) {
+/** editable: si se muestran los botones de agregar, editar y quitar (depende del permiso). */
+export function TabUsos({ actividadId, editable = true }: { actividadId: number | undefined; editable?: boolean }) {
     const { usos, loading, error, registrar, registrando, errorRegistrar } =
         useActividadInsumoUso(actividadId);
 
@@ -111,14 +112,16 @@ export function TabUsos({ actividadId }: { actividadId: number | undefined }) {
                 ))
             )}
 
-            <Btn
-                variant="outline"
-                onClick={() => setAbierto(true)}
-                disabled={!actividadId}
-                className="w-full justify-center"
-            >
-                <Plus size={14} />Registrar insumo usado
-            </Btn>
+            {editable && (
+                <Btn
+                    variant="outline"
+                    onClick={() => setAbierto(true)}
+                    disabled={!actividadId}
+                    className="w-full justify-center"
+                >
+                    <Plus size={14} />Registrar insumo usado
+                </Btn>
+            )}
 
             <Modal open={abierto} onClose={cerrar} title="Registrar insumo usado">
                 <form onSubmit={guardar} className="space-y-3">

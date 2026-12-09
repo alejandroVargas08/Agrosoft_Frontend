@@ -4,7 +4,8 @@ import { useActividadEvidencias } from '../../hooks/Actividades/useActividadEvid
 import { Btn, EmptyState, Input, Modal } from '../ui/AgroUI';
 import type { ActividadEvidencia } from '../../types/actividadDetalle';
 
-export function TabEvidencias({ actividadId }: { actividadId: number | undefined }) {
+/** editable: si se muestran los botones de agregar, editar y quitar (depende del permiso). */
+export function TabEvidencias({ actividadId, editable = true }: { actividadId: number | undefined; editable?: boolean }) {
     const {
         evidencias, loading, error,
         registrar, registrando, errorRegistrar,
@@ -101,13 +102,15 @@ export function TabEvidencias({ actividadId }: { actividadId: number | undefined
                 </div>
             )}
 
-            <Btn
-                variant="outline"
-                onClick={() => setSubiendo(true)}
-                disabled={!actividadId}
-            >
-                <Upload size={14} />Subir evidencia
-            </Btn>
+            {editable && (
+                <Btn
+                    variant="outline"
+                    onClick={() => setSubiendo(true)}
+                    disabled={!actividadId}
+                >
+                    <Upload size={14} />Subir evidencia
+                </Btn>
+            )}
 
             <Modal open={subiendo} onClose={cerrarSubida} title="Subir evidencia">
                 <form onSubmit={guardar} className="space-y-3">
@@ -161,7 +164,7 @@ export function TabEvidencias({ actividadId }: { actividadId: number | undefined
                             </div>
                         )}
 
-                        <div className="flex items-end gap-2">
+                        {editable && <div className="flex items-end gap-2">
                             <Input
                                 label="Agregar otra imagen" className="flex-1"
                                 value={urlNueva} onChange={setUrlNueva} placeholder="https://…"
@@ -173,13 +176,15 @@ export function TabEvidencias({ actividadId }: { actividadId: number | undefined
                             >
                                 <ImagePlus size={14} />
                             </Btn>
-                        </div>
+                        </div>}
 
-                        <div className="flex justify-end border-t border-border pt-3">
-                            <Btn variant="danger" onClick={() => borrar(abierta.id)} disabled={eliminando}>
-                                <Trash2 size={14} />Eliminar evidencia
-                            </Btn>
-                        </div>
+                        {editable && (
+                            <div className="flex justify-end border-t border-border pt-3">
+                                <Btn variant="danger" onClick={() => borrar(abierta.id)} disabled={eliminando}>
+                                    <Trash2 size={14} />Eliminar evidencia
+                                </Btn>
+                            </div>
+                        )}
                     </div>
                 )}
             </Modal>

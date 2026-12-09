@@ -120,3 +120,21 @@
     }
     }
     
+/* Barra de progreso: franjas que avanzan mientras la tarea no esta completa */
+@keyframes barra-franjas {
+    from { background-position: 0 0; }
+    to { background-position: 24px 0; }
+}
+.barra-en-curso {
+    background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.28) 25%, transparent 25%,
+        transparent 50%, rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0.28) 75%, transparent 75%, transparent
+    );
+    background-size: 24px 24px;
+    animation: barra-franjas 1s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .barra-en-curso { animation: none; }
+}

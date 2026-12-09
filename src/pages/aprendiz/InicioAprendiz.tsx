@@ -40,17 +40,16 @@ const ICONO: Partial<Record<TipoSensor, typeof Thermometer>> = {
     luminosidad: Lightbulb,
 };
 
-/**
- * El Figma pinta de ámbar el bombillo de la luminosidad. Al sol del UV intenta
- * darle el color del nivel, pero le pasa una clase de Tailwind donde va un
- * color CSS, así que no aplica: queda en el color heredado. Se deja igual.
- */
+/** Cada variable con el color de lo que mide: calor rojo, agua azul, luz amarilla. */
 const COLOR_ICONO: Partial<Record<TipoSensor, string>> = {
-    temperatura: 'text-primary',
-    humedad: 'text-primary',
-    uv: '',
-    luminosidad: 'text-[#F59E0B]',
+    temperatura: 'text-red-500',
+    humedad: 'text-sky-500',
+    luminosidad: 'text-yellow-500',
 };
+
+/** El sol del UV toma el color de la escala de la OMS. */
+const colorUV = (uv: number) =>
+    uv <= 2 ? 'text-green-600' : uv <= 5 ? 'text-yellow-500' : uv <= 7 ? 'text-orange-500' : uv <= 10 ? 'text-red-600' : 'text-violet-600';
 
 /** La escala del índice UV del Figma. */
 const nivelUV = (uv: number) =>
@@ -140,28 +139,28 @@ const InicioAprendiz = () => {
                     <p className="text-sm text-muted-foreground mt-1">{hoyLargo()}</p>
                 </div>
 
-                {/* Los colores cambian con el valor, como en el Figma */}
+                {/* Cada tarjeta con el color de lo que cuenta */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                     <StatCard
                         icon={ClipboardList} label="Tareas pendientes" value={conteos.Pendientes}
-                        color={conteos.Pendientes > 0 ? 'amber' : 'emerald'}
+                        color="yellow"
                     />
                     <StatCard
                         icon={Calendar} label="Por vencer esta semana" value={porVencer}
-                        color={porVencer > 0 ? 'amber' : 'emerald'}
+                        color="orange"
                     />
                     <StatCard
                         icon={RotateCcw} label="Devueltas" value={devueltas}
-                        color={devueltas > 0 ? 'red' : 'emerald'}
+                        color="red"
                     />
-                    <StatCard icon={Clock} label="Horas acumuladas" value={horas + 'h'} color="primary" />
+                    <StatCard icon={Clock} label="Horas acumuladas" value={horas + 'h'} color="violet" />
                 </div>
 
                 {proxima && (
                     <Card className="mb-4 border-primary/20 bg-primary/5">
                         <div className="flex items-start justify-between gap-2 mb-2">
                             <h3 className="font-semibold text-foreground flex items-center gap-2">
-                                <Star size={16} className="text-primary" />Tu próxima tarea
+                                <Star size={16} className="text-amber-500" />Tu próxima tarea
                             </h3>
                             <StatusBadge status={proxima.asignacion.estado} />
                         </div>
@@ -189,14 +188,14 @@ const InicioAprendiz = () => {
                 {medidas.length > 0 && (
                     <Card className="mb-4">
                         <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                            <Thermometer size={16} className="text-primary" />Clima ahora en tu lote
+                            <Thermometer size={16} className="text-red-500" />Clima ahora en tu lote
                         </h3>
                         <div className="flex items-center gap-3 flex-wrap">
                             {medidas.map((sensor) => {
                                 const Icono = ICONO[sensor.tipo] ?? Thermometer;
                                 return (
                                     <div key={sensor.id} className="flex items-center gap-2 p-3 bg-muted rounded-xl">
-                                        <Icono size={18} className={COLOR_ICONO[sensor.tipo]} />
+                                        <Icono size={18} className={sensor.tipo === 'uv' ? colorUV(sensor.valor!) : COLOR_ICONO[sensor.tipo]} />
                                         <div>
                                             <p className="text-xs text-muted-foreground">{ETIQUETA[sensor.tipo]}</p>
                                             <p className="text-lg font-bold text-foreground">

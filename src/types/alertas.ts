@@ -1,5 +1,5 @@
 // El diseño solo distingue dos: roja y naranja.
-export type SeveridadAlerta = 'high' | 'medium';
+export type SeveridadAlerta = 'high' | 'medium' | 'low';
 export type TipoAlerta = 'sensor' | 'stock' | 'task';
 
 // Lo que devuelve el backend
@@ -62,4 +62,8 @@ export interface Alerta {
     umbral: string;
     /** Como el diseño: las de sensor que ya volvieron al rango salen como Normalizada */
     estado: 'Activa' | 'Normalizada';
+    /** '<' si el valor quedo por debajo del minimo, '>' si paso el maximo */
+    comparador?: '<' | '>';
+    /** Solo en las de plazo: dias que faltan (negativo = ya vencio) */
+    dias?: number;
 }

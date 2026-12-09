@@ -13,7 +13,8 @@ const pesos = (valor: number) =>
 const numero = (valor: number) =>
     new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 }).format(valor || 0);
 
-export function TabInsumos({ actividadId }: { actividadId: number | undefined }) {
+/** editable: si se muestran los botones de agregar, editar y quitar (depende del permiso). */
+export function TabInsumos({ actividadId, editable = true }: { actividadId: number | undefined; editable?: boolean }) {
     const {
         insumos, loading, error,
         registrar, registrando, errorRegistrar,
@@ -100,7 +101,7 @@ export function TabInsumos({ actividadId }: { actividadId: number | undefined })
                             </div>
                             <div className="flex shrink-0 items-center gap-3">
                                 <span className="font-semibold text-primary">{pesos(i.costoTotal)}</span>
-                                <button
+                                {editable && <button
                                     type="button"
                                     title="Quitar insumo"
                                     disabled={eliminando}
@@ -108,21 +109,23 @@ export function TabInsumos({ actividadId }: { actividadId: number | undefined })
                                     className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                                 >
                                     <Trash2 size={14} />
-                                </button>
+                                </button>}
                             </div>
                         </div>
                     </Card>
                 ))
             )}
 
-            <Btn
-                variant="outline"
-                onClick={() => setAbierto(true)}
-                disabled={!actividadId}
-                className="w-full justify-center"
-            >
-                <Plus size={14} />Agregar insumo
-            </Btn>
+            {editable && (
+                <Btn
+                    variant="outline"
+                    onClick={() => setAbierto(true)}
+                    disabled={!actividadId}
+                    className="w-full justify-center"
+                >
+                    <Plus size={14} />Agregar insumo
+                </Btn>
+            )}
 
             <Modal open={abierto} onClose={cerrar} title="Agregar insumo">
                 <form onSubmit={guardar} className="space-y-3">

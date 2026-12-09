@@ -12,10 +12,18 @@ import { useSensoresPorLote, type EstacionLote } from '../hooks/sensores/useSens
 import { usePermisos } from '../hooks/permisos/usePermisos';
 import {
     COLOR_MEDIDA, ETIQUETA_MEDIDA, ICONO_MEDIDA, ORDEN_MEDIDAS, fueraDeRango, nivelUV, textoValor,
-    nivelLuz,
 } from '../components/sensores/medidas';
 import type { Sensor } from '../types/sensor';
 
+
+/** El sol del resumen toma el color de la escala UV, igual que en el Inicio. */
+const colorUVResumen = (uv: number | null) =>
+    uv === null ? 'gray' as const
+        : uv <= 2 ? 'emerald' as const
+        : uv <= 5 ? 'yellow' as const
+        : uv <= 7 ? 'orange' as const
+        : uv <= 10 ? 'red' as const
+        : 'violet' as const;
 const ESTADO_BADGE = {
     conectada: 'connected',
     alerta: 'alert',
@@ -110,10 +118,8 @@ export default function SensorPage() {
                         {presentes.map((s) => {
                             const Icono = ICONO_MEDIDA[s.tipo];
                             const color =
-                                s.tipo === 'uv' ? nivelUV(s.valor ?? 0).color
-                                    : s.tipo === 'luminosidad' ? nivelLuz(s.valor ?? 0).color
-                                        : COLOR_MEDIDA[s.tipo];
-                            const coloreado = s.tipo === 'uv' || s.tipo === 'luminosidad';
+                                s.tipo === 'uv' ? nivelUV(s.valor ?? 0).color : COLOR_MEDIDA[s.tipo];
+                            const coloreado = s.tipo === 'uv';
                             return (
                                 <div key={s.id} className="rounded-xl border border-border bg-card p-3 text-center">
                                     <Icono size={18} className={`mx-auto mb-1 ${color}`} />
@@ -201,12 +207,12 @@ export default function SensorPage() {
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     <StatCard icon={Wifi} label="Conectadas" value={resumen.conectadas} color="emerald" />
                     <StatCard icon={AlertTriangle} label="Con alerta" value={resumen.conAlerta} color={resumen.conAlerta > 0 ? 'red' : 'emerald'} />
-                    <StatCard icon={WifiOff} label="Desconectadas" value={resumen.desconectadas} color={resumen.desconectadas > 0 ? 'red' : 'emerald'} />
+                    <StatCard icon={WifiOff} label="Desconectadas" value={resumen.desconectadas} color="gray" />
                     <StatCard
                         icon={Sun}
                         label="UV promedio"
                         value={resumen.uvPromedio === null ? '—' : 'UV ' + resumen.uvPromedio.toFixed(1)}
-                        color={resumen.uvPromedio !== null && resumen.uvPromedio >= 6 ? 'amber' : 'primary'}
+                        color={colorUVResumen(resumen.uvPromedio)}
                     />
                 </div>
 

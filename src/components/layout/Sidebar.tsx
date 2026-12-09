@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Home, Map, ClipboardList, AlertTriangle, AlertCircle, Activity, CheckCircle, FlaskConical, Package, BookOpen, Radio, BarChart3, Bell, User, Settings, X, ChevronDown, LogOut, Bot, Leaf, Plane, GraduationCap } from "lucide-react";
+import { Home, Map, ClipboardList, AlertTriangle, AlertCircle, Activity, CheckCircle, FlaskConical, Package, BookOpen, Radio, BarChart3, Bell, User, Settings, X, ChevronDown, LogOut, Bot, Leaf, GraduationCap } from "lucide-react";
+import { IconoDron } from '../drones/IconoDron';
 import logoAgrosoft from "../../assets/img/logo-agrosoft.png";
 import { cerrarSesion } from "../../hooks/useAuth";
 import { CerrarSesionModal } from "../ui/CerrarSesionModal";
@@ -36,7 +37,7 @@ const itemsAprendiz: MenuItem[] = [
     { icon: Package, label: 'Inventario', path: '/inventario' },
     { icon: BookOpen, label: 'Wiki EPA', path: '/wiki-epa' },
     { icon: Radio, label: 'Sensores IoT', path: '/sensores-iot' },
-    { icon: Plane, label: 'Drones', path: '/drones' },
+    { icon: IconoDron, label: 'Drones', path: '/drones' },
     { icon: Bot, label: 'Consultas / AgroBot', path: '/agrobot' },
     { icon: Bell, label: 'Alertas y Notificaciones', path: '/alertas' },
 ];
@@ -52,7 +53,7 @@ const itemsInstructor: MenuItem[] = [
     { icon: AlertTriangle, label: 'Incidencias', path: '/incidencias' },
     { icon: FlaskConical, label: 'Tratamientos', path: '/tratamientos' },
     { icon: Package, label: 'Inventario', path: '/inventario' },
-    { icon: Plane, label: 'Drones', path: '/drones' },
+    { icon: IconoDron, label: 'Drones', path: '/drones' },
     { icon: Radio, label: 'Sensores IoT', path: '/sensores-iot' },
     { icon: BookOpen, label: 'Wiki EPA', path: '/wiki-epa' },
     { icon: BarChart3, label: 'Reportes', path: '/reportes' },

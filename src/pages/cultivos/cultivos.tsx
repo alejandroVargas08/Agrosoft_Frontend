@@ -8,8 +8,10 @@ import { useCultivosConCosechas } from '../../hooks/cultivos/useCultivosConCosec
 import { useCultivoForm } from '../../hooks/cultivos/useCultivosForm';
 import PanelCultivo from '../../components/cultivos/PanelCultivo';
 import RegistrarCosechaModal from '../../components/cultivos/RegistrarCosechaModal';
+import { iconoCultivo } from '../../components/cultivos/iconoCultivo';
 import { usePermisos } from '../../hooks/permisos/usePermisos';
 import type { Lote, SubLote } from '../../types/territorio';
+import { ChipDestino } from '../../components/cultivos/ChipDestino';
 
 const GESTIONAR = 'cultivos.gestionar';
 
@@ -24,20 +26,11 @@ const fecha = (valor?: string | null) =>
 
 const UNIDAD: Record<string, string> = { kg: 'kg', toneladas: 'Toneladas', unidades: 'Unidades', bultos: 'Bultos', cajas: 'Cajas' };
 
-// Colores por tipo de cultivo. El diseño los usa SOLO en la tabla de cosechas:
-// las tarjetas de cultivo siempre llevan el verde.
-const FONDO_TIPO: Record<string, string> = {
-    Tomate: 'bg-red-100', 'Maíz': 'bg-blue-100', Lechuga: 'bg-icon-bg',
-    'Café': 'bg-icon-bg', Cebolla: 'bg-purple-100',
-};
-const ICONO_TIPO: Record<string, string> = {
-    Tomate: 'text-red-500', 'Maíz': 'text-blue-600', Lechuga: 'text-primary',
-    'Café': 'text-primary', Cebolla: 'text-purple-500',
-};
+// El icono y el color de cada cultivo salen de iconoCultivo (por el nombre).
 
 const ETIQUETA_CALIDAD: Record<string, string> = { A: 'Primera', B: 'Segunda', C: 'Tercera' };
 const COLOR_CALIDAD: Record<string, string> = {
-    A: 'bg-chip-bg text-chip-fg',
+    A: 'bg-emerald-100 text-emerald-700',
     B: 'bg-[#FFF3E0] text-[#F16C07]',
     C: 'bg-red-100 text-red-700',
 };
@@ -122,16 +115,15 @@ const Cultivos = () => {
                         {/* Filtro por lote */}
                         <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-4">
                             <label className="text-sm font-semibold text-foreground shrink-0">Lote</label>
-                            <select
+                            <Select
+                                className="w-full sm:w-56"
                                 value={filtroLote}
-                                onChange={(e) => setFiltroLote(e.target.value)}
-                                className="w-full sm:w-56 px-3 py-2 rounded-lg border border-border bg-white text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all"
-                            >
-                                <option value="">Todos los lotes</option>
-                                {lotes.map((l: Lote) => (
-                                    <option key={l.id} value={l.id}>{l.nombre}</option>
-                                ))}
-                            </select>
+                                onChange={setFiltroLote}
+                                options={[
+                                    { value: '', label: 'Todos los lotes' },
+                                    ...lotes.map((l: Lote) => ({ value: String(l.id), label: l.nombre })),
+                                ]}
+                            />
                             {filtroLote && (
                                 <button
                                     onClick={() => setFiltroLote('')}
@@ -157,11 +149,11 @@ const Cultivos = () => {
                                         className="bg-card border border-border rounded-xl p-3 cursor-pointer hover:shadow-md transition-shadow"
                                     >
                                         <div className="flex items-start justify-between mb-2">
-                                            {/* La tarjeta siempre va en verde: los colores por tipo
-                                                el diseño los usa solo en la tabla de cosechas */}
-                                            <div className="p-1.5 bg-icon-bg rounded-lg">
-                                                <Leaf size={16} className="text-primary" />
-                                            </div>
+                                            {/* Cada cultivo con su fruto y su color */}
+                                            {(() => {
+                                                const { icono: Icono, tono } = iconoCultivo(c.nombreCultivo);
+                                                return <div className={`p-1.5 rounded-lg ${tono}`}><Icono size={16} /></div>;
+                                            })()}
                                             <StatusBadge status={c.estado} />
                                         </div>
                                         <p className="font-semibold text-[14px] text-foreground mb-0.5 leading-tight">{c.nombreCultivo}</p>
@@ -240,7 +232,6 @@ const Cultivos = () => {
                                         <tbody>
                                             {cosechasOrdenadas.map((h, i) => {
                                                 const cultivo = nombrePorCultivo.get(h.cultivoId);
-                                                const tipo = cultivo?.tipo ?? '';
                                                 return (
                                                     <tr
                                                         key={h.id}
@@ -250,9 +241,10 @@ const Cultivos = () => {
                                                     >
                                                         <td className="px-4 py-3">
                                                             <div className="flex items-center gap-2">
-                                                                <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${FONDO_TIPO[tipo] ?? 'bg-icon-bg'}`}>
-                                                                    <Leaf size={10} className={ICONO_TIPO[tipo] ?? 'text-primary'} />
-                                                                </div>
+                                                                {(() => {
+                                                                    const { icono: Icono, tono } = iconoCultivo(cultivo?.nombre ?? '');
+                                                                    return <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${tono}`}><Icono size={12} /></div>;
+                                                                })()}
                                                                 <span className="text-xs font-semibold text-foreground whitespace-nowrap">
                                                                     {cultivo?.nombre ?? '—'}
                                                                 </span>
@@ -267,7 +259,7 @@ const Cultivos = () => {
                                                             </span>
                                                         </td>
                                                         <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">{h.responsable || '—'}</td>
-                                                        <td className="px-4 py-3 text-xs text-muted-foreground">{h.destino || '—'}</td>
+                                                        <td className="px-4 py-3 text-xs"><ChipDestino destino={h.destino} /></td>
                                                         <td className="px-4 py-3 text-xs text-muted-foreground max-w-[200px] truncate">{h.observaciones || '—'}</td>
                                                     </tr>
                                                 );

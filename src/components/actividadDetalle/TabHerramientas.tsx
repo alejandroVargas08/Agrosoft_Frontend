@@ -13,7 +13,8 @@ const pesos = (valor: number) =>
 const numero = (valor: number) =>
     new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 }).format(valor || 0);
 
-export function TabHerramientas({ actividadId }: { actividadId: number | undefined }) {
+/** editable: si se muestran los botones de agregar, editar y quitar (depende del permiso). */
+export function TabHerramientas({ actividadId, editable = true }: { actividadId: number | undefined; editable?: boolean }) {
     const {
         herramientas, loading, error,
         asignar, asignado, errorAsignar,
@@ -129,6 +130,7 @@ export function TabHerramientas({ actividadId }: { actividadId: number | undefin
                                         )}
                                     </div>
 
+                                    {editable && <>
                                     <button
                                         type="button"
                                         title="Re-estimar horas"
@@ -146,6 +148,7 @@ export function TabHerramientas({ actividadId }: { actividadId: number | undefin
                                     >
                                         <Trash2 size={14} />
                                     </button>
+                                    </>}
                                 </div>
                             </div>
                         </Card>
@@ -153,14 +156,16 @@ export function TabHerramientas({ actividadId }: { actividadId: number | undefin
                 })
             )}
 
-            <Btn
-                variant="outline"
-                onClick={() => setAbierto(true)}
-                disabled={!actividadId}
-                className="w-full justify-center"
-            >
-                <Plus size={14} />Asignar herramienta
-            </Btn>
+            {editable && (
+                <Btn
+                    variant="outline"
+                    onClick={() => setAbierto(true)}
+                    disabled={!actividadId}
+                    className="w-full justify-center"
+                >
+                    <Plus size={14} />Asignar herramienta
+                </Btn>
+            )}
 
             <Modal open={abierto} onClose={cerrar} title="Asignar herramienta">
                 <form onSubmit={guardar} className="space-y-3">

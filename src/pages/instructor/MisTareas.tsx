@@ -221,12 +221,23 @@ const MisTareas = () => {
                                         <div className="flex-1 min-w-0">
                                             <p className="font-semibold text-foreground text-[15px]">{tarea.titulo}</p>
                                             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                                                <span className={'inline-flex items-center gap-1 ' + (asignacion.vencida ? 'text-red-600 font-semibold' : '')}>
-                                                    <Calendar size={12} />
-                                                    {asignacion.fechaLimite
-                                                        ? (asignacion.vencida ? 'Venció ' : 'Vence ') + fecha(asignacion.fechaLimite)
-                                                        : 'Sin fecha límite'}
-                                                </span>
+                                                {/* Ya aprobada, el plazo no importa: se dice cuando se aprobo; entregada, cuando se entrego */}
+                                                {asignacion.estado === 'APROBADA' && asignacion.revisadaEn ? (
+                                                    <span className="inline-flex items-center gap-1 text-emerald-700">
+                                                        <CheckCircle2 size={12} />Aprobada {fecha(asignacion.revisadaEn)}
+                                                    </span>
+                                                ) : asignacion.estado === 'ENTREGADA' && asignacion.entregadaEn ? (
+                                                    <span className="inline-flex items-center gap-1 text-[#F16C07]">
+                                                        <Upload size={12} />Entregada {fecha(asignacion.entregadaEn)}
+                                                    </span>
+                                                ) : (
+                                                    <span className={'inline-flex items-center gap-1 ' + (asignacion.vencida ? 'text-red-600 font-semibold' : '')}>
+                                                        <Calendar size={12} />
+                                                        {asignacion.fechaLimite
+                                                            ? (asignacion.vencida ? 'Venció ' : 'Vence ') + fecha(asignacion.fechaLimite)
+                                                            : 'Sin fecha límite'}
+                                                    </span>
+                                                )}
                                                 {asignacion.actividad?.tipo && (
                                                     <span className="inline-flex items-center gap-1">
                                                         <Leaf size={12} />{tipoDe(asignacion.actividad)}

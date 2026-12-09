@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { AlertTriangle, Plus } from 'lucide-react';
+import { AlertTriangle, Bug, CloudRain, Leaf, Microscope, Plus, Sprout, type LucideIcon } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Badge, Btn, Card, Input, Modal, PageHeader, Select, StatusBadge } from '../components/ui/AgroUI';
+import { Badge, Btn, Card, Input, Modal, PageHeader, Select } from '../components/ui/AgroUI';
 import { useIncidencias } from '../hooks/useIncidencias';
 import { usePermisos } from '../hooks/permisos/usePermisos';
 import { useUnidadesProductivas } from '../hooks/useUnidadesProductivas';
@@ -26,8 +26,32 @@ const TIPOS = [
     'Arvense', 'Deficiencia nutricional', 'Otro',
 ];
 
-const SEVERIDAD_COLOR: Record<SeveridadIncidencia, 'info' | 'warning' | 'danger'> = {
-    low: 'info', medium: 'warning', high: 'danger',
+/** La severidad es un semaforo de riesgo: amarillo, naranja, rojo. */
+const SEVERIDAD_COLOR: Record<SeveridadIncidencia, 'yellow' | 'warning' | 'danger'> = {
+    low: 'yellow', medium: 'warning', high: 'danger',
+};
+const SEVERIDAD_ICONO: Record<SeveridadIncidencia, string> = {
+    low: 'bg-[#FFFAD1] text-[#E6B800]',
+    medium: 'bg-[#FFF3E0] text-[#F16C07]',
+    high: 'bg-red-100 text-red-600',
+};
+
+/** El estado va en colores frios para no confundirse con la severidad. */
+const ESTADO: Record<EstadoIncidencia, { color: 'yellow' | 'warning' | 'success'; texto: string }> = {
+    open: { color: 'yellow', texto: 'Abierta' },
+    in_treatment: { color: 'warning', texto: 'En tratamiento' },
+    resolved: { color: 'success', texto: 'Resuelta' },
+};
+
+/** El icono dice que paso: bicho, enfermedad, nutricion, maleza o clima. */
+const iconoTipo = (tipo: string): LucideIcon => {
+    const t = tipo.toLowerCase();
+    if (t.includes('plaga') || t.includes('insect')) return Bug;
+    if (t.includes('enfermedad') || t.includes('hongo') || t.includes('fúng') || t.includes('bacter') || t.includes('virus')) return Microscope;
+    if (t.includes('nutri')) return Leaf;
+    if (t.includes('arvense') || t.includes('maleza')) return Sprout;
+    if (t.includes('ambient') || t.includes('clima') || t.includes('lluvia')) return CloudRain;
+    return AlertTriangle;
 };
 const SEVERIDAD_TEXTO: Record<SeveridadIncidencia, string> = {
     low: 'Baja', medium: 'Media', high: 'Alta',
@@ -96,16 +120,21 @@ const Incidencias = () => {
                     {incidencias.map((i) => (
                         <Card key={i.id} className="p-3">
                             <div className="flex items-start justify-between mb-2">
-                                <div className={`p-1.5 rounded-lg ${i.severidad === 'high' ? 'bg-red-100' : i.severidad === 'medium' ? 'bg-[#FFF3E0]' : 'bg-blue-100'}`}>
-                                    <AlertTriangle size={14} className={i.severidad === 'high' ? 'text-red-600' : i.severidad === 'medium' ? 'text-[#F16C07]' : 'text-blue-600'} />
-                                </div>
+                                {(() => {
+                                    const Icono = iconoTipo(i.tipo);
+                                    return (
+                                        <div className={`p-1.5 rounded-lg ${SEVERIDAD_ICONO[i.severidad]}`} title={i.tipo}>
+                                            <Icono size={14} />
+                                        </div>
+                                    );
+                                })()}
                                 <button
                                     onClick={() => cambiarEstado(i.id, SIGUIENTE_ESTADO[i.estado])}
                                     disabled={!puede('incidencias.gestionar')}
                                     title={puede('incidencias.gestionar') ? 'Clic para cambiar el estado' : undefined}
                                     className="transition hover:opacity-70 disabled:cursor-default disabled:hover:opacity-100"
                                 >
-                                    <StatusBadge status={i.estado} />
+                                    <Badge color={ESTADO[i.estado].color}>{ESTADO[i.estado].texto}</Badge>
                                 </button>
                             </div>
                             <p className="font-semibold text-foreground text-sm">{i.titulo}</p>

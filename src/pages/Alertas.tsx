@@ -1,38 +1,59 @@
 import {
     AlertTriangle, CheckCircle, Clock, Droplets, FlaskConical, Lightbulb,
-    Package, Sun, Thermometer, WifiOff, type LucideIcon,
+    Sun, Thermometer, WifiOff,
 } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { iconoInsumo } from '../components/inventario/iconoInsumo';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import { EmptyState, PageHeader } from '../components/ui/AgroUI';
 import { useAlertas } from '../hooks/useAlertas';
-import type { SeveridadAlerta, TipoAlerta } from '../types/alertas';
+import type { Alerta, SeveridadAlerta } from '../types/alertas';
+
+type Icono = ComponentType<{ size?: number; className?: string }>;
 
 // La fila completa: borde y fondo segun la gravedad.
 const COLOR_BORDE: Record<SeveridadAlerta, string> = {
     high: 'border-red-200',
     medium: 'border-amber-200',
+    low: 'border-yellow-200',
 };
 
 const COLOR_FONDO: Record<SeveridadAlerta, string> = {
     high: 'bg-red-50',
     medium: 'bg-[#FFF3E0]/50',
+    low: 'bg-[#FFFAD1]/60',
 };
 
 // El icono sale de la medicion, no del tipo de alerta.
-const ICONO_MEDICION: Record<string, { icono: LucideIcon; color: string }> = {
-    Temperatura: { icono: Thermometer, color: 'text-[#F16C07]' },
-    Humedad: { icono: Droplets, color: 'text-blue-500' },
+// Mismos colores de medida que el Inicio y Sensores IoT.
+const ICONO_MEDICION: Record<string, { icono: Icono; color: string }> = {
+    Temperatura: { icono: Thermometer, color: 'text-red-500' },
+    Humedad: { icono: Droplets, color: 'text-sky-500' },
     'Índice UV': { icono: Sun, color: 'text-[#F59E0B]' },
-    Luminosidad: { icono: Lightbulb, color: 'text-[#F59E0B]' },
+    Luminosidad: { icono: Lightbulb, color: 'text-yellow-500' },
     pH: { icono: FlaskConical, color: 'text-primary' },
     Desconectada: { icono: WifiOff, color: 'text-red-500' },
 };
 
-// Para las que no son de sensor y no tienen medicion en esa lista.
-const ICONO_TIPO: Record<TipoAlerta, { icono: LucideIcon; color: string }> = {
-    sensor: { icono: AlertTriangle, color: 'text-[#F16C07]' },
-    stock: { icono: Package, color: 'text-red-500' },
-    task: { icono: Clock, color: 'text-blue-500' },
+/** El icono de cada fila: la medida del sensor, el insumo, o un reloj con el color de la urgencia. */
+const iconoAlerta = (a: Alerta): { icono: Icono; color: string } => {
+    if (ICONO_MEDICION[a.medicion]) return ICONO_MEDICION[a.medicion];
+    if (a.tipo === 'stock') {
+        const { icono, color } = iconoInsumo(a.origen, '', false);
+        return { icono, color: color.split(' ').find((c) => c.startsWith('text-')) ?? 'text-primary' };
+    }
+    if (a.tipo === 'task') {
+        const dias = a.dias ?? 0;
+        return { icono: Clock, color: dias < 0 ? 'text-red-600' : dias <= 1 ? 'text-[#F16C07]' : 'text-[#E6B800]' };
+    }
+    return { icono: AlertTriangle, color: 'text-[#F16C07]' };
+};
+
+// En vez de "Activa" en todas, la etiqueta dice que tan grave es.
+const ETIQUETA: Record<SeveridadAlerta, { texto: string; clase: string }> = {
+    high: { texto: 'Alta', clase: 'bg-red-100 text-red-700' },
+    medium: { texto: 'Media', clase: 'bg-[#FFF3E0] text-[#F16C07]' },
+    low: { texto: 'Baja', clase: 'bg-[#FFFAD1] text-[#E6B800]' },
 };
 
 const Alertas = () => {
@@ -58,7 +79,7 @@ const Alertas = () => {
                 ) : (
                     <div className="space-y-3">
                         {alertas.map((a) => {
-                            const { icono: Icono, color } = ICONO_MEDICION[a.medicion] ?? ICONO_TIPO[a.tipo];
+                            const { icono: Icono, color } = iconoAlerta(a);
                             return (
                                 <div
                                     key={a.id}
@@ -85,7 +106,7 @@ const Alertas = () => {
                                                     {a.umbral ? 'Valor vs Umbral' : 'Valor'}
                                                 </p>
                                                 <p className="truncate text-xs font-semibold text-red-700">
-                                                    {a.umbral ? a.valor + ' > ' + a.umbral : a.valor}
+                                                    {a.umbral ? a.valor + ' ' + (a.comparador ?? '>') + ' ' + a.umbral : a.valor}
                                                 </p>
                                             </div>
                                             <div className="min-w-0">
@@ -96,10 +117,10 @@ const Alertas = () => {
 
                                         <span
                                             className={`w-[84px] shrink-0 rounded-full px-2 py-1 text-center text-[11px] font-semibold ${
-                                                a.estado === 'Activa' ? 'bg-red-100 text-red-700' : 'bg-muted text-muted-foreground'
+                                                a.estado === 'Activa' ? ETIQUETA[a.severidad].clase : 'bg-muted text-muted-foreground'
                                             }`}
                                         >
-                                            {a.estado}
+                                            {a.estado === 'Activa' ? ETIQUETA[a.severidad].texto : a.estado}
                                         </span>
                                     </div>
                                 </div>

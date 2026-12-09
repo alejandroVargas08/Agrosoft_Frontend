@@ -1,9 +1,21 @@
 import { useState } from 'react';
-import { Coins, Crop, Leaf, Scale, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
+import { Coins, Crop, Leaf, Scale, Sprout, TrendingDown, TrendingUp, Wallet, Warehouse, Wheat } from 'lucide-react';
 import { Card, EmptyState, StatCard, StatusBadge, Tab } from '../ui/AgroUI';
 import { useDetalleLote } from '../../hooks/useDetalleLote';
 import { useVistaPorRol } from '../../hooks/permisos/useVistaPorRol';
-import { mensajeError } from '../../api/errores/errores';
+import { mensajeError } from '../../api/errores/errores';
+import { ChipDestino } from '../cultivos/ChipDestino';
+import { iconoCultivo } from '../cultivos/iconoCultivo';
+
+/** El nombre del cultivo con su fruto al lado. */
+const ConIcono = ({ nombre }: { nombre: string }) => {
+    const { icono: Icono, tono } = iconoCultivo(nombre);
+    return (
+        <span className="inline-flex items-center gap-2">
+            <span className={`rounded-md p-1 ${tono}`}><Icono size={12} /></span>{nombre}
+        </span>
+    );
+};
 
 interface Props {
     loteId: number;
@@ -14,7 +26,7 @@ interface Props {
 
 const ETIQUETA_CALIDAD: Record<string, string> = { A: 'Primera', B: 'Segunda', C: 'Tercera' };
 const COLOR_CALIDAD: Record<string, string> = {
-    A: 'bg-chip-bg text-chip-fg',
+    A: 'bg-emerald-100 text-emerald-700',
     B: 'bg-[#FFF3E0] text-[#F16C07]',
     C: 'bg-red-100 text-red-700',
 };
@@ -70,7 +82,7 @@ const PanelDetalleLote = ({ loteId, nombreLote, subLoteId, nombreSublote }: Prop
                                 <tbody>
                                     {cultivos.map((c, i) => (
                                         <tr key={c.id} className={`border-b border-border last:border-0 ${i % 2 === 0 ? 'bg-white' : 'bg-muted/20'}`}>
-                                            <td className="px-3 py-2.5 text-xs font-bold">{c.nombreCultivo}</td>
+                                            <td className="px-3 py-2.5 text-xs font-bold"><ConIcono nombre={c.nombreCultivo} /></td>
                                             <td className="px-3 py-2.5 text-xs text-muted-foreground">{c.tipoCultivo}</td>
                                             <td className="px-3 py-2.5 text-xs whitespace-nowrap">{fecha(c.fechaSiembra)}</td>
                                             <td className="px-3 py-2.5 text-xs whitespace-nowrap">{fecha(c.fechaFinalizacion)}</td>
@@ -89,9 +101,9 @@ const PanelDetalleLote = ({ loteId, nombreLote, subLoteId, nombreSublote }: Prop
                     ) : (
                         <div className="space-y-3">
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <StatCard icon={Scale} label="Total cosechado" value={`${numero(totalKg)} kg`} sub={`${cosechas.length} registro${cosechas.length !== 1 ? 's' : ''}`} />
-                                <StatCard icon={Leaf} label="Stock disponible" value={`${numero(stockKg)} kg`} color="emerald" />
-                                <StatCard icon={Crop} label="Cultivos con cosecha" value={new Set(cosechas.map((c) => c.cultivoId)).size} color="blue" />
+                                <StatCard icon={Wheat} color="orange" label="Total cosechado" value={`${numero(totalKg)} kg`} sub={`${cosechas.length} registro${cosechas.length !== 1 ? 's' : ''}`} />
+                                <StatCard icon={Warehouse} label="Stock disponible" value={`${numero(stockKg)} kg`} color="sky" />
+                                <StatCard icon={Sprout} label="Cultivos con cosecha" value={new Set(cosechas.map((c) => c.cultivoId)).size} color="emerald" />
                             </div>
                             <div className="overflow-x-auto rounded-xl border border-border bg-card">
                                 <table className="w-full text-sm min-w-[620px]">
@@ -106,7 +118,7 @@ const PanelDetalleLote = ({ loteId, nombreLote, subLoteId, nombreSublote }: Prop
                                         {cosechas.map((h, i) => (
                                             <tr key={h.id} className={`border-b border-border last:border-0 ${i % 2 === 0 ? 'bg-white' : 'bg-muted/20'}`}>
                                                 <td className="px-3 py-2.5 text-xs whitespace-nowrap">{fecha(h.fechaCosecha)}</td>
-                                                <td className="px-3 py-2.5 text-xs font-bold">{nombreCultivo(h.cultivoId)}</td>
+                                                <td className="px-3 py-2.5 text-xs font-bold"><ConIcono nombre={nombreCultivo(h.cultivoId)} /></td>
                                                 <td className="px-3 py-2.5 text-xs font-bold">{numero(h.cantidadKg)}</td>
                                                 <td className="px-3 py-2.5">
                                                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${COLOR_CALIDAD[h.calidad] ?? 'bg-muted text-muted-foreground'}`}>
@@ -114,7 +126,7 @@ const PanelDetalleLote = ({ loteId, nombreLote, subLoteId, nombreSublote }: Prop
                                                     </span>
                                                 </td>
                                                 <td className="px-3 py-2.5 text-xs text-muted-foreground">{h.responsable || '—'}</td>
-                                                <td className="px-3 py-2.5 text-xs text-muted-foreground">{h.destino || '—'}</td>
+                                                <td className="px-3 py-2.5 text-xs"><ChipDestino destino={h.destino} /></td>
                                             </tr>
                                         ))}
                                     </tbody>

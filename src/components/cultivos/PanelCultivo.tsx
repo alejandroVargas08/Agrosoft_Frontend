@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ClipboardList, Crop, Edit2, Plus, X } from 'lucide-react';
+import { ClipboardList, Coins, Crop, Edit2, Plus, TrendingDown, TrendingUp, Wheat, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Btn, Input, Modal, Select, StatusBadge } from '../ui/AgroUI';
 import { useCultivoDetalle } from '../../hooks/cultivos/useCultivoDetalle';
 import { usePermisos } from '../../hooks/permisos/usePermisos';
 import RegistrarCosechaModal from './RegistrarCosechaModal';
+import { iconoCultivo } from './iconoCultivo';
+import { iconoActividad } from './iconoActividad';
+import { ChipDestino } from './ChipDestino';
 
 const GESTIONAR = 'cultivos.gestionar';
 const TIPOS_CULTIVO = ['Tomate', 'Maíz', 'Lechuga', 'Papa', 'Cebolla', 'Pimiento', 'Pepino', 'Café', 'Otro'];
@@ -13,7 +16,7 @@ const TIPOS_CULTIVO = ['Tomate', 'Maíz', 'Lechuga', 'Papa', 'Cebolla', 'Pimient
 const ETIQUETA_ESTADO: Record<string, string> = { activo: 'Activo', finalizado: 'Finalizado', cancelado: 'Cancelado' };
 const ETIQUETA_CALIDAD: Record<string, string> = { A: 'Primera', B: 'Segunda', C: 'Tercera' };
 const COLOR_CALIDAD: Record<string, string> = {
-    A: 'bg-chip-bg text-chip-fg',
+    A: 'bg-emerald-100 text-emerald-700',
     B: 'bg-[#FFF3E0] text-[#F16C07]',
     C: 'bg-red-100 text-red-700',
 };
@@ -115,8 +118,15 @@ const PanelCultivo = ({ cultivoId, onClose }: { cultivoId: number; onClose: () =
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2 flex-wrap mb-1">
+                                        {(() => {
+                                            const { icono: Icono, tono } = iconoCultivo(cultivo.nombreCultivo);
+                                            return <span className={`rounded-lg p-1.5 ${tono}`}><Icono size={18} /></span>;
+                                        })()}
                                         <h2 className="text-lg font-bold text-foreground">{cultivo.nombreCultivo}</h2>
-                                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 bg-chip-bg text-chip-fg">
+                                        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                                            cultivo.estado === 'activo' ? 'bg-emerald-100 text-emerald-700'
+                                                : cultivo.estado === 'cancelado' ? 'bg-red-100 text-red-700' : 'bg-muted text-muted-foreground'
+                                        }`}>
                                             {ETIQUETA_ESTADO[cultivo.estado] ?? cultivo.estado}
                                         </span>
                                     </div>
@@ -157,23 +167,32 @@ const PanelCultivo = ({ cultivoId, onClose }: { cultivoId: number; onClose: () =
                             {pestana === 'Resumen' && (
                                 <div className="space-y-4">
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                        <div className="p-4 bg-primary/5 border border-primary/15 rounded-xl">
-                                            <p className="text-xs text-muted-foreground mb-1">Total cosechado</p>
-                                            <p className="text-2xl font-bold text-primary">{numero(metricas.totalKg)} kg</p>
+                                        <div className="p-4 bg-card border border-border rounded-xl">
+                                            <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1.5">
+                                                <span className="rounded-md bg-[#FFF3E0] p-1 text-[#F16C07]"><Wheat size={14} /></span>Total cosechado
+                                            </p>
+                                            <p className="text-2xl font-bold text-foreground">{numero(metricas.totalKg)} kg</p>
                                             <p className="text-xs text-muted-foreground mt-0.5">
                                                 {cosechas.length} cosecha{cosechas.length !== 1 ? 's' : ''} registrada{cosechas.length !== 1 ? 's' : ''}
                                             </p>
                                         </div>
-                                        <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
-                                            <p className="text-xs text-muted-foreground mb-1">Ingreso estimado</p>
+                                        <div className="p-4 bg-card border border-border rounded-xl">
+                                            <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1.5">
+                                                <span className="rounded-md bg-emerald-100 p-1 text-emerald-700"><Coins size={14} /></span>Ingreso estimado
+                                            </p>
                                             <p className="text-2xl font-bold text-emerald-600">
                                                 {metricas.ingresoEstimado > 0 ? pesos(metricas.ingresoEstimado) : '—'}
                                             </p>
                                             <p className="text-xs text-muted-foreground mt-0.5">Precio de venta referencial</p>
                                         </div>
-                                        <div className="p-4 bg-muted rounded-xl">
-                                            <p className="text-xs text-muted-foreground mb-1">Rendimiento</p>
-                                            <p className="text-2xl font-bold text-foreground">{rendimiento}</p>
+                                        <div className="p-4 bg-card border border-border rounded-xl">
+                                            {/* Verde si gana, rojo si todavia no recupera lo invertido */}
+                                            <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1.5">
+                                                <span className={`rounded-md p-1 ${String(rendimiento).startsWith('-') ? 'bg-red-100 text-red-600' : 'bg-emerald-100 text-emerald-700'}`}>
+                                                    {String(rendimiento).startsWith('-') ? <TrendingDown size={14} /> : <TrendingUp size={14} />}
+                                                </span>Rendimiento
+                                            </p>
+                                            <p className={`text-2xl font-bold ${String(rendimiento).startsWith('-') ? 'text-red-600' : String(rendimiento) === '—' ? 'text-foreground' : 'text-emerald-600'}`}>{rendimiento}</p>
                                             <p className="text-xs text-muted-foreground mt-0.5">Retorno sobre inversión</p>
                                         </div>
                                     </div>
@@ -239,7 +258,7 @@ const PanelCultivo = ({ cultivoId, onClose }: { cultivoId: number; onClose: () =
                                                                 </span>
                                                             </td>
                                                             <td className="px-3 py-2.5 text-xs text-muted-foreground">{h.responsable || '—'}</td>
-                                                            <td className="px-3 py-2.5 text-xs text-muted-foreground">{h.destino || '—'}</td>
+                                                            <td className="px-3 py-2.5 text-xs"><ChipDestino destino={h.destino} /></td>
                                                             <td className="px-3 py-2.5 text-xs text-muted-foreground max-w-[160px] truncate">{h.observaciones || '—'}</td>
                                                         </tr>
                                                     ))}
@@ -272,7 +291,10 @@ const PanelCultivo = ({ cultivoId, onClose }: { cultivoId: number; onClose: () =
                                             className="w-full flex items-center justify-between p-3 bg-muted rounded-xl gap-3 text-left hover:bg-muted/70 transition-colors"
                                         >
                                             <div className="flex items-center gap-3 min-w-0">
-                                                <div className="p-1.5 bg-icon-bg rounded-lg shrink-0"><ClipboardList size={14} className="text-primary" /></div>
+                                                {(() => {
+                                                    const { icono: Icono, tono } = iconoActividad(a.tipo + ' ' + (a.subtipo ?? ''));
+                                                    return <div className={`p-1.5 rounded-lg shrink-0 ${tono}`}><Icono size={14} /></div>;
+                                                })()}
                                                 <div className="min-w-0">
                                                     <p className="text-sm font-semibold text-foreground">{a.tipo}</p>
                                                     <p className="text-xs text-muted-foreground truncate">

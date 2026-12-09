@@ -1,8 +1,9 @@
 import { useNavigate } from 'react-router-dom';
 import {
     AlertCircle, AlertTriangle, Calendar, CheckCircle, ClipboardList,
-    Droplets, Lightbulb, Package, Plane, Plus, Radio, Thermometer,
+    Droplets, Lightbulb, Package, Plus, Radio, Thermometer,
 } from 'lucide-react';
+import { IconoDron } from '../../components/drones/IconoDron';
 import {
     Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
@@ -85,7 +86,7 @@ const InicioInstructor = () => {
         { label: 'Nueva actividad', icon: Plus, ruta: '/actividades' },
         { label: 'Por revisar', icon: CheckCircle, ruta: '/por-revisar' },
         { label: 'Novedades', icon: AlertCircle, ruta: '/novedades' },
-        { label: 'Nuevo vuelo', icon: Plane, ruta: '/drones' },
+        { label: 'Nuevo vuelo', icon: IconoDron, ruta: '/drones' },
     ];
 
     return (
@@ -221,7 +222,7 @@ const InicioInstructor = () => {
 
                     <Card>
                         <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                            <Plane size={16} className="text-primary" />
+                            <IconoDron size={16} className="text-primary" />
                             Último vuelo de dron
                         </h3>
 

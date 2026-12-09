@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { preferenciasNotificacionApi, type PreferenciasNotificacion } from '../api/preferenciasNotificacion';
 import { useNavigate } from 'react-router-dom';
-import { MessageCircle, HelpCircle, Shield, LogOut, ChevronRight, ExternalLink, Loader2, RefreshCw } from 'lucide-react';
+import {
+    AlertTriangle, CalendarClock, ChevronRight, ExternalLink, HelpCircle, Loader2, LogOut, Package, Radio,
+    RefreshCw, Send, Shield, ShieldCheck, type LucideIcon,
+} from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import { Badge, Btn, Card, Modal, PageHeader } from '../components/ui/AgroUI';
 import { useTelegram } from '../hooks/useTelegram';
@@ -12,12 +15,18 @@ const BOT = 'ArGros_bot';
 
 // Las del diseño. Se guardan en el backend y deciden qué avisos le llegan a
 // cada quien, en la campana de la app y en Telegram si lo vinculó.
-const NOTIFICACIONES: { clave: keyof PreferenciasNotificacion; label: string }[] = [
-    { clave: 'alertasSensores', label: 'Alertas de sensores' },
-    { clave: 'stockBajo', label: 'Stock bajo' },
-    { clave: 'actividadesVencidas', label: 'Actividades vencidas' },
-    { clave: 'nuevasIncidencias', label: 'Nuevas incidencias' },
+// Cada una con el icono y el color que ese aviso tiene en el resto del sitio.
+const NOTIFICACIONES: { clave: keyof PreferenciasNotificacion; label: string; icono: LucideIcon; tono: string }[] = [
+    { clave: 'alertasSensores', label: 'Alertas de sensores', icono: Radio, tono: 'bg-sky-100 text-sky-700' },
+    { clave: 'stockBajo', label: 'Stock bajo', icono: Package, tono: 'bg-[#FFF3E0] text-[#F16C07]' },
+    { clave: 'actividadesVencidas', label: 'Actividades vencidas', icono: CalendarClock, tono: 'bg-red-100 text-red-600' },
+    { clave: 'nuevasIncidencias', label: 'Nuevas incidencias', icono: AlertTriangle, tono: 'bg-red-100 text-red-600' },
 ];
+
+/** El cuadrito de color con el icono de cada opcion. */
+const IconoOpcion = ({ icono: Icono, tono }: { icono: LucideIcon; tono: string }) => (
+    <span className={`shrink-0 rounded-lg p-2 ${tono}`}><Icono size={16} /></span>
+);
 
 function Switch({ checked, onChange, disabled = false }: {
     checked: boolean; onChange: (v: boolean) => void; disabled?: boolean;
@@ -132,7 +141,8 @@ export default function Configuracion() {
                         <h3 className="mb-3 font-semibold text-foreground">Privacidad y Seguridad</h3>
                         <div className="space-y-3">
                             <div className="flex items-center justify-between gap-3 border-b border-border py-2">
-                                <div>
+                                <IconoOpcion icono={ShieldCheck} tono="bg-emerald-100 text-emerald-700" />
+                                <div className="flex-1">
                                     <p className="text-sm font-medium text-foreground">Verificación en dos pasos</p>
                                     <p className="text-xs text-muted-foreground">
                                         {errorDosPasos
@@ -150,7 +160,8 @@ export default function Configuracion() {
                             </div>
 
                             <div className="flex items-center justify-between gap-3 py-2">
-                                <div>
+                                <IconoOpcion icono={Send} tono="bg-[#E3F2FD] text-[#229ED9]" />
+                                <div className="flex-1">
                                     <p className="text-sm font-medium text-foreground">Vincular con Telegram</p>
                                     <p className="text-xs text-muted-foreground">
                                         {cargandoEstado
@@ -174,12 +185,12 @@ export default function Configuracion() {
                                         disabled={desvincular.isPending}
                                         onClick={() => desvincular.mutate()}
                                     >
-                                        <MessageCircle size={14} />
+                                        <Send size={14} />
                                         {desvincular.isPending ? 'Desconectando…' : 'Desconectar'}
                                     </Btn>
                                 ) : (
                                     <Btn variant="outline" size="sm" onClick={abrirModal}>
-                                        <MessageCircle size={14} />Vincular
+                                        <Send size={14} />Vincular
                                     </Btn>
                                 )}
                             </div>
@@ -190,8 +201,9 @@ export default function Configuracion() {
                         <h3 className="mb-3 font-semibold text-foreground">Notificaciones</h3>
                         <div className="space-y-3">
                             {NOTIFICACIONES.map((n) => (
-                                <div key={n.clave} className="flex items-center justify-between gap-4 py-1">
-                                    <span className="text-sm text-foreground">{n.label}</span>
+                                <div key={n.clave} className="flex items-center justify-between gap-3 py-1">
+                                    <IconoOpcion icono={n.icono} tono={n.tono} />
+                                    <span className="flex-1 text-sm text-foreground">{n.label}</span>
                                     <Switch
                                         checked={preferencias?.[n.clave] ?? true}
                                         onChange={(v) => cambiarPreferencia(n.clave, v)}
@@ -215,7 +227,7 @@ export default function Configuracion() {
                                     onClick={() => navigate(ruta)}
                                     className="flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors hover:bg-muted"
                                 >
-                                    <Icono size={16} className="text-muted-foreground" />
+                                    <IconoOpcion icono={Icono} tono="bg-muted text-muted-foreground" />
                                     <span className="text-sm text-foreground">{label}</span>
                                     <ChevronRight size={14} className="ml-auto text-muted-foreground" />
                                 </button>
@@ -230,7 +242,7 @@ export default function Configuracion() {
                                 }}
                                 className="flex w-full items-center gap-3 rounded-lg p-2 text-left text-red-600 transition-colors hover:bg-red-50"
                             >
-                                <LogOut size={16} />
+                                <IconoOpcion icono={LogOut} tono="bg-red-100 text-red-600" />
                                 <span className="text-sm font-medium">Cerrar sesión</span>
                             </button>
                         </div>

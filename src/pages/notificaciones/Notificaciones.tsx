@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertCircle, AlertTriangle, Bell, Bug, CalendarDays, Check, Cpu, Package, UserCheck, type LucideIcon } from 'lucide-react';
+import {
+    AlertCircle, AlertTriangle, Bell, Bug, CalendarClock, CalendarDays, Check, CheckCircle, ClipboardList, Cpu, Inbox,
+    MessageSquare, MessageSquareText, Package, RotateCcw, UserCheck, type LucideIcon,
+} from 'lucide-react';
 import { useNotificacionesContext } from '../../context/NotificacionesContext';
 import { tiempoRelativo } from '../../utils/tiempoRelativo';
 import DashboardLayout from '../../components/layout/DashboardLayout';
@@ -31,7 +34,32 @@ const TIPOS: Record<string, EstiloTipo> = {
 
 const POR_DEFECTO: EstiloTipo = { icono: Bell, color: 'text-primary', fondo: 'bg-icon-bg', etiqueta: 'Sistema' };
 
-const estiloDe = (tipo: string) => TIPOS[tipo] ?? POR_DEFECTO;
+/**
+ * Las de tarea llegan todas con el mismo tipo; el titulo dice que paso.
+ * Cada caso toma el color que ese estado ya tiene en el resto del sitio.
+ */
+const AMARILLO = { color: 'text-[#E6B800]', fondo: 'bg-[#FFFAD1]' };
+const NARANJA = { color: 'text-[#F16C07]', fondo: 'bg-[#FFF3E0]' };
+const VERDE = { color: 'text-emerald-600', fondo: 'bg-emerald-100' };
+const POR_TITULO: { claves: string[]; icono: LucideIcon; color: string; fondo: string }[] = [
+    { claves: ['devuelta', 'devolvio'], icono: RotateCcw, color: 'text-red-600', fondo: 'bg-red-100' },
+    { claves: ['aprobada', 'aprobo'], icono: CheckCircle, ...VERDE },
+    { claves: ['novedad atendida', 'respondio'], icono: MessageSquareText, ...VERDE },
+    { claves: ['entrega', 'recibida', 'por revisar'], icono: Inbox, ...NARANJA },
+    { claves: ['recordatorio', 'por vencer', 'cambio de fecha', 'vence'], icono: CalendarClock, ...NARANJA },
+    { claves: ['comentario', 'mensaje'], icono: MessageSquare, color: 'text-sky-600', fondo: 'bg-sky-100' },
+    { claves: ['nueva tarea', 'asignada', 'asignaron'], icono: ClipboardList, ...AMARILLO },
+    { claves: ['nueva novedad', 'reporto'], icono: AlertCircle, color: 'text-amber-600', fondo: 'bg-amber-100' },
+    { claves: ['bienvenid'], icono: UserCheck, ...VERDE },
+];
+
+const estiloDe = (tipo: string, titulo = ''): EstiloTipo => {
+    const base = TIPOS[tipo] ?? POR_DEFECTO;
+    if (tipo !== 'tarea' && tipo !== 'tarea_proxima') return base;
+    const t = titulo.toLowerCase();
+    const caso = POR_TITULO.find((c) => c.claves.some((k) => t.includes(k)));
+    return caso ? { ...base, icono: caso.icono, color: caso.color, fondo: caso.fondo } : base;
+};
 
 /**
  * Los chips de tipo del diseño, que van siempre todos, haya o no
@@ -169,7 +197,7 @@ export default function Notificaciones() {
                             </p>
                             <ul className="space-y-2">
                                 {grupo.items.map((n) => {
-                                    const estilo = estiloDe(n.tipo);
+                                    const estilo = estiloDe(n.tipo, n.titulo);
                                     const Icono = estilo.icono;
                                     return (
                                         <li key={n.id}>

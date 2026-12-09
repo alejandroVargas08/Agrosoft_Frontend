@@ -24,21 +24,21 @@ export const ICONO_MEDIDA: Record<TipoSensor, LucideIcon> = {
 
 /** Cada medida tiene su color en el diseño. */
 export const COLOR_MEDIDA: Record<TipoSensor, string> = {
-    temperatura: 'text-[#F16C07]',
-    humedad: 'text-blue-500',
+    temperatura: 'text-red-500',
+    humedad: 'text-sky-500',
     ph: 'text-primary',
     uv: 'text-[#F59E0B]',
-    luminosidad: 'text-[#F16C07]',
+    luminosidad: 'text-yellow-500',
     otro: 'text-primary',
 };
 
 /** Color de la linea en la grafica del detalle. */
 export const COLOR_GRAFICA: Record<TipoSensor, string> = {
-    temperatura: '#F16C07',
-    humedad: '#3B82F6',
+    temperatura: '#EF4444',
+    humedad: '#0EA5E9',
     ph: '#3A9C50',
     uv: '#F59E0B',
-    luminosidad: '#F59E0B',
+    luminosidad: '#EAB308',
     otro: '#3A9C50',
 };
 
