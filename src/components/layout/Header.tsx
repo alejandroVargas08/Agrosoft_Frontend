@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { AlertCircle, Bell, Menu } from 'lucide-react';
+import { AlertCircle, Bell, Menu, Moon, Sun } from 'lucide-react';
+import { useTema } from '../../hooks/useTema';
 import { InicioUsuario } from '../../hooks/useAuth';
 import { usePermisos } from '../../hooks/permisos/usePermisos';
 import { misFichasApi } from '../../api/instructor';
@@ -19,6 +20,7 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
     const { user } = InicioUsuario();
     const { puede } = usePermisos();
     const navigate = useNavigate();
+    const { oscuro, alternar } = useTema();
     // Si estamos dentro de una ficha (/mis-fichas/12), el selector la muestra elegida
     const fichaActual = useLocation().pathname.match(/^\/mis-fichas\/(\d+)/)?.[1] ?? '';
 
@@ -84,6 +86,16 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
                         className="hidden w-48 text-sm sm:flex"
                     />
                 )}
+
+                <button
+                    type="button"
+                    onClick={alternar}
+                    title={oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo nocturno'}
+                    aria-label={oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo nocturno'}
+                    className={`rounded-lg p-2 transition-colors ${oscuro ? 'text-[#E6B800] hover:bg-[#FFFAD1]' : 'text-violet-600 hover:bg-violet-50'}`}
+                >
+                    {oscuro ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                </button>
 
                 <Link
                     to="/notificaciones"

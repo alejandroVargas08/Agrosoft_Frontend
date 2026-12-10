@@ -4,6 +4,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import App from './App.tsx';
 import './index.css';
 import { BrowserRouter } from 'react-router-dom';
+import { aplicarTema, temaGuardado } from './utils/tema';
+
+// Antes de pintar, para que no parpadee en blanco al recargar de noche
+aplicarTema(temaGuardado());
 
 const queryClient = new QueryClient({
   defaultOptions: {
