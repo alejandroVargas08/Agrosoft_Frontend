@@ -121,6 +121,15 @@
     h1, h2, h3, h4 {
         font-family: 'Poppins', sans-serif;
     }
+
+    /* Tailwind 4 ya no pone la mano en los botones: se devuelve en todo el sitio */
+    button:not(:disabled), [role="button"], a[href], select, summary, label[for],
+    input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled), input[type="file"] {
+        cursor: pointer;
+    }
+    button:disabled, [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
     }
     
 /* Barra de progreso: franjas que avanzan mientras la tarea no esta completa */
