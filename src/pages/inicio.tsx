@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
-  AlertTriangle, BookOpen, ChevronRight, ClipboardList, Cpu, DollarSign,
-  Map as MapIcon, Package, ShoppingCart, Sprout, type LucideIcon,
+  AlertTriangle, BookOpen, ChevronRight, ClipboardList, Coins,
+  Map as MapIcon, Package, Radio, ShoppingCart, Sprout, type LucideIcon,
 } from 'lucide-react';
+import { iconoCultivo } from '../components/cultivos/iconoCultivo';
+import { iconoActividad } from '../components/cultivos/iconoActividad';
 import { Bar, BarChart as ReBarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import { Card, StatCard, StatusBadge } from '../components/ui/AgroUI';
@@ -19,13 +21,13 @@ const COLORES = ['#2d7a3e', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ef4444
 
 const ACCESOS: { label: string; path: string; icono: LucideIcon; color: string }[] = [
   { label: 'Unidades Productivas', path: '/unidades-productivas', icono: Sprout, color: 'bg-emerald-100 text-emerald-700' },
-  { label: 'Lotes y Sublotes', path: '/territorio', icono: MapIcon, color: 'bg-chip-bg text-chip-fg' },
-  { label: 'Actividades', path: '/actividades', icono: ClipboardList, color: 'bg-blue-100 text-blue-700' },
+  { label: 'Lotes y Sublotes', path: '/territorio', icono: MapIcon, color: 'bg-lime-100 text-lime-700' },
+  { label: 'Actividades', path: '/actividades', icono: ClipboardList, color: 'bg-[#FFFAD1] text-[#B08D00]' },
   { label: 'Incidencias', path: '/incidencias', icono: AlertTriangle, color: 'bg-red-100 text-red-700' },
-  { label: 'Inventario', path: '/inventario', icono: Package, color: 'bg-blue-100 text-blue-700' },
+  { label: 'Inventario', path: '/inventario', icono: Package, color: 'bg-[#FFF3E0] text-[#F16C07]' },
   { label: 'Ventas', path: '/ventas', icono: ShoppingCart, color: 'bg-purple-100 text-purple-700' },
   { label: 'Wiki EPA', path: '/wiki-epa', icono: BookOpen, color: 'bg-teal-100 text-teal-700' },
-  { label: 'Sensores IoT', path: '/sensores-iot', icono: Cpu, color: 'bg-indigo-100 text-indigo-700' },
+  { label: 'Sensores IoT', path: '/sensores-iot', icono: Radio, color: 'bg-sky-100 text-sky-700' },
 ];
 
 const fmtPesos = (valor: number) =>
@@ -44,9 +46,15 @@ function FilaActividad({ actividad }: { actividad: Actividad }) {
       to={`/actividades/${actividad.id}`}
       className="flex items-center justify-between gap-3 border-b border-border py-2 last:border-0"
     >
-      <div className="min-w-0">
-        <p className="truncate text-sm font-medium text-foreground">{titulo}</p>
-        <p className="text-xs text-muted-foreground">{fmtFecha(actividad.fecha)}</p>
+      <div className="flex min-w-0 items-center gap-2.5">
+        {(() => {
+          const { icono: Icono, tono } = iconoActividad(actividad.tipo + ' ' + (actividad.subtipo ?? ''));
+          return <span className={`shrink-0 rounded-lg p-1.5 ${tono}`}><Icono size={14} /></span>;
+        })()}
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium text-foreground">{titulo}</p>
+          <p className="text-xs text-muted-foreground">{fmtFecha(actividad.fecha)}</p>
+        </div>
       </div>
       <StatusBadge status={actividad.estado ?? 'pendiente'} />
     </Link>
@@ -134,11 +142,11 @@ export default function Inicio() {
             value={cargandoResumen ? '—' : incidenciasAbiertas}
           />
           <StatCard
-            icon={DollarSign} label="Ventas del Mes" color="primary"
+            icon={Coins} label="Ventas del Mes" color="emerald"
             value={cargandoResumen ? '—' : fmtPesos(ventasDelMes)}
           />
           <StatCard
-            icon={Cpu} label="Sensores Activos" color="blue"
+            icon={Radio} label="Sensores Activos" color="sky"
             value={cargandoResumen ? '—' : `${sensoresEnLinea}/${sensoresTotal}`}
           />
         </div>
@@ -175,7 +183,7 @@ export default function Inicio() {
           </Card>
 
           <Card>
-            <h3 className="mb-3 font-semibold text-foreground">Producción este mes (kg)</h3>
+            <h3 className="mb-3 font-semibold text-foreground">Producción de los últimos meses (kg)</h3>
             {cargandoProduccion ? (
               <div className="h-[150px] animate-pulse rounded bg-muted" />
             ) : ultimaProduccion.length === 0 ? (
@@ -192,7 +200,7 @@ export default function Inicio() {
                       key={cultivo}
                       dataKey={cultivo}
                       name={cultivo}
-                      fill={COLORES[i % COLORES.length]}
+                      fill={iconoCultivo(cultivo).hex === '#2d7a3e' ? COLORES[i % COLORES.length] : iconoCultivo(cultivo).hex}
                       radius={[3, 3, 0, 0]}
                     />
                   ))}

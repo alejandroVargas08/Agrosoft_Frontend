@@ -29,13 +29,14 @@ const TarjetaFicha = ({ ficha }: { ficha: FichaConResumen }) => {
 
             <p className="font-bold text-foreground text-lg font-mono">{ficha.ficha}</p>
             <p className="text-sm text-muted-foreground mb-1">{ficha.nombre}</p>
-            <Badge color="info">{ficha.tipo}</Badge>
+            {/* Tecnologo violeta, tecnico azul cielo: se distinguen de un vistazo */}
+            <Badge color={/^tecn[oó]logo/i.test(ficha.tipo ?? '') ? 'violet' : 'sky'}>{ficha.tipo}</Badge>
 
             <div className="grid grid-cols-2 gap-2 mt-3 text-xs">
                 <Dato titulo="Aprendices" valor={ficha.aprendices} />
                 <Dato titulo="Tareas activas" valor={ficha.tareasActivas} />
                 <Dato titulo="Por revisar" valor={ficha.porRevisar} color="text-[#F16C07]" />
-                <Dato titulo="Novedades" valor={ficha.novedades} color="text-red-600" />
+                <Dato titulo="Novedades" valor={ficha.novedades} color="text-amber-600" />
             </div>
 
             <div className="text-xs text-muted-foreground mt-2 mb-3">

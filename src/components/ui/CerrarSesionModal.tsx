@@ -80,6 +80,7 @@ export function CerrarSesionModal({ abierto, onCancelar, onConfirmar }: CerrarSe
               ref={botonCancelarRef}
               onClick={onCancelar}
               disabled={cargando}
+              data-cancelar
               className="flex-1 rounded-xl border border-[#E5E7EB] bg-white py-3 font-semibold text-[#111827] transition hover:bg-[#F9FAFB] disabled:opacity-50"
             >
               Cancelar

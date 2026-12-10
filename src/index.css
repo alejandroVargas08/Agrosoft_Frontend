@@ -138,3 +138,13 @@
 @media (prefers-reduced-motion: reduce) {
     .barra-en-curso { animation: none; }
 }
+
+/* Todos los "Cancelar" del sitio: rojo difuminado */
+[data-cancelar] {
+    background-color: #fef2f2 !important;
+    color: #dc2626 !important;
+    border: 1px solid #fecaca !important;
+}
+[data-cancelar]:hover:not(:disabled) {
+    background-color: #fee2e2 !important;
+}

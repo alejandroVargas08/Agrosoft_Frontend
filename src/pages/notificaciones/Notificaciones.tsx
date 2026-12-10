@@ -84,8 +84,25 @@ const LECTURA = [
 type FiltroLectura = (typeof LECTURA)[number]['valor'];
 
 const CHIP = 'px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ';
-const CHIP_ACTIVO = 'bg-primary text-white';
-const CHIP_INACTIVO = 'bg-muted text-muted-foreground hover:bg-primary/10';
+const CHIP_INACTIVO = 'border border-transparent bg-muted text-muted-foreground hover:bg-primary/10';
+
+/**
+ * El chip elegido va difuminado con un color propio: "Todas" y "Todos los
+ * tipos" en azul; cada tipo con el color de su icono en la lista.
+ */
+const CHIP_COLOR: Record<string, string> = {
+    todas: 'border border-sky-300 bg-sky-50 text-sky-700',
+    sin_leer: 'border border-emerald-300 bg-emerald-50 text-emerald-700',
+    leidas: 'border border-slate-300 bg-slate-100 text-slate-700',
+    '': 'border border-sky-300 bg-sky-50 text-sky-700',
+    Sensor: 'border border-red-200 bg-red-50 text-red-600',
+    Stock: 'border border-[#F16C07]/40 bg-[#FFF3E0] text-[#F16C07]',
+    Tarea: 'border border-[#E6B800]/50 bg-[#FFFAD1] text-[#B08D00]',
+    'Diagnóstico': 'border border-purple-200 bg-purple-50 text-purple-600',
+    Novedad: 'border border-amber-300 bg-amber-50 text-amber-700',
+    Solicitud: 'border border-cyan-200 bg-cyan-50 text-cyan-700',
+};
+const chipActivo = (clave: string) => CHIP_COLOR[clave] ?? 'border border-emerald-300 bg-emerald-50 text-emerald-700';
 
 /** Hoy, Ayer, o la fecha larga. */
 function etiquetaDelDia(iso: string) {
@@ -151,7 +168,7 @@ export default function Notificaciones() {
                         <button
                             key={f.valor}
                             onClick={() => setLectura(f.valor)}
-                            className={CHIP + (lectura === f.valor ? CHIP_ACTIVO : CHIP_INACTIVO)}
+                            className={CHIP + (lectura === f.valor ? chipActivo(f.valor) : CHIP_INACTIVO)}
                         >
                             {f.label}
                         </button>
@@ -160,7 +177,7 @@ export default function Notificaciones() {
                     <span className="text-xs text-muted-foreground">|</span>
                     <button
                         onClick={() => setCategoria('')}
-                        className={CHIP + (categoria === '' ? CHIP_ACTIVO : CHIP_INACTIVO)}
+                        className={CHIP + (categoria === '' ? chipActivo('') : CHIP_INACTIVO)}
                     >
                         Todos los tipos
                     </button>
@@ -168,7 +185,7 @@ export default function Notificaciones() {
                         <button
                             key={c.label}
                             onClick={() => setCategoria(c.label)}
-                            className={CHIP + (categoria === c.label ? CHIP_ACTIVO : CHIP_INACTIVO)}
+                            className={CHIP + (categoria === c.label ? chipActivo(c.label) : CHIP_INACTIVO)}
                         >
                             {c.label}
                         </button>

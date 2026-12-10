@@ -83,7 +83,7 @@ export default function HistorialSensor({ sensor, titulo }: Props) {
                             key={r.valor}
                             onClick={() => setRango(r.valor)}
                             className={`rounded-md px-2 py-1 text-xs font-semibold transition-all ${
-                                rango === r.valor ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'
+                                rango === r.valor ? 'border border-emerald-300 bg-emerald-50 text-emerald-700' : 'bg-muted text-muted-foreground'
                             }`}
                         >
                             {r.valor}

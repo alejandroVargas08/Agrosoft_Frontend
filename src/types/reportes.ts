@@ -35,6 +35,9 @@ export interface ReporteGeneral {
 export interface FilaClima {
     periodo: string;
     temperatura: number | null;
+    /** La mas baja y la mas alta del tramo (puede faltar si el backend es viejo) */
+    temperaturaMin?: number | null;
+    temperaturaMax?: number | null;
     humedad: number | null;
     uv: number | null;
 }

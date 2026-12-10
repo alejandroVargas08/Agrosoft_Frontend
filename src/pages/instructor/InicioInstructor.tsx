@@ -82,19 +82,24 @@ const InicioInstructor = () => {
     const nombreSesion = user?.nombre ?? user?.nombres ?? user?.name ?? '';
     const primerNombre = nombreSesion.split(' ')[0];
 
+    // Cada acceso con el color de lo que abre, igual que en el resto del sitio
     const accesos = [
-        { label: 'Nueva actividad', icon: Plus, ruta: '/actividades' },
-        { label: 'Por revisar', icon: CheckCircle, ruta: '/por-revisar' },
-        { label: 'Novedades', icon: AlertCircle, ruta: '/novedades' },
-        { label: 'Nuevo vuelo', icon: IconoDron, ruta: '/drones' },
+        { label: 'Nueva actividad', icon: Plus, ruta: '/actividades', tono: 'text-primary' },
+        { label: 'Por revisar', icon: CheckCircle, ruta: '/por-revisar', tono: 'text-[#F16C07]' },
+        { label: 'Novedades', icon: AlertCircle, ruta: '/novedades', tono: 'text-amber-600' },
+        { label: 'Nuevo vuelo', icon: IconoDron, ruta: '/drones', tono: 'text-sky-600' },
     ];
+
+    // El saludo segun la hora, como en el Inicio del administrador
+    const hora = new Date().getHours();
+    const saludo = hora >= 6 && hora < 12 ? 'Buenos días' : hora >= 12 && hora < 18 ? 'Buenas tardes' : 'Buenas noches';
 
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto p-4 sm:p-6">
                 <div className="mb-6">
                     <h1 className="text-2xl font-bold text-foreground">
-                        Buenos días{primerNombre ? ', ' + primerNombre : ''}
+                        {saludo}{primerNombre ? ', ' + primerNombre : ''}
                     </h1>
                     <p className="text-sm text-muted-foreground mt-1">{hoy()}</p>
                 </div>
@@ -105,7 +110,7 @@ const InicioInstructor = () => {
                             icon={ClipboardList}
                             label="Por revisar"
                             value={porRevisar}
-                            color={porRevisar > 0 ? 'amber' : 'emerald'}
+                            color="orange"
                         />
                     </button>
 
@@ -123,7 +128,7 @@ const InicioInstructor = () => {
                             icon={AlertCircle}
                             label="Novedades abiertas"
                             value={novedadesAbiertas}
-                            color={novedadesAbiertas > 0 ? 'amber' : 'emerald'}
+                            color="yellow"
                         />
                     </button>
 
@@ -131,7 +136,7 @@ const InicioInstructor = () => {
                         icon={Package}
                         label="Insumos bajos"
                         value={insumosBajos}
-                        color={insumosBajos > 0 ? 'red' : 'emerald'}
+                        color="orange"
                     />
 
                     <button type="button" onClick={() => navigate('/sensores-iot')} className="text-left cursor-pointer">
@@ -192,12 +197,16 @@ const InicioInstructor = () => {
                                         <span
                                             className={
                                                 'shrink-0 text-xs font-bold px-2 py-1 rounded-lg ' +
-                                                (plazo.diasRestantes <= 3
-                                                    ? 'bg-red-100 text-red-700'
-                                                    : 'bg-[#FFF3E0] text-[#F16C07]')
+                                                (plazo.diasRestantes < 0 ? 'bg-red-100 text-red-700'
+                                                    : plazo.diasRestantes <= 1 ? 'bg-[#FFF3E0] text-[#F16C07]'
+                                                        : plazo.diasRestantes <= 3 ? 'bg-[#FFFAD1] text-[#B08D00]'
+                                                            : 'bg-muted text-muted-foreground')
                                             }
                                         >
-                                            {plazo.diasRestantes}d restantes
+                                            {plazo.diasRestantes < 0 ? 'Vencida'
+                                                : plazo.diasRestantes === 0 ? 'Vence hoy'
+                                                    : plazo.diasRestantes === 1 ? 'Vence mañana'
+                                                        : 'En ' + plazo.diasRestantes + ' días'}
                                         </span>
                                     </div>
                                 ))}
@@ -275,7 +284,7 @@ const InicioInstructor = () => {
                                     onClick={() => navigate(acceso.ruta)}
                                     className="flex flex-col items-center gap-1.5 p-3 bg-muted rounded-xl hover:bg-primary/10 transition text-center"
                                 >
-                                    <acceso.icon size={18} className="text-primary" />
+                                    <acceso.icon size={18} className={acceso.tono} />
                                     <span className="text-xs font-semibold text-foreground leading-tight">
                                         {acceso.label}
                                     </span>

@@ -15,6 +15,14 @@ const FILTROS: { label: string; estado: EstadoIncidencia | 'Todas' }[] = [
     { label: 'Resueltas', estado: 'resolved' },
 ];
 
+// El filtro elegido, difuminado con el color del estado (abierta amarillo, en tratamiento naranja, resuelta verde)
+const FILTRO_ACTIVO: Record<EstadoIncidencia | 'Todas', string> = {
+    Todas: 'border border-sky-300 bg-sky-50 text-sky-700',
+    open: 'border border-[#E6B800]/50 bg-[#FFFAD1] text-[#B08D00]',
+    in_treatment: 'border border-[#F16C07]/40 bg-[#FFF3E0] text-[#F16C07]',
+    resolved: 'border border-emerald-300 bg-emerald-50 text-emerald-700',
+};
+
 const SIGUIENTE_ESTADO: Record<EstadoIncidencia, EstadoIncidencia> = {
     open: 'in_treatment',
     in_treatment: 'resolved',
@@ -104,7 +112,7 @@ const Incidencias = () => {
                         <button
                             key={f.label}
                             onClick={() => setFiltro(f.estado)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${filtro === f.estado ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'}`}
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${filtro === f.estado ? FILTRO_ACTIVO[f.estado] : 'border border-transparent bg-muted text-muted-foreground'}`}
                         >
                             {f.label}
                         </button>

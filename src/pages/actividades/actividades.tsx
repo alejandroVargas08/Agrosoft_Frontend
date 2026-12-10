@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ClipboardList, Package, Plus, UserCheck } from 'lucide-react';
+import { ClipboardList, Plus, UserCheck, PackagePlus } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import { BarraProgreso, Btn, EmptyState, Input, Modal, PageHeader, Select, Textarea } from '../../components/ui/AgroUI';
 import ModalProductos from '../../components/actividadDetalle/ModalProductos';
@@ -17,6 +17,14 @@ import { iconoActividad } from '../../components/cultivos/iconoActividad';
 import { fechaCorta } from '../../utils/fechaCorta';
 
 const FILTROS = ['Todas', 'Pendiente', 'En progreso', 'Finalizada'];
+
+// El filtro elegido se pinta difuminado con el color de su estado
+const FILTRO_ACTIVO: Record<string, string> = {
+    Todas: 'border border-sky-300 bg-sky-50 text-sky-700',
+    Pendiente: 'border border-[#E6B800]/50 bg-[#FFFAD1] text-[#B08D00]',
+    'En progreso': 'border border-[#F16C07]/40 bg-[#FFF3E0] text-[#F16C07]',
+    Finalizada: 'border border-emerald-300 bg-emerald-50 text-emerald-700',
+};
 
 // El chip del estado, con los colores del sistema.
 // El backend guarda "Completada"; se deja "Finalizada" por si llega así.
@@ -134,7 +142,7 @@ const Actividades = () => {
         setProductosAbierto(false);
     };
 
-    const textoSeleccion = `Elegiste ${seleccionPendiente.length} producto${
+    const textoSeleccion = `Elegiste ${seleccionPendiente.length} insumo${
         seleccionPendiente.length === 1 ? '' : 's'
     }. Indica a qué actividad se apartan.`;
 
@@ -179,8 +187,8 @@ const Actividades = () => {
                     subtitle="Labores y Tareas de Campo"
                     action={
                         <div className="flex gap-2">
-                            <Btn variant="outline" onClick={() => abrirProductos(null)}>
-                                <Package size={16} />Productos
+                            <Btn variant="outline" onClick={() => abrirProductos(null)} className="!border-sky-200 !bg-sky-50 !text-sky-700 hover:!bg-sky-100">
+                                <PackagePlus size={16} />Insumos
                             </Btn>
                             {puedeGestionar && (
                                 <Btn onClick={() => setModalNueva(true)}>
@@ -192,9 +200,10 @@ const Actividades = () => {
                 />
 
                 {pendientes > 0 && (
-                    <div className="mb-4 flex items-center gap-3 rounded-xl border border-primary/20 bg-icon-bg p-3">
-                        <div className="rounded-lg bg-primary/10 p-2">
-                            <ClipboardList size={16} className="text-primary" />
+                    // Amarillo, como "Tareas pendientes" del Inicio y la etiqueta "Asignada"
+                    <div className="mb-4 flex items-center gap-3 rounded-xl border border-[#E6B800]/40 bg-[#FFFAD1]/60 p-3">
+                        <div className="rounded-lg bg-[#FFF0A0] p-2">
+                            <ClipboardList size={16} className="text-[#B08D00]" />
                         </div>
                         <div className="flex-1">
                             <p className="text-sm font-semibold text-foreground">{textoPendientes}</p>
@@ -202,7 +211,7 @@ const Actividades = () => {
                                 Tienes actividades asignadas por tu instructor
                             </p>
                         </div>
-                        <Btn size="sm" variant="outline" onClick={() => navigate('/mis-tareas')}>
+                        <Btn size="sm" variant="outline" onClick={() => navigate('/mis-tareas')} className="!border-[#E6B800]/50 !text-[#B08D00] hover:!bg-[#FFF0A0]">
                             Ver tareas
                         </Btn>
                     </div>
@@ -215,8 +224,8 @@ const Actividades = () => {
                             onClick={() => setFiltroEstado(f)}
                             className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
                                 filtroEstado === f
-                                    ? 'bg-primary text-white'
-                                    : 'bg-muted text-muted-foreground hover:bg-primary/10'
+                                    ? FILTRO_ACTIVO[f] ?? FILTRO_ACTIVO.Todas
+                                    : 'border border-transparent bg-muted text-muted-foreground hover:bg-primary/10'
                             }`}
                         >
                             {f}
@@ -323,9 +332,9 @@ const Actividades = () => {
                                                 <button
                                                     type="button"
                                                     onClick={(e) => { e.stopPropagation(); abrirProductos(actividad.id); }}
-                                                    className="flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-primary/70"
+                                                    className="flex items-center gap-1 text-xs font-semibold text-sky-700 transition-colors hover:text-sky-700/70"
                                                 >
-                                                    <Package size={11} />Productos
+                                                    <PackagePlus size={11} />Insumos
                                                 </button>
                                             )}
                                         </div>

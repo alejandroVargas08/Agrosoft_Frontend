@@ -6,6 +6,7 @@ import { Badge, Btn, Card, EmptyState, Modal, PageHeader, Textarea } from '../..
 import { VisorEvidencias } from '../../components/instructor/GaleriaEvidencias';
 import { useRevision } from '../../hooks/instructor/useRevision';
 import type { EntregaPorRevisar } from '../../hooks/instructor/useRevision';
+import { iconoActividad } from '../../components/cultivos/iconoActividad';
 
 type Decision = { entrega: EntregaPorRevisar; accion: 'aprobar' | 'devolver' };
 
@@ -24,6 +25,13 @@ const fechaHora = (valor: string | null) => {
     const dia = d.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' }).replace(/ de /g, ' ');
     const hora = d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: true });
     return `${dia}, ${hora}`;
+};
+
+/** Cuanto lleva esperando la entrega: rojo pasada una semana, naranja pasados 2 dias. */
+const colorEspera = (valor: string | null) => {
+    if (!valor) return '';
+    const dias = (Date.now() - new Date(valor).getTime()) / 86_400_000;
+    return dias > 7 ? 'font-semibold text-red-600' : dias > 2 ? 'font-semibold text-[#F16C07]' : '';
 };
 
 const haceCuanto = (valor: string | null) => {
@@ -124,9 +132,16 @@ const Revision = () => {
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <p className="font-semibold text-foreground">{entrega.aprendiz}</p>
-                                            <p className="text-sm text-muted-foreground">{entrega.actividad}</p>
+                                            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                                                {(() => {
+                                                    const { icono: Icono, tono } = iconoActividad(entrega.actividad);
+                                                    return <span className={`rounded-md p-0.5 ${tono}`}><Icono size={13} /></span>;
+                                                })()}
+                                                {entrega.actividad}
+                                            </p>
                                             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                                                <span className="inline-flex items-center gap-1">
+                                                {/* La que lleva mas de una semana esperando sale en rojo; mas de 2 dias, naranja */}
+                                                <span className={`inline-flex items-center gap-1 ${colorEspera(asignacion.entregadaEn)}`}>
                                                     <Upload size={12} />Entregó {haceCuanto(asignacion.entregadaEn)}
                                                 </span>
                                                 <span className="inline-flex items-center gap-1">
@@ -185,10 +200,10 @@ const Revision = () => {
                                             )}
 
                                             <div className="flex justify-end gap-3 pt-2">
-                                                <Btn variant="outline" onClick={() => decidir(entrega, 'devolver')} className="justify-center min-w-40">
+                                                <Btn variant="outline" onClick={() => decidir(entrega, 'devolver')} className="justify-center min-w-40 !border-red-200 !bg-red-50 !text-red-600 hover:!bg-red-100">
                                                     <X size={16} />Devolver
                                                 </Btn>
-                                                <Btn onClick={() => decidir(entrega, 'aprobar')} className="justify-center min-w-40">
+                                                <Btn variant="outline" onClick={() => decidir(entrega, 'aprobar')} className="justify-center min-w-40 !border-emerald-200 !bg-emerald-50 !text-emerald-700 hover:!bg-emerald-100">
                                                     <Check size={16} />Aprobar
                                                 </Btn>
                                             </div>
@@ -248,11 +263,14 @@ const Revision = () => {
                             />
 
                             <div className="flex gap-3">
+                                {/* Difuminados, igual que los botones de la tarjeta */}
                                 <Btn
-                                    variant={esAprobar ? 'primary' : 'danger'}
+                                    variant="outline"
                                     disabled={procesando || faltaMotivo}
                                     onClick={confirmar}
-                                    className="flex-1 justify-center"
+                                    className={`flex-1 justify-center ${esAprobar
+                                        ? '!border-emerald-200 !bg-emerald-50 !text-emerald-700 hover:!bg-emerald-100'
+                                        : '!border-red-600 !bg-red-600 !text-white hover:!bg-red-700'}`}
                                 >
                                     {procesando ? 'Guardando...' : esAprobar ? 'Aprobar' : 'Devolver'}
                                 </Btn>

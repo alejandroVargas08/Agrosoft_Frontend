@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-    Activity, AlertCircle, Award, BookOpen, Calendar, CheckCircle, Clock, GraduationCap, Hash,
+    Activity, AlertCircle, Award, BookOpen, Calendar, CheckCircle, ClipboardCheck, Clock, GraduationCap, Hash, Users,
     Mail, MapPin, Pencil, Phone,
 } from 'lucide-react';
 import { useMisTareas } from '../hooks/instructor/useMisTareas';
 import { useMisNovedades } from '../hooks/novedades/useMisNovedades';
+import { useMisFichas } from '../hooks/instructor/useMisFichas';
 import logoAgrosoft from '../assets/img/logo-agrosoft.png';
 import { usePerfil } from '../hooks/usePerfil';
 import DashboardLayout from '../components/layout/DashboardLayout';
@@ -51,6 +52,31 @@ const ResumenAprendiz = () => {
         { icono: CheckCircle, etiqueta: 'Tareas aprobadas', valor: conteos.Aprobadas, tono: 'bg-emerald-100 text-emerald-700' },
         { icono: Clock, etiqueta: 'Horas acumuladas', valor: horas + 'h', tono: 'bg-violet-100 text-violet-700' },
         { icono: AlertCircle, etiqueta: 'Novedades reportadas', valor: novedades.length, tono: 'bg-amber-100 text-amber-700' },
+    ];
+    return (
+        <Card>
+            <h3 className="mb-2 font-semibold text-foreground">Mi resumen</h3>
+            {filas.map(({ icono: Icono, etiqueta, valor, tono }) => (
+                <div key={etiqueta} className="flex items-center gap-3 border-b border-border py-2.5 last:border-0">
+                    <span className={`rounded-lg p-2 ${tono}`}><Icono size={16} /></span>
+                    <p className="flex-1 text-sm text-muted-foreground">{etiqueta}</p>
+                    <p className="text-lg font-bold text-foreground">{valor}</p>
+                </div>
+            ))}
+        </Card>
+    );
+};
+
+/** El resumen del instructor: sus fichas y lo que tiene pendiente, con los colores del Inicio. */
+const ResumenInstructor = () => {
+    const { fichas } = useMisFichas();
+    const suma = (campo: 'aprendices' | 'porRevisar' | 'novedades') =>
+        fichas.reduce((total, f) => total + (f[campo] ?? 0), 0);
+    const filas = [
+        { icono: GraduationCap, etiqueta: 'Fichas a cargo', valor: fichas.length, tono: 'bg-sky-100 text-sky-700' },
+        { icono: Users, etiqueta: 'Aprendices', valor: suma('aprendices'), tono: 'bg-emerald-100 text-emerald-700' },
+        { icono: ClipboardCheck, etiqueta: 'Entregas por revisar', valor: suma('porRevisar'), tono: 'bg-[#FFF3E0] text-[#F16C07]' },
+        { icono: AlertCircle, etiqueta: 'Novedades abiertas', valor: suma('novedades'), tono: 'bg-amber-100 text-amber-700' },
     ];
     return (
         <Card>
@@ -113,7 +139,7 @@ export default function Perfil() {
 
                 {/* El aprendiz ve su resumen; los demas roles, el logo para
                     cerrar el hueco (en movil no se muestra). */}
-                    {rol === 'Aprendiz' ? <ResumenAprendiz /> : (
+                    {rol === 'Aprendiz' ? <ResumenAprendiz /> : rol === 'Instructor' ? <ResumenInstructor /> : (
                     <div className="hidden flex-1 flex-col items-center justify-center gap-3 py-6 opacity-40 lg:flex">
                         <img src={logoAgrosoft} alt="" className="w-full max-w-[220px] rounded-3xl object-cover" />
                         <div className="text-center">

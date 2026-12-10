@@ -78,12 +78,12 @@ export default function ModalProductos({ abierto, onCerrar, yaReservados, onConf
     if (!abierto) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+        <div data-modal className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
             <div className="absolute inset-0 bg-black/40" onClick={cerrar} />
 
             <div className="relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl bg-card shadow-2xl sm:max-h-[85vh] sm:max-w-2xl sm:rounded-2xl">
                 <header className="flex shrink-0 items-center gap-3 border-b border-border p-4">
-                    <h3 className="flex-1 font-semibold text-foreground">Productos</h3>
+                    <h3 className="flex-1 font-semibold text-foreground">Insumos</h3>
                     <button
                         onClick={cerrar}
                         className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted"
@@ -99,7 +99,7 @@ export default function ModalProductos({ abierto, onCerrar, yaReservados, onConf
                         <input
                             value={busqueda}
                             onChange={(e) => setBusqueda(e.target.value)}
-                            placeholder="Buscar producto por nombre..."
+                            placeholder="Buscar insumo por nombre..."
                             className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
                             autoFocus
                         />
@@ -122,7 +122,7 @@ export default function ModalProductos({ abierto, onCerrar, yaReservados, onConf
                             <p className="mb-1 text-sm font-semibold text-foreground">Sin resultados</p>
                             <p className="text-xs text-muted-foreground">
                                 {termino
-                                    ? `No hay productos con "${busqueda}"`
+                                    ? `No hay insumos con "${busqueda}"`
                                     : 'Todos los insumos del inventario ya están reservados en esta actividad'}
                             </p>
                         </div>
@@ -194,7 +194,7 @@ export default function ModalProductos({ abierto, onCerrar, yaReservados, onConf
                                             <button
                                                 onClick={() => ajustar(insumo, 1)}
                                                 disabled={sinStock}
-                                                className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary/90 disabled:opacity-40"
+                                                className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 disabled:opacity-40"
                                             >
                                                 Agregar
                                             </button>
@@ -211,12 +211,12 @@ export default function ModalProductos({ abierto, onCerrar, yaReservados, onConf
                         <div>
                             <p className="text-sm font-semibold text-foreground">
                                 {seleccionados > 0
-                                    ? `${seleccionados} producto${seleccionados === 1 ? '' : 's'} seleccionado${seleccionados === 1 ? '' : 's'}`
-                                    : 'Ningún producto seleccionado'}
+                                    ? `${seleccionados} insumo${seleccionados === 1 ? '' : 's'} seleccionado${seleccionados === 1 ? '' : 's'}`
+                                    : 'Ningún insumo seleccionado'}
                             </p>
                             <p className="mt-0.5 text-xs text-muted-foreground">
                                 {seleccionados === 0
-                                    ? 'Agrega al menos un producto para confirmar'
+                                    ? 'Agrega al menos un insumo para confirmar'
                                     : 'Se reservarán para esta actividad'}
                             </p>
                         </div>

@@ -1,10 +1,24 @@
 import { useState } from 'react';
-import { Plus, Syringe } from 'lucide-react';
+import { Bug, Microscope, Plus, SprayCan, Target, type LucideIcon } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import { Btn, Card, Input, Modal, PageHeader, Select, StatusBadge } from '../components/ui/AgroUI';
 import { useTratamientos } from '../hooks/useTratamientos';
 import { usePermisos } from '../hooks/permisos/usePermisos';
 import type { EstadoTratamiento } from '../types/tratamientos';
+
+/**
+ * Icono segun el tratamiento: trampas una diana, controles biologicos
+ * (hongos y bacterias que atacan la plaga) un microscopio, cebos un bicho,
+ * y lo que se aplica con bomba un atomizador violeta, como los fungicidas.
+ */
+const iconoTratamiento = (producto: string): { icono: LucideIcon; tono: string } => {
+    const p = (producto ?? '').toLowerCase();
+    if (p.includes('trampa')) return { icono: Target, tono: 'bg-sky-100 text-sky-700' };
+    if (p.includes('beauveria') || p.includes('trichoderma') || p.includes('bacillus') || p.includes('metarhizium'))
+        return { icono: Microscope, tono: 'bg-emerald-100 text-emerald-700' };
+    if (p.includes('cebo')) return { icono: Bug, tono: 'bg-amber-100 text-amber-800' };
+    return { icono: SprayCan, tono: 'bg-violet-100 text-violet-700' };
+};
 
 const SIGUIENTE_ESTADO: Record<EstadoTratamiento, EstadoTratamiento> = {
     scheduled: 'applied',
@@ -49,9 +63,14 @@ const Tratamientos = () => {
                     {tratamientos.map((t) => (
                         <Card key={t.id} className="p-3">
                             <div className="flex items-start justify-between mb-2">
-                                <div className="p-1.5 bg-[#FFF3E0] rounded-lg">
-                                    <Syringe size={14} className="text-[#F16C07]" />
+                                {(() => {
+                                    const { icono: Icono, tono } = iconoTratamiento(t.producto);
+                                    return (
+                                <div className={`p-1.5 rounded-lg ${tono}`}>
+                                    <Icono size={14} />
                                 </div>
+                                    );
+                                })()}
                                 <button
                                     onClick={() => cambiarEstado(t.id, SIGUIENTE_ESTADO[t.estado])}
                                     disabled={!puede('incidencias.gestionar')}

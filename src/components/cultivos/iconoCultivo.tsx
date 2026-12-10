@@ -16,15 +16,17 @@ export const IconoAguacate = ({ size = 24, ...rest }: SVGProps<SVGSVGElement> & 
 );
 
 /** Icono y color segun el cultivo (se mira el nombre). Los que no esten, la hoja verde. */
-const CULTIVOS: { claves: string[]; icono: Icono; tono: string }[] = [
-    { claves: ['cafe', 'café'], icono: Bean, tono: 'bg-amber-100 text-amber-800' },
-    { claves: ['aguacate'], icono: IconoAguacate, tono: 'bg-green-100 text-green-700' },
-    { claves: ['lulo', 'naranja', 'limon', 'limón', 'mandarina', 'citric'], icono: Citrus, tono: 'bg-[#FFF3E0] text-[#F16C07]' },
-    { claves: ['mora', 'uva', 'fresa', 'arandano', 'arándano'], icono: Grape, tono: 'bg-purple-100 text-purple-700' },
-    { claves: ['platano', 'plátano', 'banano', 'guineo'], icono: Banana, tono: 'bg-[#FFFAD1] text-[#E6B800]' },
+// hex: el mismo color para las graficas (Reportes), que no aceptan clases de Tailwind
+const CULTIVOS: { claves: string[]; icono: Icono; tono: string; hex: string }[] = [
+    { claves: ['cafe', 'café'], icono: Bean, tono: 'bg-amber-100 text-amber-800', hex: '#92400E' },
+    { claves: ['aguacate'], icono: IconoAguacate, tono: 'bg-green-100 text-green-700', hex: '#15803D' },
+    { claves: ['lulo', 'naranja', 'limon', 'limón', 'mandarina', 'citric'], icono: Citrus, tono: 'bg-[#FFF3E0] text-[#F16C07]', hex: '#F16C07' },
+    { claves: ['mora', 'uva', 'fresa', 'arandano', 'arándano'], icono: Grape, tono: 'bg-purple-100 text-purple-700', hex: '#7E22CE' },
+    { claves: ['platano', 'plátano', 'banano', 'guineo'], icono: Banana, tono: 'bg-[#FFFAD1] text-[#E6B800]', hex: '#E6B800' },
 ];
 
-export const iconoCultivo = (nombre: string): { icono: Icono; tono: string } => {
+export const iconoCultivo = (nombre: string): { icono: Icono; tono: string; hex: string } => {
     const n = nombre.toLowerCase();
-    return CULTIVOS.find((c) => c.claves.some((k) => n.includes(k))) ?? { icono: Leaf, tono: 'bg-icon-bg text-primary' };
+    return CULTIVOS.find((c) => c.claves.some((k) => n.includes(k)))
+        ?? { icono: Leaf, tono: 'bg-icon-bg text-primary', hex: '#2d7a3e' };
 };

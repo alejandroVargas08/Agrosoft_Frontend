@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertCircle, Leaf, Package, Wrench } from 'lucide-react';
+import { AlertCircle, MessageCircle, Package, Sprout, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import { Badge, Btn, Card, EmptyState, Modal, PageHeader, Tab, Textarea } from '../../components/ui/AgroUI';
@@ -10,19 +10,22 @@ import type { Novedad, TipoNovedad, UrgenciaNovedad } from '../../types/novedade
 
 const PESTANAS: PestanaNovedad[] = ['Pendientes', 'Atendidas', 'Descartadas'];
 
-const TIPOS: Record<TipoNovedad, { etiqueta: string; icono: typeof Package }> = {
-    insumo_bajo: { etiqueta: 'Insumo por acabarse', icono: Package },
-    herramienta_danada: { etiqueta: 'Herramienta dañada', icono: Wrench },
-    problema_cultivo: { etiqueta: 'Problema en el cultivo', icono: Leaf },
-    otro: { etiqueta: 'Otro', icono: AlertCircle },
+// Los mismos iconos y colores que ve el aprendiz en Mis Novedades
+const TIPOS: Record<TipoNovedad, { etiqueta: string; icono: typeof Package; tono: string }> = {
+    insumo_bajo: { etiqueta: 'Insumo por acabarse', icono: Package, tono: 'bg-[#FFF3E0] text-[#F16C07]' },
+    herramienta_danada: { etiqueta: 'Herramienta dañada', icono: Wrench, tono: 'bg-sky-100 text-sky-700' },
+    problema_cultivo: { etiqueta: 'Problema en el cultivo', icono: Sprout, tono: 'bg-red-100 text-red-600' },
+    otro: { etiqueta: 'Otro', icono: MessageCircle, tono: 'bg-muted text-muted-foreground' },
 };
 
 // El backend las guarda en ingles
-const URGENCIA: Record<UrgenciaNovedad, { chip: 'muted' | 'progress' | 'danger'; texto: string }> = {
-    low: { chip: 'muted', texto: 'Baja' },
+const URGENCIA: Record<UrgenciaNovedad, { chip: 'yellow' | 'progress' | 'danger'; texto: string }> = {
+    low: { chip: 'yellow', texto: 'Baja' },
     medium: { chip: 'progress', texto: 'Media' },
     high: { chip: 'danger', texto: 'Alta' },
 };
+
+const PESO: Record<UrgenciaNovedad, number> = { high: 0, medium: 1, low: 2 };
 
 /** "Hace 3h", "Hace 2d". Tal cual el fmtRelative del diseño. */
 const hace = (valor: string) => {
@@ -95,7 +98,11 @@ const NovedadesInstructor = () => {
                     />
                 ) : (
                     <div className="space-y-3">
-                        {novedades.map((n) => {
+                        {[...novedades]
+                            // Primero las mas urgentes y, dentro de cada urgencia, la mas reciente
+                            .sort((a, b) => PESO[a.urgencia] - PESO[b.urgencia]
+                                || new Date(b.creadoEn).getTime() - new Date(a.creadoEn).getTime())
+                            .map((n) => {
                             const meta = TIPOS[n.tipo];
                             const Icono = meta.icono;
                             const alta = n.urgencia === 'high';
@@ -106,8 +113,8 @@ const NovedadesInstructor = () => {
                                 <Card key={n.id} className={alta ? 'border-red-200' : ''}>
                                     <div className="flex items-start justify-between gap-2 mb-2">
                                         <div className="flex items-center gap-2 min-w-0">
-                                            <div className={'p-2 rounded-lg shrink-0 ' + (alta ? 'bg-red-100' : 'bg-icon-bg')}>
-                                                <Icono size={16} className={alta ? 'text-red-600' : 'text-primary'} />
+                                            <div className={'p-2 rounded-lg shrink-0 ' + meta.tono}>
+                                                <Icono size={16} />
                                             </div>
                                             <div className="min-w-0">
                                                 <p className="text-sm font-semibold text-foreground">{meta.etiqueta}</p>

@@ -36,7 +36,7 @@ const STATUS_MAP: Record<string, [BadgeColor, string]> = {
     en_preparacion: ['progress', 'En preparación'],
     finalizado: ['muted', 'Finalizado'],
     cancelado: ['danger', 'Cancelado'],
-    pagada: ['vivid', 'Pagada'],
+    pagada: ['success', 'Pagada'],
     anulada: ['danger', 'Anulada'],
     agotado: ['danger', 'Agotado'],
     de_baja: ['muted', 'De baja'],
@@ -45,15 +45,15 @@ const STATUS_MAP: Record<string, [BadgeColor, string]> = {
     // Estados del diseno
     active: ['success', 'Activo'], inactive: ['muted', 'Inactivo'],
     finished: ['muted', 'Finalizado'],
-    open: ['danger', 'Abierta'], in_treatment: ['progress', 'En tratamiento'],
-    resolved: ['vivid', 'Resuelta'],
-    pending: ['danger', 'Pendiente'], in_progress: ['progress', 'En progreso'],
+    open: ['yellow', 'Abierta'], in_treatment: ['progress', 'En tratamiento'],
+    resolved: ['success', 'Resuelta'],
+    pending: ['yellow', 'Pendiente'], in_progress: ['progress', 'En progreso'],
     completed: ['success', 'Completada'], scheduled: ['info', 'Programado'],
-    applied: ['vivid', 'Aplicado'],
-    paid: ['vivid', 'Pagada'], cancelled: ['danger', 'Anulada'],
-    online: ['vivid', 'En línea'], offline: ['danger', 'Desconectado'],
+    applied: ['success', 'Aplicado'],
+    paid: ['success', 'Pagada'], cancelled: ['danger', 'Anulada'],
+    online: ['success', 'En línea'], offline: ['danger', 'Desconectado'],
     upcoming: ['info', 'Próximo'],
-    A: ['vivid', 'Calidad A'], B: ['progress', 'Calidad B'], C: ['danger', 'Calidad C'],
+    A: ['success', 'Calidad A'], B: ['progress', 'Calidad B'], C: ['danger', 'Calidad C'],
     low: ['yellow', 'Baja'], medium: ['progress', 'Media'], high: ['danger', 'Alta'],
     plot: ['primary', 'Lote'], subplot: ['info', 'Sublote'],
     assigned: ['yellow', 'Asignada'], delivered: ['progress', 'Entregada'],
@@ -63,13 +63,13 @@ const STATUS_MAP: Record<string, [BadgeColor, string]> = {
     connected: ['success', 'Conectada'], disconnected: ['muted', 'Desconectada'],
     alert: ['danger', 'Con alerta'], registered: ['info', 'Registrado'],
     with_images: ['progress', 'Con imágenes'],
-    analyzing: ['progress', 'Analizando'], analyzed: ['vivid', 'Analizado'],
+    analyzing: ['progress', 'Analizando'], analyzed: ['success', 'Analizado'],
     error: ['danger', 'Error'],
     // Estados de vuelo (el backend los guarda en mayuscula)
     REGISTRADO: ['info', 'Registrado'],
     CON_IMAGENES: ['progress', 'Con imágenes'],
     ANALIZANDO: ['progress', 'Analizando'],
-    ANALIZADO: ['vivid', 'Analizado'],
+    ANALIZADO: ['success', 'Analizado'],
     ERROR: ['danger', 'Error'],
     attended: ['success', 'Atendida'], discarded: ['muted', 'Descartada'],
     // Asignaciones de actividades (el backend las guarda en mayuscula)
@@ -107,7 +107,8 @@ interface BtnProps {
 }
 
 const BTN_VARIANTS = {
-    primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
+    // Verde difuminado en todo el sitio; las acciones peligrosas (danger) siguen en rojo solido
+    primary: 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100',
     secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
     outline: 'border border-border bg-white text-foreground hover:bg-muted',
     ghost: 'bg-transparent text-foreground hover:bg-muted',
@@ -116,15 +117,28 @@ const BTN_VARIANTS = {
 
 const BTN_SIZES = { sm: 'px-3 py-1.5 text-sm', md: 'px-4 py-2 text-sm', lg: 'px-6 py-3 text-base' };
 
+/**
+ * ¿El boton dice "Cancelar" o "Descartar"? Esos van en rojo difuminado en todo
+ * el sitio (index.css), salvo que sean la accion peligrosa de un modal (danger),
+ * que va en rojo solido.
+ */
+const TEXTOS_ROJO_SUAVE = ['Cancelar', 'Descartar'];
+const esCancelar = (children: ReactNode): boolean => {
+    const partes = Array.isArray(children) ? children : [children];
+    return partes.some((p) => typeof p === 'string' && TEXTOS_ROJO_SUAVE.includes(p.trim()));
+};
+
 export const Btn = ({
     children, onClick, variant = 'primary', size = 'md', className = '', disabled = false, type = 'button', title,
 }: BtnProps) => (
     <button
+        data-cancelar={(variant !== 'danger' && esCancelar(children)) || undefined}
         type={type}
         onClick={onClick}
         disabled={disabled}
         title={title}
         aria-label={title}
+        data-variant={variant}
         className={`inline-flex items-center gap-2 rounded-lg font-semibold transition-all ${BTN_VARIANTS[variant]} ${BTN_SIZES[size]} ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
     >
         {children}
@@ -197,7 +211,8 @@ export const Modal = ({ open, onClose, title, children }: ModalProps) => {
     return (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
             <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-            <div className="relative bg-card rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-lg max-h-[92vh] overflow-y-auto">
+            {/* data-modal: dentro de un modal los botones principales van difuminados (index.css) */}
+            <div data-modal className="relative bg-card rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-lg max-h-[92vh] overflow-y-auto">
                 <div className="sticky top-0 z-10 flex items-center justify-between bg-card p-4 border-b border-border">
                     <h3 className="font-semibold text-foreground">{title}</h3>
                     <button onClick={onClose} className="p-1 rounded-lg hover:bg-muted text-muted-foreground"><X size={18} /></button>

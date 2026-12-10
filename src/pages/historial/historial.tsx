@@ -93,7 +93,7 @@ const Historial = () => {
                                 type="button"
                                 onClick={() => setTab(t)}
                                 className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
-                                    tab === t ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'
+                                    tab === t ? 'border border-emerald-300 bg-emerald-50 text-emerald-700' : 'bg-muted text-muted-foreground'
                                 }`}
                             >
                                 {t}

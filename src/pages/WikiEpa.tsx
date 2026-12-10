@@ -244,7 +244,7 @@ const WikiEpa = () => {
                                 onClick={() => setFiltro(opcion)}
                                 className={
                                     'px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ' +
-                                    (filtro === opcion ? 'bg-primary text-white' : 'bg-muted text-muted-foreground')
+                                    (filtro === opcion ? 'border border-emerald-300 bg-emerald-50 text-emerald-700' : 'bg-muted text-muted-foreground')
                                 }
                             >
                                 {opcion}

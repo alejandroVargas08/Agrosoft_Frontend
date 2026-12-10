@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { CheckCircle2, ClipboardList, Clock, DollarSign, Droplets, Lightbulb, Scale, Sprout, Sun, Thermometer, TrendingUp, Users } from 'lucide-react';
+import { CheckCircle2, ClipboardList, Clock, Coins, Droplets, Lightbulb, Sprout, Sun, Thermometer, TrendingDown, TrendingUp, Users, Wheat } from 'lucide-react';
+import { iconoCultivo } from '../components/cultivos/iconoCultivo';
 import {
     Area, AreaChart, Bar, BarChart as ReBarChart, CartesianGrid, Cell,
     Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Card, EmptyState, StatCard, StatusBadge, Tab } from '../components/ui/AgroUI';
+import { BarraProgreso, Card, EmptyState, StatCard, StatusBadge, Tab } from '../components/ui/AgroUI';
 import { usePermisos } from '../hooks/permisos/usePermisos';
 import { useReporteAprendices } from '../hooks/useReporteAprendices';
 import { useReportes } from '../hooks/useReportes';
@@ -17,6 +18,12 @@ import type { PeriodoReporte } from '../types/reportes';
 // Se asigna un color a cada cultivo según el orden en que llega del backend
 const COLORES = ['#2d7a3e', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ef4444'];
 
+/** Cada cultivo con su color de siempre (cafe cafe, mora morada…); si no se conoce, la paleta. */
+const colorDe = (cultivo: string, i: number) => {
+    const { hex } = iconoCultivo(cultivo);
+    return hex === '#2d7a3e' ? COLORES[i % COLORES.length] : hex;
+};
+
 const PERIODOS: { label: string; valor: PeriodoReporte }[] = [
     { label: 'Mensual', valor: 'mensual' },
     { label: 'Trimestral', valor: 'trimestral' },
@@ -27,7 +34,7 @@ const GESTIONAR_USUARIOS = 'usuarios.gestionar';
 const ASIGNAR_ACTIVIDADES = 'actividades.asignar';
 
 const BOTON_BASE = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ';
-const BOTON_ACTIVO = 'bg-primary text-white';
+const BOTON_ACTIVO = 'border border-emerald-300 bg-emerald-50 text-emerald-700';
 const BOTON_INACTIVO = 'bg-muted text-muted-foreground';
 
 const fmtPesos = (valor: number) =>
@@ -63,7 +70,7 @@ const EstacionesClima = () => {
                             <p className="text-xs font-semibold text-muted-foreground mb-2">{e.nombre}</p>
                             {temp?.valor != null && (
                                 <div className="flex items-center gap-2 mb-1">
-                                    <Thermometer size={14} className="text-[#F16C07]" />
+                                    <Thermometer size={14} className="text-red-500" />
                                     <span className="text-sm font-bold text-foreground">{temp.valor}°C</span>
                                 </div>
                             )}
@@ -137,10 +144,15 @@ const Reportes = () => {
 
                 {activa === 'Producción' && <>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-                    <StatCard icon={Scale} label="Producción total" value={fmtKg(resumen.produccionTotalKg)} color="emerald" />
-                    <StatCard icon={DollarSign} label="Ingresos" value={fmtPesos(resumen.ingresos)} color="primary" />
-                    <StatCard icon={TrendingUp} label="Rentabilidad" value={resumen.rentabilidad + '%'} color="amber" />
-                    <StatCard icon={Sprout} label="Unidades activas" value={resumen.unidadesActivas} color="blue" />
+                    <StatCard icon={Wheat} label="Producción total" value={fmtKg(resumen.produccionTotalKg)} color="orange" />
+                    <StatCard icon={Coins} label="Ingresos" value={fmtPesos(resumen.ingresos)} color="emerald" />
+                    <StatCard
+                        icon={resumen.rentabilidad < 0 ? TrendingDown : TrendingUp}
+                        label="Rentabilidad"
+                        value={resumen.rentabilidad + '%'}
+                        color={resumen.rentabilidad < 0 ? 'red' : 'violet'}
+                    />
+                    <StatCard icon={Sprout} label="Unidades activas" value={resumen.unidadesActivas} color="sky" />
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
@@ -161,7 +173,7 @@ const Reportes = () => {
                                             key={cultivo}
                                             dataKey={cultivo}
                                             name={cultivo}
-                                            fill={COLORES[i % COLORES.length]}
+                                            fill={colorDe(cultivo, i)}
                                             radius={[3, 3, 0, 0]}
                                         />
                                     ))}
@@ -188,7 +200,7 @@ const Reportes = () => {
                                         label={(d) => d.name + ' ' + ((d.percent ?? 0) * 100).toFixed(0) + '%'}
                                     >
                                         {distribucion.map((entrada, i) => (
-                                            <Cell key={entrada.name} fill={COLORES[i % COLORES.length]} />
+                                            <Cell key={entrada.name} fill={colorDe(entrada.name, i)} />
                                         ))}
                                     </Pie>
                                     <Tooltip formatter={(v) => fmtKg(Number(v))} />
@@ -201,10 +213,10 @@ const Reportes = () => {
 
                 {activa === 'Finanzas' && <>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-                    <StatCard icon={DollarSign} label="Ingresos totales" value={fmtPesos(resumen.ingresos)} color="primary" />
-                    <StatCard icon={TrendingUp} label="Egresos totales" value={fmtPesos(resumen.egresos)} color="amber" />
-                    <StatCard icon={ClipboardList} label="Horas aprobadas" value={alumnos.totales.horasAprobadas + 'h'} color="blue" />
-                    <StatCard icon={Users} label="Costo mano de obra" value={fmtPesos(alumnos.totales.costoHoras)} color="emerald" />
+                    <StatCard icon={Coins} label="Ingresos totales" value={fmtPesos(resumen.ingresos)} color="emerald" />
+                    <StatCard icon={TrendingDown} label="Egresos totales" value={fmtPesos(resumen.egresos)} color="red" />
+                    <StatCard icon={Clock} label="Horas aprobadas" value={alumnos.totales.horasAprobadas + 'h'} color="violet" />
+                    <StatCard icon={Users} label="Costo mano de obra" value={fmtPesos(alumnos.totales.costoHoras)} color="amber" />
                 </div>
                 <Card>
                     <h3 className="font-semibold text-foreground mb-3">Finanzas: Ingresos vs Egresos</h3>
@@ -275,9 +287,9 @@ const Reportes = () => {
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
                         <StatCard icon={Users} label="Aprendices activos" value={alumnos.totales.aprendices} color="primary" />
-                        <StatCard icon={ClipboardList} label="Tareas asignadas" value={alumnos.totales.tareas} color="blue" />
+                        <StatCard icon={ClipboardList} label="Tareas asignadas" value={alumnos.totales.tareas} color="yellow" />
                         <StatCard icon={CheckCircle2} label="Tareas aprobadas" value={alumnos.totales.aprobadas} color="emerald" />
-                        <StatCard icon={Clock} label="Horas totales" value={alumnos.totales.horasAprobadas + 'h'} color="amber" />
+                        <StatCard icon={Clock} label="Horas totales" value={alumnos.totales.horasAprobadas + 'h'} color="violet" />
                     </div>
 
                     {alumnos.cargando ? (
@@ -305,12 +317,11 @@ const Reportes = () => {
                                                         {a.idFicha ? 'Ficha ' + a.idFicha : 'Sin ficha'}
                                                     </span>
                                                 </div>
-                                                <div className="w-full bg-muted rounded-full h-1.5">
-                                                    <div className="h-1.5 rounded-full bg-primary transition-all" style={{ width: a.avance + '%' }} />
-                                                </div>
+                                                <BarraProgreso porcentaje={a.avance} />
                                                 <div className="flex flex-wrap gap-3 text-[10px] text-muted-foreground mt-0.5">
+                                                    <span className="font-semibold text-emerald-700">{Math.round(a.avance)}% de avance</span>
                                                     <span>{a.tareas} tareas</span>
-                                                    <span>{a.horas}h trabajadas</span>
+                                                    <span className="text-violet-700">{a.horas}h trabajadas</span>
                                                     <span className="font-medium text-primary">{fmtPesos(a.costoHoras)}</span>
                                                 </div>
                                             </div>
@@ -336,7 +347,7 @@ const Reportes = () => {
                                                 : a.entregadas > 0
                                                     ? <StatusBadge status="delivered" />
                                                     : <StatusBadge status="approved" />}
-                                            <span className="text-xs font-semibold text-primary shrink-0">{a.horas}h</span>
+                                            <span className="text-xs font-semibold text-violet-700 shrink-0">{a.horas}h</span>
                                         </div>
                                     ))}
                                 </div>
@@ -363,9 +374,13 @@ const Reportes = () => {
                                 <AreaChart data={clima.clima}>
                                     <CartesianGrid strokeDasharray="3 3" stroke="#e8f0e6" />
                                     <XAxis dataKey="periodo" tick={{ fontSize: 12 }} />
-                                    <YAxis tick={{ fontSize: 12 }} />
+                                    <YAxis tick={{ fontSize: 12 }} domain={['dataMin - 3', 'dataMax + 3']} allowDecimals={false} />
                                     <Tooltip />
-                                    <Area type="monotone" dataKey="temperatura" name="Temp. °C" stroke="#F16C07" fill="#F16C0720" strokeWidth={2} />
+                                    <Legend />
+                                    {/* Maxima y minima del tramo, y el promedio en medio */}
+                                    <Area type="monotone" dataKey="temperaturaMax" name="Máxima" stroke="#B91C1C" fill="#EF444415" strokeWidth={1.5} strokeDasharray="4 3" />
+                                    <Area type="monotone" dataKey="temperatura" name="Promedio" stroke="#EF4444" fill="#EF444425" strokeWidth={2} />
+                                    <Area type="monotone" dataKey="temperaturaMin" name="Mínima" stroke="#0EA5E9" fill="#FFFFFF" fillOpacity={1} strokeWidth={1.5} strokeDasharray="4 3" />
                                 </AreaChart>
                             </ResponsiveContainer>
                         )}
@@ -380,11 +395,14 @@ const Reportes = () => {
                                 <ReBarChart data={clima.clima}>
                                     <CartesianGrid strokeDasharray="3 3" stroke="#e8f0e6" />
                                     <XAxis dataKey="periodo" tick={{ fontSize: 12 }} />
-                                    <YAxis tick={{ fontSize: 12 }} />
+                                    {/* La humedad va de 0 a 100 y el UV de 0 a 11: cada uno con su propio eje,
+                                        si no las barras del UV quedan aplastadas contra el piso */}
+                                    <YAxis yAxisId="humedad" domain={[0, 100]} tick={{ fontSize: 12 }} unit="%" />
+                                    <YAxis yAxisId="uv" orientation="right" domain={[0, 11]} tick={{ fontSize: 12 }} />
                                     <Tooltip />
                                     <Legend />
-                                    <Bar dataKey="humedad" name="Humedad %" fill="#3B82F6" radius={[3, 3, 0, 0]} />
-                                    <Bar dataKey="uv" name="Índice UV" fill="#F59E0B" radius={[3, 3, 0, 0]} />
+                                    <Bar yAxisId="humedad" dataKey="humedad" name="Humedad %" fill="#0EA5E9" radius={[3, 3, 0, 0]} />
+                                    <Bar yAxisId="uv" dataKey="uv" name="Índice UV" fill="#F59E0B" radius={[3, 3, 0, 0]} />
                                 </ReBarChart>
                             </ResponsiveContainer>
                         )}
@@ -392,16 +410,16 @@ const Reportes = () => {
 
                     <Card>
                         <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                            <Lightbulb size={16} className="text-[#F59E0B]" />Luminosidad
+                            <Lightbulb size={16} className="text-yellow-500" />Luminosidad
                         </h3>
                         <div className="grid grid-cols-2 gap-3">
-                            <div className="p-3 bg-muted rounded-xl">
+                            <div className="p-3 rounded-xl border border-yellow-200 bg-[#FFFAD1]/60">
                                 <p className="text-xs text-muted-foreground mb-1">Luminosidad prom. del día</p>
                                 <p className="text-lg font-bold text-foreground">
                                     {clima.luz.promedioLux !== null ? fmtLux(clima.luz.promedioLux) : '—'}
                                 </p>
                             </div>
-                            <div className="p-3 bg-muted rounded-xl">
+                            <div className="p-3 rounded-xl border border-yellow-200 bg-[#FFFAD1]/60">
                                 <p className="text-xs text-muted-foreground mb-1">Horas de luz</p>
                                 <p className="text-lg font-bold text-foreground">{clima.luz.horasLuz} h</p>
                             </div>
