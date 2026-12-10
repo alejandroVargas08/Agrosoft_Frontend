@@ -369,6 +369,45 @@
 .dark .text-zinc-800 { color: #dbe3dc; }
 .dark .text-zinc-900 { color: #e9efe9; }
 
+/* Clases con ! (botones que fuerzan su color): un !important dentro de la capa de
+   Tailwind le gana a cualquier regla de afuera, asi que se cambia la variable
+   del color solo en ese elemento. */
+.dark :is(.\!bg-emerald-50, .\!border-emerald-200, .\!text-emerald-600, .\!text-emerald-700, .hover\:\!bg-emerald-100) {
+    --color-emerald-50: color-mix(in oklab, #10b981 12%, transparent);
+    --color-emerald-100: color-mix(in oklab, #10b981 22%, transparent);
+    --color-emerald-200: color-mix(in oklab, #10b981 35%, transparent);
+    --color-emerald-600: color-mix(in oklab, #10b981 70%, white);
+    --color-emerald-700: color-mix(in oklab, #10b981 62%, white);
+}
+.dark :is(.\!bg-red-50, .\!border-red-200, .\!text-red-600, .\!text-red-700, .hover\:\!bg-red-100) {
+    --color-red-50: color-mix(in oklab, #ef4444 12%, transparent);
+    --color-red-100: color-mix(in oklab, #ef4444 22%, transparent);
+    --color-red-200: color-mix(in oklab, #ef4444 35%, transparent);
+    --color-red-600: color-mix(in oklab, #ef4444 70%, white);
+    --color-red-700: color-mix(in oklab, #ef4444 62%, white);
+}
+.dark :is(.\!bg-sky-50, .\!border-sky-200, .\!text-sky-600, .\!text-sky-700, .hover\:\!bg-sky-100) {
+    --color-sky-50: color-mix(in oklab, #0ea5e9 12%, transparent);
+    --color-sky-100: color-mix(in oklab, #0ea5e9 22%, transparent);
+    --color-sky-200: color-mix(in oklab, #0ea5e9 35%, transparent);
+    --color-sky-600: color-mix(in oklab, #0ea5e9 70%, white);
+    --color-sky-700: color-mix(in oklab, #0ea5e9 62%, white);
+}
+.dark :is(.\!bg-violet-50, .\!border-violet-200, .\!text-violet-600, .\!text-violet-700, .hover\:\!bg-violet-100) {
+    --color-violet-50: color-mix(in oklab, #8b5cf6 12%, transparent);
+    --color-violet-100: color-mix(in oklab, #8b5cf6 22%, transparent);
+    --color-violet-200: color-mix(in oklab, #8b5cf6 35%, transparent);
+    --color-violet-600: color-mix(in oklab, #8b5cf6 70%, white);
+    --color-violet-700: color-mix(in oklab, #8b5cf6 62%, white);
+}
+.dark :is(.\!bg-amber-50, .\!border-amber-200, .\!text-amber-600, .\!text-amber-700, .hover\:\!bg-amber-100) {
+    --color-amber-50: color-mix(in oklab, #f59e0b 12%, transparent);
+    --color-amber-100: color-mix(in oklab, #f59e0b 22%, transparent);
+    --color-amber-200: color-mix(in oklab, #f59e0b 35%, transparent);
+    --color-amber-600: color-mix(in oklab, #f59e0b 70%, white);
+    --color-amber-700: color-mix(in oklab, #f59e0b 62%, white);
+}
+
 /* Superficies blancas escritas a mano */
 .dark .bg-white { background-color: var(--card); }
 .dark .bg-white\/80, .dark .bg-white\/70 { background-color: color-mix(in oklab, var(--card) 85%, transparent); }
