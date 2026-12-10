@@ -409,7 +409,7 @@
 }
 
 /* Superficies blancas escritas a mano */
-.dark .bg-white { background-color: var(--card); }
+.dark .bg-white:not([class*="dark:bg-"]) { background-color: var(--card); }
 .dark .bg-white\/80, .dark .bg-white\/70 { background-color: color-mix(in oklab, var(--card) 85%, transparent); }
 .dark .border-white { border-color: var(--border); }
 .dark .bg-\[\#F9FAFB\], .dark .bg-\[\#F9FAF7\], .dark .bg-\[\#F8FAF7\], .dark .bg-\[\#F3F4F6\], .dark .bg-\[\#f0f4f1\] { background-color: var(--muted); }

@@ -297,7 +297,7 @@ export const Tab = ({ tabs, active, onChange }: TabProps) => (
             <button
                 key={t}
                 onClick={() => onChange(t)}
-                className={`flex-1 min-w-fit py-1.5 px-2 text-sm font-semibold rounded-md transition-all whitespace-nowrap ${active === t ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`flex-1 min-w-fit py-1.5 px-2 text-sm font-semibold rounded-md transition-all whitespace-nowrap ${active === t ? 'bg-white text-primary shadow-sm dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-500/30' : 'text-muted-foreground hover:text-foreground'}`}
             >
                 {t}
             </button>
