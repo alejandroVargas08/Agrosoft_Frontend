@@ -16,6 +16,8 @@ interface MenuItem {
     label: string;
     path: string;
     children?: SubItem[];
+    /** Si empieza un grupo, el título pequeño que va encima (Mi trabajo, Producción...) */
+    seccion?: string;
 }
 interface SidebarProps {
     isOpen: boolean;
@@ -27,36 +29,36 @@ const PERMISO_ASIGNAR_ACTIVIDADES = 'actividades.asignar';
 const PERMISO_EJECUTAR_ACTIVIDADES = 'actividades.ejecutar';
 
 const itemsAprendiz: MenuItem[] = [
-    { icon: Home, label: 'Inicio', path: '/inicio' },
+    { icon: Home, label: 'Inicio', path: '/inicio', seccion: 'Mi trabajo' },
     { icon: ClipboardList, label: 'Mis Tareas', path: '/mis-tareas' },
     { icon: AlertCircle, label: 'Mis Novedades', path: '/mis-novedades' },
-    { icon: Leaf, label: 'Cultivos', path: '/cultivos' },
+    { icon: Leaf, label: 'Cultivos', path: '/cultivos', seccion: 'Producción' },
     { icon: Map, label: 'Lotes y Sublotes', path: '/territorio' },
     { icon: Activity, label: 'Actividades', path: '/actividades' },
     { icon: AlertTriangle, label: 'Incidencias', path: '/incidencias' },
     { icon: Package, label: 'Inventario', path: '/inventario' },
-    { icon: BookOpen, label: 'Wiki EPA', path: '/wiki-epa' },
-    { icon: Radio, label: 'Sensores IoT', path: '/sensores-iot' },
+    { icon: Radio, label: 'Sensores IoT', path: '/sensores-iot', seccion: 'Monitoreo' },
     { icon: IconoDron, label: 'Drones', path: '/drones' },
-    { icon: Bot, label: 'Consultas / AgroBot', path: '/agrobot' },
     { icon: Bell, label: 'Alertas y Notificaciones', path: '/alertas' },
+    { icon: BookOpen, label: 'Wiki EPA', path: '/wiki-epa', seccion: 'Consulta' },
+    { icon: Bot, label: 'Consultas / AgroBot', path: '/agrobot' },
 ];
 
 const itemsInstructor: MenuItem[] = [
-    { icon: Home, label: 'Inicio', path: '/inicio' },
+    { icon: Home, label: 'Inicio', path: '/inicio', seccion: 'Mi trabajo' },
     { icon: GraduationCap, label: 'Mis fichas', path: '/mis-fichas' },
     { icon: CheckCircle, label: 'Por revisar', path: '/por-revisar' },
     { icon: AlertCircle, label: 'Novedades', path: '/novedades' },
-    { icon: ClipboardList, label: 'Actividades', path: '/actividades' },
+    { icon: ClipboardList, label: 'Actividades', path: '/actividades', seccion: 'Producción' },
     { icon: Leaf, label: 'Cultivos', path: '/cultivos' },
     { icon: Map, label: 'Lotes y Sublotes', path: '/territorio' },
     { icon: AlertTriangle, label: 'Incidencias', path: '/incidencias' },
     { icon: FlaskConical, label: 'Tratamientos', path: '/tratamientos' },
     { icon: Package, label: 'Inventario', path: '/inventario' },
+    { icon: Radio, label: 'Sensores IoT', path: '/sensores-iot', seccion: 'Monitoreo' },
     { icon: IconoDron, label: 'Drones', path: '/drones' },
-    { icon: Radio, label: 'Sensores IoT', path: '/sensores-iot' },
+    { icon: BarChart3, label: 'Reportes', path: '/reportes', seccion: 'Consulta' },
     { icon: BookOpen, label: 'Wiki EPA', path: '/wiki-epa' },
-    { icon: BarChart3, label: 'Reportes', path: '/reportes' },
     { icon: Bot, label: 'Consultas', path: '/agrobot' },
 ];
 
@@ -228,6 +230,12 @@ function SidebarContent({
     <div className="flex flex-col flex-1 min-h-0">
       <nav className="flex-1 min-h-0 overflow-y-auto py-2">
         {items.map((item) => {
+          // Título del grupo: ordena el menú y reparte el espacio
+          const titulo = item.seccion && (
+            <p className="px-4 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/45">
+              {item.seccion}
+            </p>
+          );
           if (item.children) {
             const estaAbierto = abierto === item.label;
             const grupoActivo = location.pathname.startsWith(item.path);
@@ -270,15 +278,17 @@ function SidebarContent({
 
           const isActive = location.pathname.startsWith(item.path);
           return (
-            <Link
-              key={item.label}
-              to={item.path}
-              onClick={onNavigate}
-              className={`${linkBase} ${isActive ? linkActive : linkIdle}`}
-            >
-              <item.icon className="w-5 h-5 shrink-0" />
-              {item.label}
-            </Link>
+            <div key={item.label}>
+              {titulo}
+              <Link
+                to={item.path}
+                onClick={onNavigate}
+                className={`${linkBase} ${isActive ? linkActive : linkIdle}`}
+              >
+                <item.icon className="w-5 h-5 shrink-0" />
+                {item.label}
+              </Link>
+            </div>
           );
         })}
       </nav>
