@@ -2,6 +2,8 @@ interface AuthUser {
   id?: number;
   nombre?: string;
   nombres?: string;
+  apellido?: string;
+  apellidos?: string;
   name?: string;
   email?: string;
   correo?: string;

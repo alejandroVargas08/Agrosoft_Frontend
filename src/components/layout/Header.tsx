@@ -20,12 +20,18 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
     const navigate = useNavigate();
 
     const displayName = user?.nombre || user?.nombres || user?.name || 'Usuario';
-    const initial = displayName.charAt(0).toUpperCase();
+    const apellido = user?.apellido || user?.apellidos || '';
+    // "ItsJuan Valencia" -> "IV", igual que en Perfil y Usuarios
+    const partes = `${displayName} ${apellido}`.trim().split(/\s+/);
+    const initial = ((partes[0]?.charAt(0) ?? '') + (partes.length > 1 ? partes[partes.length - 1].charAt(0) : '')).toUpperCase() || 'U';
 
     const esAdmin = puede(GESTIONAR_USUARIOS);
     const esInstructor = puede(ASIGNAR_ACTIVIDADES);
     const esAprendiz = puede(EJECUTAR_ACTIVIDADES);
     const rol = esAdmin ? 'Administrador' : esInstructor ? 'Instructor' : esAprendiz ? 'Aprendiz' : 'Usuario';
+    const tonoAvatar = esAdmin ? 'bg-violet-50 border-violet-200 text-violet-700'
+        : esInstructor ? 'bg-sky-50 border-sky-200 text-sky-700'
+        : 'bg-emerald-50 border-emerald-200 text-emerald-700';
 
     // Comparte caché con la pantalla Mis Fichas: no es una consulta extra
     const fichasQuery = useQuery({
@@ -94,7 +100,7 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
                     to="/perfil"
                     className="group flex cursor-pointer items-center gap-3 rounded-lg border-l border-border p-1.5 pl-3 transition-colors hover:bg-muted sm:pl-4"
                 >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${tonoAvatar}`}>
                         {initial}
                     </div>
                     <div className="hidden text-left sm:block">
