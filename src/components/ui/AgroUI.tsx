@@ -293,12 +293,13 @@ interface TabProps {
 }
 
 export const Tab = ({ tabs, active, onChange }: TabProps) => (
-    <div className="flex gap-1 bg-muted p-1 rounded-lg mb-4 overflow-x-auto">
+    // Barra segmentada en verde difuminado, como la de Cultivos
+    <div className="flex gap-1 bg-primary/10 p-1 rounded-xl mb-4 overflow-x-auto">
         {tabs.map((t) => (
             <button
                 key={t}
                 onClick={() => onChange(t)}
-                className={`flex-1 min-w-fit py-1.5 px-2 text-sm font-semibold rounded-md transition-all whitespace-nowrap ${active === t ? 'bg-white text-primary shadow-sm dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-500/30' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`flex-1 min-w-fit py-2 px-2 text-sm font-semibold rounded-lg transition-all whitespace-nowrap ${active === t ? 'bg-white text-primary shadow-sm border border-primary/10' : 'border border-transparent text-primary/60 hover:text-primary/80'}`}
             >
                 {t}
             </button>

@@ -315,12 +315,12 @@ const DetalleVuelo = () => {
                         {listaCapturas.length > 0 && (
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <p className="text-sm font-semibold text-foreground">Capturas ({listaCapturas.length}) · {completas} completas</p>
-                                <div className="flex gap-1 bg-muted p-1 rounded-lg text-xs">
+                                <div className="flex gap-1 bg-primary/10 p-1 rounded-xl text-xs">
                                     {(['todas', 'completas', 'incompletas'] as const).map((f) => (
                                         <button
                                             key={f}
                                             onClick={() => setFiltroCapturas(f)}
-                                            className={`px-3 py-1 rounded-md font-semibold capitalize ${filtroCapturas === f ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground'}`}
+                                            className={`px-3 py-1 rounded-lg font-semibold capitalize transition-all ${filtroCapturas === f ? 'bg-white text-primary shadow-sm border border-primary/10' : 'border border-transparent text-primary/60 hover:text-primary/80'}`}
                                         >
                                             {f}
                                         </button>
