@@ -408,6 +408,10 @@
     --color-amber-700: color-mix(in oklab, #f59e0b 62%, white);
 }
 
+/* Velos con opacidad (tarjetas de stock bajo, etc.) */
+.dark .bg-red-50\/30 { background-color: color-mix(in oklab, #ef4444 8%, transparent); }
+.dark .bg-amber-50\/50 { background-color: color-mix(in oklab, #f59e0b 8%, transparent); }
+
 /* Superficies blancas escritas a mano */
 .dark .bg-white:not([class*="dark:bg-"]) { background-color: var(--card); }
 .dark .bg-white\/80, .dark .bg-white\/70 { background-color: color-mix(in oklab, var(--card) 85%, transparent); }
