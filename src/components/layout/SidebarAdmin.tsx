@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Sprout, Package, Radio, BarChart3, Bell, User, Settings, X, ChevronDown, LogOut, Bot, Leaf, GraduationCap, UserCheck, Users, Shield } from "lucide-react";
+import { LayoutDashboard, Sprout, Package, Radio, BarChart3, Bell, User, Settings, X, ChevronDown, LogOut, Bot, Leaf, GraduationCap, UserCheck, Users, Shield } from "lucide-react";
 import { IconoDron } from '../drones/IconoDron';
 import { useSolicitudesPendientes } from "../../hooks/admin/useDatosAdmin";
 import logoAgrosoft from "../../assets/img/logo-agrosoft.png";
@@ -20,6 +20,8 @@ interface MenuItem {
     path: string;
     children?: SubItem[];
     contador?: number;
+    /** Si empieza un grupo, el título pequeño que va encima */
+    seccion?: string;
 }
 interface SidebarProps {
     isOpen: boolean;
@@ -27,19 +29,19 @@ interface SidebarProps {
 }
 
 const adminItems: MenuItem[] = [
-    { icon: BarChart3, label: 'Dashboard Admin', path: '/inicio' },
+    { icon: LayoutDashboard, label: 'Dashboard Admin', path: '/inicio', seccion: 'Gestión' },
     { icon: UserCheck, label: 'Solicitudes de acceso', path: '/solicitudes' },
-    { icon: Sprout, label: 'Unidades Productivas', path: '/unidades-productivas' },
-    { icon: Leaf, label: 'Cultivos', path: '/cultivos' },
     { icon: Users, label: 'Gestión de Usuarios', path: '/usuarios' },
     { icon: Shield, label: 'Roles y Permisos', path: '/roles' },
     { icon: GraduationCap, label: 'Programas SENA', path: '/programas' },
-    { icon: Radio, label: 'Sensores IoT', path: '/sensores-iot' },
-    { icon: IconoDron, label: 'Drones', path: '/drones' },
+    { icon: Sprout, label: 'Unidades Productivas', path: '/unidades-productivas', seccion: 'Producción' },
+    { icon: Leaf, label: 'Cultivos', path: '/cultivos' },
     { icon: Package, label: 'Inventario', path: '/inventario' },
-    { icon: BarChart3, label: 'Reportes', path: '/reportes' },
+    { icon: Radio, label: 'Sensores IoT', path: '/sensores-iot', seccion: 'Monitoreo' },
+    { icon: IconoDron, label: 'Drones', path: '/drones' },
+    { icon: BarChart3, label: 'Reportes', path: '/reportes', seccion: 'Consulta' },
     { icon: Bot, label: 'Consultas', path: '/agrobot' },
-    { icon: Settings, label: 'Config. Sistema', path: '/ajustes' },
+    { icon: Settings, label: 'Config. Sistema', path: '/ajustes', seccion: 'Sistema' },
 ];
 
 function useItemsMenu(): MenuItem[] {
@@ -64,7 +66,7 @@ const main2Items: MenuItem[] = [
     { icon: Settings, label: 'Configuración', path: '/configuracion' },
 ];
 
-const linkBase = "flex items-center gap-3 px-6 py-3 text-[15px] font-medium transition-colors";
+const linkBase = "flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors";
 const linkActive = "bg-[#E8F0EA] text-[#2d7a3e]";
 const linkIdle = "text-gray-800 hover:bg-gray-50 hover:text-gray-900";
 
@@ -243,6 +245,11 @@ function SidebarContent({
     <div className="flex flex-col flex-1 min-h-0">
       <nav className="flex-1 min-h-0 overflow-y-auto barra-delgada py-2">
         {mainItems.map((item) => {
+          const titulo = item.seccion && (
+            <p className="px-4 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/45">
+              {item.seccion}
+            </p>
+          );
           if (item.children) {
             const estaAbierto = abierto === item.label;
             const grupoActivo = location.pathname.startsWith(item.path);
@@ -285,16 +292,18 @@ function SidebarContent({
 
           const isActive = location.pathname.startsWith(item.path);
           return (
-            <Link
-              key={item.label}
-              to={item.path}
-              onClick={onNavigate}
-              className={`${linkBase} ${isActive ? linkActive : linkIdle}`}
-            >
-              <item.icon className="w-5 h-5 shrink-0" />
-              {item.label}
-              <Contador valor={item.contador} />
-            </Link>
+            <div key={item.label}>
+              {titulo}
+              <Link
+                to={item.path}
+                onClick={onNavigate}
+                className={`${linkBase} ${isActive ? linkActive : linkIdle}`}
+              >
+                <item.icon className="w-5 h-5 shrink-0" />
+                {item.label}
+                <Contador valor={item.contador} />
+              </Link>
+            </div>
           );
         })}
       </nav>

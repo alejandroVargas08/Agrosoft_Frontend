@@ -1,6 +1,7 @@
 import './App.css'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'sonner'
+import { useTituloPagina } from './hooks/useTituloPagina'
 import { Register } from './pages/Register'
 import Login from './pages/Login'
 import InicioSegunRol from './pages/InicioSegunRol'
@@ -56,6 +57,7 @@ import DetalleVuelo from './pages/drones/DetalleVuelo'
 import ResultadoAnalisis from './pages/drones/ResultadoAnalisis'
 
 function App() {
+  useTituloPagina()
   return (
     <>
       {/* Los avisos de confirmacion del diseño. Toma los colores del tema,

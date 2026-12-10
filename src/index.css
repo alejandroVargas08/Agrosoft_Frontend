@@ -477,3 +477,24 @@ html.cambiando-tema, html.cambiando-tema * { transition: background-color .25s, 
 .barra-delgada::-webkit-scrollbar-track { background: transparent; }
 .barra-delgada::-webkit-scrollbar-thumb { background: transparent; border-radius: 9999px; }
 .barra-delgada:hover::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--muted-foreground) 40%, transparent); }
+
+/* Barra de desplazamiento de la pagina: delgada y del tono del tema */
+html { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--muted-foreground) 35%, transparent); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--muted-foreground) 55%, transparent); }
+
+/* Cada pagina aparece con un desvanecido suave (solo opacidad: no mueve los modales) */
+@keyframes entrada-pagina { from { opacity: 0; } to { opacity: 1; } }
+.entrada-pagina { animation: entrada-pagina .25s ease-out; }
+
+/* Tarjetas que se pueden abrir: se elevan un poco al pasar el mouse */
+.hover\:shadow-md { transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+.hover\:shadow-md:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--primary) 30%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+    .entrada-pagina { animation: none; }
+    .hover\:shadow-md:hover { transform: none; }
+}

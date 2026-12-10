@@ -33,7 +33,7 @@ export default function DashboardLayout({
           unreadNotifications={sinLeer}
         />
 
-        <main className="flex-1 pt-16 pb-24 sm:pb-8">{children}</main>
+        <main className="entrada-pagina flex-1 pt-16 pb-24 sm:pb-8">{children}</main>
         {mostrarChatFlotante && <ChatBotFlotante />}
       </div>
     </div>

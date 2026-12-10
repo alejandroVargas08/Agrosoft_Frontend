@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { crearConversacion, obtenerMensajes, enviarMensaje, enviarImagenes } from '../../services/iaService';
 import type { MensajeIA } from '../../services/iaService';
 import Agrosoft from '../../assets/img/agrosoft.png';
+import { AvatarSesion } from '../ui/AvatarSesion';
 
 interface ConversacionChatProps {
   usuarioId: number;
@@ -232,9 +233,7 @@ export function ConversacionChat({
               return (
                 <div key={m.id} className={`flex gap-3 ${esUsuario ? 'flex-row-reverse' : 'flex-row'}`}>
                   {esUsuario ? (
-                    <div className="w-8 h-8 rounded-xl bg-muted flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold text-primary">
-                      {nombreUsuario.charAt(0).toUpperCase()}
-                    </div>
+                    <AvatarSesion className="w-8 h-8 text-xs mt-0.5" redondo={false} />
                   ) : (
                     <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center shrink-0 mt-0.5">
                       <Bot size={14} className="text-white" />
