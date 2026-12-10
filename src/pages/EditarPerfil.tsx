@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Camera } from 'lucide-react';
+import { Camera, Trash2 } from 'lucide-react';
+import { toast } from 'sonner';
+import { urlArchivo } from '../utils/urlArchivo';
 import { usePerfil } from '../hooks/usePerfil';
 import { InicioUsuario } from '../hooks/useAuth';
 import DashboardLayout from '../components/layout/DashboardLayout';
@@ -30,7 +32,46 @@ function separarNombreCompleto(nombreCompleto: string, apellidoExistente?: strin
 export default function EditarPerfil() {
     const navigate = useNavigate();
     const { user } = InicioUsuario();
-    const { perfil, cargando, actualizarPerfil } = usePerfil();
+    const { perfil, cargando, actualizarPerfil, cambiarFoto } = usePerfil();
+    const selectorFoto = useRef<HTMLInputElement>(null);
+    const [subiendoFoto, setSubiendoFoto] = useState(false);
+    const foto = urlArchivo(perfil?.avatarUrl);
+
+    // JPG, PNG o WEBP de máximo 5 MB, lo mismo que valida el backend
+    async function elegirFoto(e: React.ChangeEvent<HTMLInputElement>) {
+        const archivo = e.target.files?.[0];
+        e.target.value = '';
+        if (!archivo) return;
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(archivo.type)) {
+            toast.error('La foto debe ser JPG, PNG o WEBP');
+            return;
+        }
+        if (archivo.size > 5 * 1024 * 1024) {
+            toast.error('La foto pesa más de 5 MB');
+            return;
+        }
+        setSubiendoFoto(true);
+        try {
+            await cambiarFoto(archivo);
+            toast.success('Foto de perfil actualizada');
+        } catch (err) {
+            toast.error(mensajeError(err, 'No se pudo subir la foto'));
+        } finally {
+            setSubiendoFoto(false);
+        }
+    }
+
+    async function quitarFoto() {
+        setSubiendoFoto(true);
+        try {
+            await cambiarFoto(null);
+            toast.success('Foto de perfil eliminada');
+        } catch (err) {
+            toast.error(mensajeError(err, 'No se pudo quitar la foto'));
+        } finally {
+            setSubiendoFoto(false);
+        }
+    }
 
     const sesionNombre = user?.nombre || user?.nombres || user?.name || '';
 
@@ -74,13 +115,30 @@ export default function EditarPerfil() {
                 ) : (
                     <Card>
                         <div className="text-center mb-6">
-                            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-2 text-3xl font-bold text-primary">
-                                {inicial(nombre || sesionNombre)}
+                            <button
+                                type="button"
+                                onClick={() => selectorFoto.current?.click()}
+                                disabled={subiendoFoto}
+                                title="Cambiar foto"
+                                className="group relative w-24 h-24 rounded-full mx-auto mb-3 overflow-hidden border-2 border-primary/20 bg-primary/10 flex items-center justify-center text-3xl font-bold text-primary"
+                            >
+                                {foto ? <img src={foto} alt="Foto de perfil" className="w-full h-full object-cover" /> : inicial(nombre || sesionNombre)}
+                                <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                                    <Camera size={20} />
+                                </span>
+                            </button>
+                            <input ref={selectorFoto} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={elegirFoto} />
+                            <div className="flex justify-center gap-2">
+                                <Btn variant="outline" size="sm" onClick={() => selectorFoto.current?.click()} disabled={subiendoFoto}>
+                                    <Camera size={14} />{subiendoFoto ? 'Subiendo...' : foto ? 'Cambiar foto' : 'Subir foto'}
+                                </Btn>
+                                {foto && (
+                                    <Btn variant="outline" size="sm" onClick={quitarFoto} disabled={subiendoFoto} className="!border-red-200 !bg-red-50 !text-red-600 hover:!bg-red-100">
+                                        <Trash2 size={14} />Quitar
+                                    </Btn>
+                                )}
                             </div>
-                            {/* El backend todavía no guarda foto de perfil */}
-                            <Btn variant="outline" size="sm" disabled>
-                                <Camera size={14} />Cambiar foto
-                            </Btn>
+                            <p className="mt-2 text-xs text-muted-foreground">JPG, PNG o WEBP de máximo 5 MB</p>
                         </div>
 
                         <form className="space-y-4" onSubmit={handleGuardar}>

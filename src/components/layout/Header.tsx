@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { AlertCircle, Bell, Menu, Moon, Sun } from 'lucide-react';
 import { useTema } from '../../hooks/useTema';
+import { useAvatar } from '../../hooks/useAvatar';
 import { InicioUsuario } from '../../hooks/useAuth';
 import { usePermisos } from '../../hooks/permisos/usePermisos';
 import { misFichasApi } from '../../api/instructor';
@@ -21,6 +22,7 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
     const { puede } = usePermisos();
     const navigate = useNavigate();
     const { oscuro, alternar } = useTema();
+    const foto = useAvatar();
     // Si estamos dentro de una ficha (/mis-fichas/12), el selector la muestra elegida
     const fichaActual = useLocation().pathname.match(/^\/mis-fichas\/(\d+)/)?.[1] ?? '';
 
@@ -114,8 +116,8 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
                     to="/perfil"
                     className="group flex cursor-pointer items-center gap-3 rounded-lg border-l border-border p-1.5 pl-3 transition-colors hover:bg-muted sm:pl-4"
                 >
-                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${tonoAvatar}`}>
-                        {initial}
+                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-bold overflow-hidden ${tonoAvatar}`}>
+                        {foto ? <img src={foto} alt="" className="h-full w-full object-cover" /> : initial}
                     </div>
                     <div className="hidden text-left sm:block">
                         <p className="max-w-[150px] truncate text-sm font-semibold text-foreground lg:max-w-[200px]">

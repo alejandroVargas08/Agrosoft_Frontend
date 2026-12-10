@@ -30,6 +30,8 @@ interface PerfilUsuario {
   rolId: number;
   rol: string | null;
   programaFormacion: ProgramaFormacion | null;
+  /** Ruta de la foto (/uploads/avatares/...); se arma la URL con urlArchivo */
+  avatarUrl?: string | null;
   /** No existe en el backend todavía; la pantalla lo muestra como "No registrada". */
   ubicacion?: string;
 }
@@ -83,5 +85,12 @@ export function usePerfil() {
     setPerfil((prev) => (prev ? { ...prev, dosPasosActivo: activo } : prev));
   };
 
-  return { perfil, cargando, error, actualizarPerfil, cambiarDosPasos };
+  /** Sube o quita la foto; avisa al encabezado para que cambie el avatar al instante. */
+  const cambiarFoto = async (archivo: File | null) => {
+    const { data } = archivo ? await usuarioApi.subirFoto(archivo) : await usuarioApi.quitarFoto();
+    setPerfil((prev) => (prev ? { ...prev, avatarUrl: data.avatarUrl ?? null } : prev));
+    window.dispatchEvent(new CustomEvent('agrosoft-avatar', { detail: data.avatarUrl ?? null }));
+  };
+
+  return { perfil, cargando, error, actualizarPerfil, cambiarDosPasos, cambiarFoto };
 }

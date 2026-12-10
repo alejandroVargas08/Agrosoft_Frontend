@@ -92,6 +92,13 @@ export const usuarioApi = {
     // Ojo: este endpoint NO devuelve un Usuario, sino el perfil con el
     // programa de formacion y el nombre del rol resueltos. Lo tipa usePerfil.
     obtenerPorId: (id: number) => api.get(`/usuarios/${id}`),
+    // Foto de perfil propia: multipart con el campo "foto"; devuelven el perfil actualizado
+    subirFoto: (archivo: File) => {
+        const datos = new FormData();
+        datos.append('foto', archivo);
+        return api.post('/usuarios/mi-perfil/foto', datos);
+    },
+    quitarFoto: () => api.delete('/usuarios/mi-perfil/foto'),
     crear: (data: CrearUsuario) => api.post<UsuarioRegistrado>('/usuarios', data),
     actualizar: (id: number, data: ActualizarUsuario) => api.patch<Usuario>(`/usuarios/${id}`, data),
     eliminar: (id: number) => api.delete(`/usuarios/${id}`),

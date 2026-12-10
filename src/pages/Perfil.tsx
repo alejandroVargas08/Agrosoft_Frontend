@@ -5,6 +5,7 @@ import {
     Mail, MapPin, Pencil, Phone, Settings, ShieldCheck, UserCheck,
 } from 'lucide-react';
 import { useDatosAdmin } from '../hooks/admin/useDatosAdmin';
+import { urlArchivo } from '../utils/urlArchivo';
 import { useMisTareas } from '../hooks/instructor/useMisTareas';
 import { useMisNovedades } from '../hooks/novedades/useMisNovedades';
 import { useMisFichas } from '../hooks/instructor/useMisFichas';
@@ -196,8 +197,10 @@ export default function Perfil() {
                     tamaño y el logo se centra en lo que sobra. */}
                 <div className="flex flex-col gap-4 lg:col-span-1">
                 <Card className="shrink-0 text-center">
-                    <div className={`w-20 h-20 rounded-full border-2 flex items-center justify-center mx-auto mb-3 text-2xl font-bold ${AVATAR_ROL[rol ?? ''] ?? 'bg-primary/10 border-primary/20 text-primary'}`}>
-                        {inicial(nombre, apellido)}
+                    <div className={`w-20 h-20 rounded-full border-2 flex items-center justify-center mx-auto mb-3 text-2xl font-bold overflow-hidden ${AVATAR_ROL[rol ?? ''] ?? 'bg-primary/10 border-primary/20 text-primary'}`}>
+                        {urlArchivo(perfil.avatarUrl)
+                            ? <img src={urlArchivo(perfil.avatarUrl)!} alt="Foto de perfil" className="w-full h-full object-cover" />
+                            : inicial(nombre, apellido)}
                     </div>
                     <h2 className="font-bold text-foreground">{nombreCompleto}</h2>
                     <p className="text-sm text-muted-foreground break-words">{correo || 'Correo no registrado'}</p>
