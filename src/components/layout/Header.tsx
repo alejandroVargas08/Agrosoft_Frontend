@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { AlertCircle, Bell, Menu } from 'lucide-react';
 import { InicioUsuario } from '../../hooks/useAuth';
@@ -19,6 +19,8 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
     const { user } = InicioUsuario();
     const { puede } = usePermisos();
     const navigate = useNavigate();
+    // Si estamos dentro de una ficha (/mis-fichas/12), el selector la muestra elegida
+    const fichaActual = useLocation().pathname.match(/^\/mis-fichas\/(\d+)/)?.[1] ?? '';
 
     const displayName = user?.nombre || user?.nombres || user?.name || 'Usuario';
     const apellido = user?.apellido || user?.apellidos || '';
@@ -73,8 +75,8 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
                 {esInstructor && fichas.length > 1 && (
                     // El mismo desplegable redondeado del resto del sitio, no el del navegador
                     <Select
-                        value=""
-                        onChange={(v) => { if (v) navigate('/mis-fichas/' + v); }}
+                        value={fichaActual}
+                        onChange={(v) => navigate(v ? '/mis-fichas/' + v : '/mis-fichas')}
                         options={[
                             { value: '', label: 'Todas mis fichas' },
                             ...fichas.map((f) => ({ value: String(f.id), label: 'Ficha ' + f.ficha })),
