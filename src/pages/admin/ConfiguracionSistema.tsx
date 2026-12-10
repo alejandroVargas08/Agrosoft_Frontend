@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { HardDrive, Info, Shield, Wifi } from 'lucide-react';
+import { HardDrive, Info, RadioTower, Server, ShieldCheck } from 'lucide-react';
 import { Btn, Card, Input, PageHeader, Select, Tab } from '../../components/ui/AgroUI';
 import { Aviso, PaginaAdmin } from '../../components/admin/ComponentesAdmin';
 import { iotConfigApi, lotesAdminApi } from '../../api/admin/admin';
@@ -37,7 +37,10 @@ const ConfiguracionSistema = () => {
             {pestana === 'General' && (
                 <div className="max-w-2xl space-y-4">
                     <Card>
-                        <h3 className="font-semibold text-foreground mb-3">Información del sistema</h3>
+                        <div className="flex items-center gap-2 mb-3">
+                            <div className="p-2 rounded-lg bg-sky-50 border border-sky-100"><Info size={18} className="text-sky-600" /></div>
+                            <h3 className="font-semibold text-foreground">Información del sistema</h3>
+                        </div>
                         <div className="space-y-2 text-sm">
                             <Fila etiqueta="Sistema" valor="AgroSoft" />
                             <Fila etiqueta="Entidad" valor="SENA Colombia" />
@@ -52,7 +55,7 @@ const ConfiguracionSistema = () => {
                 <div className="max-w-2xl">
                     <Card>
                         <div className="flex items-center gap-2 mb-3">
-                            <div className="p-2 bg-primary/10 rounded-lg"><Shield size={18} className="text-primary" /></div>
+                            <div className="p-2 rounded-lg bg-violet-50 border border-violet-100"><ShieldCheck size={18} className="text-violet-600" /></div>
                             <h3 className="font-semibold text-foreground">Sesión y seguridad</h3>
                         </div>
                         <div className="space-y-2 text-sm">
@@ -72,7 +75,7 @@ const ConfiguracionSistema = () => {
                 <div className="max-w-2xl">
                     <Card>
                         <div className="flex items-center gap-2 mb-3">
-                            <div className="p-2 bg-primary/10 rounded-lg"><HardDrive size={18} className="text-primary" /></div>
+                            <div className="p-2 rounded-lg bg-[#FFF3E0] border border-[#FBD3A9]"><HardDrive size={18} className="text-[#F16C07]" /></div>
                             <h3 className="font-semibold text-foreground">Archivos y multimedia</h3>
                         </div>
                         <div className="space-y-2 text-sm">
@@ -172,14 +175,17 @@ const PestanaIot = () => {
 
             <Card>
                 <div className="flex items-center gap-2 mb-4">
-                    <div className="p-2 bg-blue-100 rounded-lg"><Wifi size={18} className="text-blue-600" /></div>
+                    <div className="p-2 rounded-lg bg-sky-50 border border-sky-100"><Server size={18} className="text-sky-600" /></div>
                     <div>
                         <h3 className="font-semibold text-foreground">Broker MQTT</h3>
                         <p className="text-xs text-muted-foreground">Parámetros de conexión con el servidor MQTT</p>
                     </div>
-                    <div className="ml-auto flex items-center gap-1.5">
-                        <div className={`w-2 h-2 rounded-full ${broker?.activo ? 'bg-emerald-500 animate-pulse' : 'bg-muted-foreground'}`} />
-                        <span className={`text-xs font-semibold ${broker?.activo ? 'text-emerald-700' : 'text-muted-foreground'}`}>{broker ? (broker.activo ? 'Activo' : 'Inactivo') : 'Sin configurar'}</span>
+                    <div className={`ml-auto flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold ${
+                        !broker ? 'bg-[#FFFAD1] border-[#FFF0A0] text-[#E6B800]'
+                        : broker.activo ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                        : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
+                        <div className={`w-2 h-2 rounded-full ${!broker ? 'bg-[#E6B800]' : broker.activo ? 'bg-emerald-500 animate-pulse' : 'bg-gray-400'}`} />
+                        {broker ? (broker.activo ? 'Activo' : 'Inactivo') : 'Sin configurar'}
                     </div>
                 </div>
                 <div className="space-y-3">
@@ -197,10 +203,13 @@ const PestanaIot = () => {
                         {configs.isLoading && <p className="text-muted-foreground">Cargando...</p>}
                         {!configs.isLoading && (configs.data ?? []).length === 0 && <p className="text-muted-foreground">Aún no hay estaciones</p>}
                         {(configs.data ?? []).map((c) => (
-                            <div key={c.id} className="flex items-center gap-2 flex-wrap">
-                                <div className={`w-1.5 h-1.5 rounded-full ${c.activo ? 'bg-emerald-500' : 'bg-muted-foreground'}`} />
-                                <span className="text-muted-foreground">{c.nombre} · {nombreLote(c)}</span>
-                                <span className="font-mono text-primary">{c.prefijoTema}</span>
+                            <div key={c.id} className="flex items-center gap-2 flex-wrap bg-white border border-border rounded-lg px-2.5 py-2">
+                                <RadioTower size={14} className={c.activo ? 'text-emerald-600' : 'text-gray-400'} />
+                                <span className="font-medium text-foreground">{c.nombre}</span>
+                                <span className="text-muted-foreground">· {nombreLote(c)}</span>
+                                <span className={`ml-auto px-2 py-0.5 rounded-full border text-[11px] font-semibold ${c.activo ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
+                                    {c.activo ? 'Activa' : 'Inactiva'}
+                                </span>
                             </div>
                         ))}
                     </div>
@@ -209,7 +218,7 @@ const PestanaIot = () => {
 
             <Card>
                 <div className="flex items-center gap-2 mb-4">
-                    <div className="p-2 bg-primary/10 rounded-lg"><Wifi size={18} className="text-primary" /></div>
+                    <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200"><RadioTower size={18} className="text-emerald-600" /></div>
                     <div>
                         <h3 className="font-semibold text-foreground">Registrar nueva estación</h3>
                         <p className="text-xs text-muted-foreground">Configure los datos básicos de una nueva estación IoT</p>

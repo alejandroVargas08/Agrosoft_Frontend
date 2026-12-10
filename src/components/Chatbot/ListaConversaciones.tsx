@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Plus, MessageCircle, Trash2 } from 'lucide-react';
+import { Plus, MessageCircle, Sparkles, Trash2 } from 'lucide-react';
+import { tiempoRelativo } from '../../utils/tiempoRelativo';
 import { listarConversaciones, eliminarConversacion } from '../../services/iaService';
 import type { ConversacionIA } from '../../services/iaService';
 
@@ -64,7 +65,7 @@ export function ListaConversaciones({
       <div className="p-3">
         <button
           onClick={onNuevaConversacion}
-          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-primary text-white font-semibold text-sm rounded-xl hover:bg-primary/90 transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-emerald-200 bg-emerald-50 text-emerald-700 font-semibold text-sm rounded-xl hover:bg-emerald-100 transition-colors"
         >
           <Plus size={16} />
           Nueva conversación
@@ -87,8 +88,25 @@ export function ListaConversaciones({
               onClick={() => onSeleccionar(c.id)}
               className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-muted/50 transition-colors border-b border-border last:border-b-0 group"
             >
-              <MessageCircle size={16} className="text-muted-foreground shrink-0" />
-              <span className="flex-1 truncate text-sm text-foreground">{c.titulo}</span>
+              {/* Las que ya tienen tema van en verde; las que siguen vacias, en gris */}
+              {(() => {
+                const vacia = !c.titulo || c.titulo === 'Nueva conversación';
+                return (
+                  <>
+                    <span className={`shrink-0 rounded-lg p-1.5 ${vacia ? 'bg-muted text-muted-foreground' : 'bg-emerald-50 text-emerald-700'}`}>
+                      {vacia ? <MessageCircle size={15} /> : <Sparkles size={15} />}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className={`block truncate text-sm ${vacia ? 'text-muted-foreground italic' : 'text-foreground'}`}>
+                        {vacia ? 'Conversación sin mensajes' : c.titulo}
+                      </span>
+                      <span className="block text-[11px] text-muted-foreground">
+                        {tiempoRelativo(c.actualizadoEn || c.creadoEn)}
+                      </span>
+                    </span>
+                  </>
+                );
+              })()}
               {/* Borrar no está en el diseño: se deja oculto hasta pasar el mouse */}
               <span
                 role="button"

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Plus, Sprout, MapPin, Scale, Calendar } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { iconoCultivo } from '../components/cultivos/iconoCultivo';
 import { Btn, Card, EmptyState, PageHeader, SearchBar, Select, StatusBadge } from '../components/ui/AgroUI';
 import { useUnidadesProductivas } from '../hooks/useUnidadesProductivas';
 import type { EstadoCultivo } from '../types/produccion';
@@ -67,6 +68,7 @@ const UnidadesProductivas = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                         {unidades.map((u) => {
                             const ubicacion = ubicacionDe(u);
+                            const { icono: IconoCult, tono } = iconoCultivo(u.nombreCultivo ?? '');
                             return (
                                 <Card
                                     key={u.id}
@@ -74,8 +76,8 @@ const UnidadesProductivas = () => {
                                     onClick={() => navigate(`/unidades-productivas/${u.id}`)}
                                 >
                                     <div className="flex items-start justify-between mb-2">
-                                        <div className="p-1.5 bg-icon-bg rounded-lg">
-                                            <Sprout size={16} className="text-primary" />
+                                        <div className={`p-1.5 rounded-lg ${tono}`}>
+                                            <IconoCult size={16} />
                                         </div>
                                         <StatusBadge status={u.estado} />
                                     </div>

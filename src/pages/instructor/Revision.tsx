@@ -89,9 +89,10 @@ const Revision = () => {
 
     const confirmar = () => {
         if (!decision) return;
-        const avisar = (mensaje: string) => () => { toast.success(mensaje); cerrar(); };
+        // Aprobar sale en verde; devolver en rojo, como su boton
+        const avisar = (mensaje: string, rojo = false) => () => { (rojo ? toast.error : toast.success)(mensaje); cerrar(); };
         if (esAprobar) aprobar(decision.entrega.asignacion.id, comentario, avisar('Tarea aprobada'));
-        else devolver(decision.entrega.asignacion.id, comentario, avisar('Tarea devuelta'));
+        else devolver(decision.entrega.asignacion.id, comentario, avisar('Tarea devuelta', true));
     };
 
     return (

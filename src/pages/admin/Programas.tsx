@@ -106,7 +106,8 @@ const Programas = () => {
 
                                 <p className="font-semibold text-foreground mb-1">{p.nombre}</p>
                                 <div className="flex items-center gap-2 mb-2">
-                                    <Badge color="info">{p.tipo}</Badge>
+                                    {/* Tecnologo violeta, tecnico azul cielo, operario ambar: como en Mis fichas */}
+                                    <Badge color={/^tecn[oó]logo/i.test(p.tipo ?? '') ? 'violet' : /^t[eé]cnico/i.test(p.tipo ?? '') ? 'sky' : 'warning'}>{p.tipo}</Badge>
                                     <span className="font-mono text-xs text-primary font-bold">#{p.ficha}</span>
                                 </div>
 
@@ -131,7 +132,7 @@ const Programas = () => {
                                     </div>
                                     <div className="p-2 bg-muted rounded-lg text-center">
                                         <p className="text-muted-foreground">Duración</p>
-                                        <p className="font-bold text-foreground">{meses(p.fechaInicio, p.fechaFin)}m</p>
+                                        <p className="font-bold text-foreground">{meses(p.fechaInicio, p.fechaFin)} meses</p>
                                     </div>
                                 </div>
 
@@ -140,12 +141,13 @@ const Programas = () => {
                                 </p>
 
                                 <div className="flex gap-2 flex-wrap">
-                                    <Btn size="sm" variant="outline" onClick={() => setVerAprendices(p)}>
+                                    <Btn size="sm" variant="outline" onClick={() => setVerAprendices(p)} className="!border-emerald-200 !bg-emerald-50 !text-emerald-700 hover:!bg-emerald-100">
                                         <Users size={12} />Ver aprendices
                                     </Btn>
                                     <Btn
                                         size="sm"
                                         variant="outline"
+                                        className="!border-sky-200 !bg-sky-50 !text-sky-700 hover:!bg-sky-100"
                                         onClick={() => { setInstructorElegido(''); setVerInstructores(p); }}
                                     >
                                         <UserCheck size={12} />Instructor
@@ -153,8 +155,8 @@ const Programas = () => {
                                     {p.estado === 'activo' && (
                                         <Btn
                                             size="sm"
-                                            variant="ghost"
-                                            className="text-destructive hover:text-destructive"
+                                            variant="outline"
+                                            className="!border-red-200 !bg-red-50 !text-red-600 hover:!bg-red-100"
                                             onClick={() => setPorCerrar(p)}
                                         >
                                             <XCircle size={12} />Cerrar ficha

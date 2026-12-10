@@ -60,13 +60,29 @@ function App() {
     <>
       {/* Los avisos de confirmacion del diseño. Toma los colores del tema,
           igual que el wrapper de sonner que trae el Figma. */}
+      {/* richColors: cada aviso con su color, difuminado como los botones:
+          verde lo que salio bien, rojo lo que se rechazo o fallo,
+          naranja las advertencias y azul la informacion. */}
       <Toaster
         position="bottom-right"
         closeButton
+        richColors
         style={{
           '--normal-bg': 'var(--popover)',
           '--normal-text': 'var(--popover-foreground)',
           '--normal-border': 'var(--border)',
+          '--success-bg': '#ecfdf5',
+          '--success-text': '#047857',
+          '--success-border': '#a7f3d0',
+          '--error-bg': '#fef2f2',
+          '--error-text': '#dc2626',
+          '--error-border': '#fecaca',
+          '--warning-bg': '#FFF3E0',
+          '--warning-text': '#C2570A',
+          '--warning-border': '#FBD3A9',
+          '--info-bg': '#f0f9ff',
+          '--info-text': '#0369a1',
+          '--info-border': '#bae6fd',
         } as React.CSSProperties}
       />
     <Routes>

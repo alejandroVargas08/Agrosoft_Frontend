@@ -60,7 +60,7 @@ const SolicitudesAcceso = () => {
             });
         } else {
             rechazar(solicitud.id, motivo.trim(), () => {
-                toast.success('Solicitud rechazada');
+                toast.error('Solicitud rechazada');
                 cerrar();
             });
         }
@@ -109,7 +109,8 @@ const SolicitudesAcceso = () => {
                                             </div>
                                         </div>
                                         <div className="flex flex-col items-end gap-1 shrink-0">
-                                            <Badge color={esInstructor(s) ? 'info' : 'primary'}>{rolPedido(s)}</Badge>
+                                            {/* El color de cada rol, igual que en Usuarios y el Perfil */}
+                                            <Badge color={esInstructor(s) ? 'sky' : 'violet'}>{rolPedido(s)}</Badge>
                                             <p className="text-xs text-muted-foreground">
                                                 {hace(s.solicitud?.solicitadoEn ?? s.creadoEn)}
                                             </p>
@@ -121,7 +122,7 @@ const SolicitudesAcceso = () => {
                                             <p className="text-muted-foreground mb-1">Fichas solicitadas:</p>
                                             <div className="flex flex-wrap gap-1">
                                                 {pedidas.map((id) => (
-                                                    <span key={id} className="bg-chip-bg text-chip-fg px-2 py-0.5 rounded-full text-xs font-semibold">
+                                                    <span key={id} className="border border-emerald-200 bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-semibold">
                                                         {numeroFicha(id)}
                                                     </span>
                                                 ))}
@@ -141,7 +142,7 @@ const SolicitudesAcceso = () => {
                                         <Btn size="sm" disabled={procesando} onClick={() => abrir(s, 'aprobar')} className="flex-1 justify-center">
                                             Aprobar
                                         </Btn>
-                                        <Btn variant="danger" size="sm" disabled={procesando} onClick={() => abrir(s, 'rechazar')} className="flex-1 justify-center">
+                                        <Btn variant="outline" size="sm" disabled={procesando} onClick={() => abrir(s, 'rechazar')} className="flex-1 justify-center !border-red-200 !bg-red-50 !text-red-600 hover:!bg-red-100">
                                             Rechazar
                                         </Btn>
                                     </div>

@@ -19,19 +19,22 @@ const MAX_BYTES = 5 * 1024 * 1024;
  *  local, porque el historial del backend solo guarda cuántas fueron. */
 type Mensaje = MensajeIA & { imagenesLocales?: string[] };
 
-// Las respuestas traen **negritas** en markdown, como en el diseño
+// Las respuestas traen **negritas** y *cursivas* en markdown, como en el diseño
 const negritas = (texto: string) =>
-  texto.split(/(\*\*[^*]+\*\*)/g).map((parte, i) =>
-    parte.startsWith('**') && parte.endsWith('**')
-      ? <strong key={i}>{parte.slice(2, -2)}</strong>
-      : <span key={i}>{parte}</span>,
-  );
+  texto.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g).map((parte, i) => {
+    if (parte.length > 4 && parte.startsWith('**') && parte.endsWith('**'))
+      return <strong key={i}>{parte.slice(2, -2)}</strong>;
+    if (parte.length > 2 && parte.startsWith('*') && parte.endsWith('*'))
+      return <em key={i}>{parte.slice(1, -1)}</em>;
+    return <span key={i}>{parte}</span>;
+  });
 
 // El modelo también manda títulos (### ...) y viñetas (* ...): sin esto se
 // verían los símbolos tal cual
 const conNegritas = (texto: string) =>
   texto.split('\n').map((linea, i, todas) => {
     const salto = i < todas.length - 1 ? '\n' : '';
+    if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(linea)) return <hr key={i} className="my-2 border-gray-200" />;
     const titulo = linea.match(/^\s*#{1,6}\s+(.*)$/);
     if (titulo) return <strong key={i} className="block mt-1">{negritas(titulo[1])}{salto}</strong>;
     const vineta = linea.match(/^(\s*)[*-]\s+(.*)$/);

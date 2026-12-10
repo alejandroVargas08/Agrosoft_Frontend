@@ -36,6 +36,13 @@ const COLOR_ROL: Record<string, 'violet' | 'sky' | 'success'> = {
     Aprendiz: 'success',
 };
 
+/** Avatar con el color del rol, igual que la etiqueta. */
+const AVATAR_ROL: Record<string, string> = {
+    Administrador: 'bg-violet-50 border-violet-200 text-violet-700',
+    Instructor: 'bg-sky-50 border-sky-200 text-sky-700',
+    Aprendiz: 'bg-emerald-50 border-emerald-200 text-emerald-700',
+};
+
 /** Una opción del menú de tres puntos. */
 const Opcion = ({ icono: Icono, children, onClick, peligro = false }: {
     icono: typeof Shield; children: React.ReactNode; onClick: () => void; peligro?: boolean;
@@ -267,8 +274,8 @@ const Usuarios = () => {
                             return (
                                 <Card key={u.id}>
                                     <div className="flex items-start gap-3 flex-wrap sm:flex-nowrap">
-                                        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold shrink-0">
-                                            {u.nombre.charAt(0)}
+                                        <div className={`w-10 h-10 rounded-full border flex items-center justify-center text-sm font-bold shrink-0 ${AVATAR_ROL[rol] ?? 'bg-primary/10 border-primary/20 text-primary'}`}>
+                                            {(u.nombre.charAt(0) + (u.apellido?.charAt(0) ?? '')).toUpperCase()}
                                         </div>
 
                                         <div className="flex-1 min-w-0">
@@ -294,11 +301,17 @@ const Usuarios = () => {
                                                 </span>
                                             </div>
                                             {u.solicitud && (
-                                                <p className="text-xs text-[#E65100] mt-1">
-                                                    Pidió acceso como {u.solicitud.rolSolicitado}
-                                                    {u.solicitud.cargo ? ' · ' + u.solicitud.cargo : ''}
-                                                    {u.solicitud.motivoRechazo ? ' · Rechazado: ' + u.solicitud.motivoRechazo : ''}
-                                                </p>
+                                                <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
+                                                    <span className={`text-[11px] px-2 py-0.5 rounded-full border ${u.solicitud.motivoRechazo ? 'bg-gray-50 border-gray-200 text-gray-600' : 'bg-[#FFFAD1] border-[#FFF0A0] text-[#B89300]'}`}>
+                                                        Pidió acceso como {u.solicitud.rolSolicitado}
+                                                        {u.solicitud.cargo ? ' · ' + u.solicitud.cargo : ''}
+                                                    </span>
+                                                    {u.solicitud.motivoRechazo && (
+                                                        <span className="text-[11px] px-2 py-0.5 rounded-full border bg-red-50 border-red-200 text-red-600">
+                                                            Rechazado: {u.solicitud.motivoRechazo}
+                                                        </span>
+                                                    )}
+                                                </div>
                                             )}
                                         </div>
 

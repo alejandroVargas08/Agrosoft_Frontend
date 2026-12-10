@@ -60,8 +60,9 @@ const NovedadesInstructor = () => {
 
     const confirmar = () => {
         if (!accion || !valida) return;
-        const avisar = (mensaje: string) => () => { toast.success(mensaje); cerrar(); };
-        if (descarta) descartar(accion.novedad.id, respuesta.trim(), avisar('Novedad descartada'));
+        // Atender sale en verde; descartar en rojo, como su boton
+        const avisar = (mensaje: string, rojo = false) => () => { (rojo ? toast.error : toast.success)(mensaje); cerrar(); };
+        if (descarta) descartar(accion.novedad.id, respuesta.trim(), avisar('Novedad descartada', true));
         else atender(accion.novedad.id, respuesta.trim(), avisar('Novedad marcada como atendida'));
     };
 
