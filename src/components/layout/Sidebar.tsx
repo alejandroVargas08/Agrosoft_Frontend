@@ -116,7 +116,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           <img src={logoAgrosoft} alt="AgroSoft" className="w-full h-full object-cover" />
         </div>
 
-        <nav className="flex flex-col items-center gap-2 w-full px-2 flex-1 min-h-0 overflow-y-auto">
+        <nav className="flex flex-col items-center gap-2 w-full px-2 flex-1 min-h-0 overflow-y-auto barra-delgada">
           {itemsPrincipales.map((item) => {
             const target = item.children ? item.children[0].path : item.path;
             const isActive = location.pathname.startsWith(item.path);
@@ -228,7 +228,7 @@ function SidebarContent({
 
   return (
     <div className="flex flex-col flex-1 min-h-0">
-      <nav className="flex-1 min-h-0 overflow-y-auto py-2">
+      <nav className="flex-1 min-h-0 overflow-y-auto barra-delgada py-2">
         {items.map((item) => {
           // Título del grupo: ordena el menú y reparte el espacio
           const titulo = item.seccion && (

@@ -469,3 +469,11 @@
 /* Cambio de tema suave */
 html.cambiando-tema, html.cambiando-tema * { transition: background-color .25s, color .25s, border-color .25s !important; }
 
+/* Barra de desplazamiento del menu: delgada, sin flechas, y solo se nota al pasar el mouse */
+.barra-delgada { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.barra-delgada:hover { scrollbar-color: color-mix(in oklab, var(--muted-foreground) 40%, transparent) transparent; }
+.barra-delgada::-webkit-scrollbar { width: 6px; }
+.barra-delgada::-webkit-scrollbar-button { display: none; }
+.barra-delgada::-webkit-scrollbar-track { background: transparent; }
+.barra-delgada::-webkit-scrollbar-thumb { background: transparent; border-radius: 9999px; }
+.barra-delgada:hover::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--muted-foreground) 40%, transparent); }
