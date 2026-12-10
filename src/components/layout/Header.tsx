@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { AlertCircle, Bell, Menu, Moon, Sun } from 'lucide-react';
 import { useTema } from '../../hooks/useTema';
 import { useAvatar } from '../../hooks/useAvatar';
+import { useMenuCompacto } from '../../hooks/useMenuCompacto';
 import { InicioUsuario } from '../../hooks/useAuth';
 import { usePermisos } from '../../hooks/permisos/usePermisos';
 import { misFichasApi } from '../../api/instructor';
@@ -23,6 +24,7 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
     const navigate = useNavigate();
     const { oscuro, alternar } = useTema();
     const foto = useAvatar();
+    const { compacto } = useMenuCompacto();
     // Si estamos dentro de una ficha (/mis-fichas/12), el selector la muestra elegida
     const fichaActual = useLocation().pathname.match(/^\/mis-fichas\/(\d+)/)?.[1] ?? '';
 
@@ -50,7 +52,7 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
     const fichas = fichasQuery.data ?? [];
 
     return (
-        <header className="fixed top-0 right-0 left-0 z-20 flex h-16 items-center justify-between border-b border-border bg-card px-4 md:left-20 lg:left-64 lg:px-8">
+        <header className={`fixed top-0 right-0 left-0 z-20 flex h-16 items-center justify-between border-b border-border bg-card px-4 md:left-20 ${compacto ? 'lg:left-20' : 'lg:left-64'} lg:px-8 transition-[left] duration-200`}>
             <button
                 type="button"
                 onClick={onMenuClick}
