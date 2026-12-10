@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Home, Map, ClipboardList, AlertTriangle, AlertCircle, Activity, CheckCircle, FlaskConical, Package, BookOpen, Radio, BarChart3, Bell, User, Settings, X, ChevronDown, LogOut, Bot, Leaf, GraduationCap } from "lucide-react";
 import { IconoDron } from '../drones/IconoDron';
-import logoAgrosoft from "../../assets/img/logo-agrosoft.png";
+import { LogoAgroSoft } from '../ui/LogoAgroSoft';
 import { cerrarSesion } from "../../hooks/useAuth";
 import { useMenuCompacto } from "../../hooks/useMenuCompacto";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -115,7 +115,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         <div className="h-16 px-4 flex items-center justify-between border-b border-sidebar-border shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0">
-              <img src={logoAgrosoft} alt="AgroSoft" className="w-full h-full object-cover" />
+              <LogoAgroSoft className="w-full h-full" />
             </div>
             <div>
               <h1 className="font-bold text-sidebar-foreground text-lg leading-tight">AgroSoft</h1>
@@ -139,7 +139,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         </button>
         <div className="h-16 w-full flex items-center justify-center border-b border-sidebar-border mb-3 shrink-0">
           <div className="w-10 h-10 rounded-lg overflow-hidden">
-            <img src={logoAgrosoft} alt="AgroSoft" className="w-full h-full object-cover" />
+            <LogoAgroSoft className="w-full h-full" />
           </div>
         </div>
 
@@ -194,7 +194,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             <div className="h-16 px-4 flex items-center justify-between border-b border-sidebar-border shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0">
-                  <img src={logoAgrosoft} alt="AgroSoft" className="w-full h-full object-cover" />
+                  <LogoAgroSoft className="w-full h-full" />
                 </div>
                 <div>
                   <h1 className="font-bold text-sidebar-foreground text-lg leading-tight">AgroSoft</h1>

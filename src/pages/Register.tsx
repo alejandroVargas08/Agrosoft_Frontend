@@ -7,7 +7,7 @@ import {
 import { api } from '../api/axios';
 import { mensajeError } from '../api/errores/errores';
 import { programasFormacionApi, type ProgramaFormacion } from '../api/programa_formacion/programasFormacion';
-import logoAgrosoft from '../assets/img/logo-agrosoft.png';
+import { LogoAgroSoft } from '../components/ui/LogoAgroSoft';
 import logoSena from '../assets/img/logo-sena-blanco.png';
 
 type TipoUsuario = 'aprendiz' | 'instructor' | 'administrador';
@@ -58,7 +58,7 @@ const AuthBrandPanel = () => (
         <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-white/5" />
         <div className="absolute top-1/2 -right-8 w-32 h-32 rounded-full bg-white/5" />
 
-        <img src={logoAgrosoft} alt="AgroSoft" className="w-28 h-28 rounded-3xl shadow-2xl mb-6 object-contain" />
+        <LogoAgroSoft className="w-28 h-28 rounded-3xl shadow-2xl mb-6" />
         <h1 className="text-4xl font-bold text-white mb-2 tracking-tight" style={{ fontFamily: 'Poppins,sans-serif' }}>AgroSoft</h1>
         <p className="text-white/70 text-base text-center mb-12 max-w-xs leading-relaxed">Sistema de Gestión Agrícola para el Sector Agropecuario</p>
 
@@ -87,7 +87,7 @@ const AuthBrandPanel = () => (
 
 const MobileHeader = () => (
     <div className="lg:hidden flex flex-col items-center pt-8 pb-6 bg-gradient-to-b from-[#2d7a3e] to-[#3a9c50] px-6">
-        <img src={logoAgrosoft} alt="AgroSoft" className="w-16 h-16 rounded-2xl shadow-xl object-contain mb-3" />
+        <LogoAgroSoft className="w-16 h-16 rounded-2xl shadow-xl  mb-3" />
         <h1 className="text-xl font-bold text-white" style={{ fontFamily: 'Poppins,sans-serif' }}>AgroSoft</h1>
         <div className="flex items-center gap-2 mt-2">
             <img src={logoSena} alt="SENA" className="w-5 h-5 object-contain brightness-0 invert" />

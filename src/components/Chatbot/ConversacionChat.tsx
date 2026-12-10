@@ -3,7 +3,7 @@ import { Bot, ImagePlus, Sparkles, X, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { crearConversacion, obtenerMensajes, enviarMensaje, enviarImagenes } from '../../services/iaService';
 import type { MensajeIA } from '../../services/iaService';
-import Agrosoft from '../../assets/img/agrosoft.png';
+import { LogoAgroSoft } from '../ui/LogoAgroSoft';
 import { AvatarSesion } from '../ui/AvatarSesion';
 
 interface ConversacionChatProps {
@@ -204,7 +204,7 @@ export function ConversacionChat({
         {sinMensajes ? (
           <div className="w-full flex flex-col items-center text-center mt-4 flex-1 justify-center">
             <div className="w-14 h-14 rounded-2xl overflow-hidden shadow-md mb-3">
-              <img src={Agrosoft} alt="AgroSoft" className="w-full h-full object-cover" />
+              <LogoAgroSoft className="w-full h-full" />
             </div>
             <h2 className="text-xl font-bold text-foreground">Hola, {nombreUsuario} 👋</h2>
             <p className="text-sm text-muted-foreground mt-1 max-w-xs">

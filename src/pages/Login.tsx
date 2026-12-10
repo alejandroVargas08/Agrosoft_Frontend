@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { api } from '../api/axios';
-import logoAgrosoft from '../assets/img/logo-agrosoft.png';
+import { LogoAgroSoft } from '../components/ui/LogoAgroSoft';
 import logoSena from '../assets/img/logo-sena-blanco.png';
 import { LuSprout, LuCpu, LuMail, LuLock, LuEye, LuEyeOff, LuAsterisk, LuClock, LuShieldCheck } from 'react-icons/lu';
 import { FiBarChart2 } from 'react-icons/fi';
@@ -104,7 +104,7 @@ function Login() {
                 <div className="pointer-events-none absolute -bottom-28 -right-16 h-96 w-96 rounded-full bg-white/5" />
 
                 <div className="relative z-10 flex flex-col items-center gap-2 sm:hidden">
-                    <img src={logoAgrosoft} alt="logoAgrosoft" className="h-14 w-14" />
+                    <LogoAgroSoft className="h-14 w-14" />
                     <h1 className="text-xl font-extrabold text-white">AgroSoft</h1>
                     <div className="flex items-center gap-1.5 text-green-100">
                         <LuAsterisk size={12} />
@@ -113,7 +113,7 @@ function Login() {
                 </div>
 
                 <div className="relative z-10 hidden max-w-sm flex-col items-center pt-20 text-center sm:flex">
-                    <img src={logoAgrosoft} alt="logoAgrosoft" className="mb-8 h-[120px] w-[120px]" />
+                    <LogoAgroSoft className="mb-8 h-[120px] w-[120px]" />
                     <h1 className="mb-4 text-5xl font-extrabold text-white">AgroSoft</h1>
                     <p className="mb-10 text-green-100">
                         Sistema de Gestión Agrícola para el Sector Agropecuario
