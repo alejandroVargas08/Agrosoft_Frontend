@@ -95,7 +95,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   return (
     <>
       <aside className="hidden lg:flex w-64 bg-sidebar h-screen fixed left-0 top-0 border-r border-sidebar-border flex-col z-30">
-        <div className="p-4 flex items-center justify-between border-b border-sidebar-border shrink-0">
+        <div className="h-16 px-4 flex items-center justify-between border-b border-sidebar-border shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0">
               <img src={logoAgrosoft} alt="AgroSoft" className="w-full h-full object-cover" />
@@ -162,7 +162,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
 
           <aside className="fixed left-0 top-0 h-screen w-64 bg-sidebar z-50 shadow-2xl flex flex-col">
-            <div className="p-4 flex items-center justify-between border-b border-sidebar-border shrink-0">
+            <div className="h-16 px-4 flex items-center justify-between border-b border-sidebar-border shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0">
                   <img src={logoAgrosoft} alt="AgroSoft" className="w-full h-full object-cover" />
