@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   AlertTriangle, BookOpen, ChevronRight, ClipboardList, Coins,
-  Map as MapIcon, Package, Radio, ShoppingCart, Sprout, type LucideIcon,
+  Map as MapIcon, Package, Radio, ShoppingCart, Sprout, UserCheck, type LucideIcon,
 } from 'lucide-react';
 import { iconoCultivo } from '../components/cultivos/iconoCultivo';
 import { iconoActividad } from '../components/cultivos/iconoActividad';
@@ -14,6 +14,7 @@ import { InicioUsuario } from '../hooks/useAuth';
 import { useInicio } from '../hooks/Inicio/useInicio';
 import { useNotificacionesContext } from '../context/NotificacionesContext';
 import { insumosApi } from '../api/inventario';
+import { useEsAdmin, useSolicitudesPendientes } from '../hooks/admin/useDatosAdmin';
 import type { Actividad } from '../types/actividades';
 
 // Los colores son los del Figma, no los de Reportes
@@ -83,6 +84,11 @@ export default function Inicio() {
   });
   const faltantes = bajoStock.data?.length ?? 0;
 
+  // Solo el administrador: las solicitudes de acceso que esperan respuesta
+  const { esAdmin } = useEsAdmin();
+  const solicitudes = useSolicitudesPendientes(esAdmin);
+  const pendientes = esAdmin ? solicitudes.data?.length ?? 0 : 0;
+
   const [ahora, setAhora] = useState(new Date());
   useEffect(() => {
     const intervalo = setInterval(() => setAhora(new Date()), 60_000);
@@ -95,6 +101,12 @@ export default function Inicio() {
 
   // Las últimas tres, como en el Figma
   const ultimaProduccion = produccion.slice(-3);
+  // La leyenda muestra solo los cultivos que tienen barras en esos meses
+  const colorCultivo = (cultivo: string, i: number) =>
+    iconoCultivo(cultivo).hex === '#2d7a3e' ? COLORES[i % COLORES.length] : iconoCultivo(cultivo).hex;
+  const cultivosVisibles = cultivos
+    .map((cultivo, i) => ({ cultivo, color: colorCultivo(cultivo, i) }))
+    .filter(({ cultivo }) => ultimaProduccion.some((fila) => Number((fila as Record<string, unknown>)[cultivo] ?? 0) > 0));
 
   return (
     <DashboardLayout>
@@ -105,6 +117,19 @@ export default function Inicio() {
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">Resumen de hoy — {fechaHoy}</p>
         </div>
+
+        {pendientes > 0 && (
+          <div
+            onClick={() => navigate('/solicitudes')}
+            className="mb-4 flex cursor-pointer items-center gap-3 rounded-xl border border-[#FFF0A0] bg-[#FFFAD1] p-3 transition hover:bg-[#FFF0A0]"
+          >
+            <UserCheck size={18} className="shrink-0 text-[#E6B800]" />
+            <p className="text-sm font-medium text-[#B89300]">
+              {pendientes} {pendientes === 1 ? 'solicitud de acceso espera' : 'solicitudes de acceso esperan'} tu aprobación
+            </p>
+            <ChevronRight size={16} className="ml-auto text-[#E6B800]" />
+          </div>
+        )}
 
         {sinLeer > 0 && (
           <div
@@ -200,12 +225,25 @@ export default function Inicio() {
                       key={cultivo}
                       dataKey={cultivo}
                       name={cultivo}
-                      fill={iconoCultivo(cultivo).hex === '#2d7a3e' ? COLORES[i % COLORES.length] : iconoCultivo(cultivo).hex}
+                      fill={colorCultivo(cultivo, i)}
                       radius={[3, 3, 0, 0]}
                     />
                   ))}
                 </ReBarChart>
               </ResponsiveContainer>
+            )}
+            {cultivosVisibles.length > 0 && (
+              <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5">
+                {cultivosVisibles.map(({ cultivo, color }) => {
+                  const Icono = iconoCultivo(cultivo).icono;
+                  return (
+                    <span key={cultivo} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <span style={{ color }} className="flex"><Icono size={13} /></span>
+                      {cultivo}
+                    </span>
+                  );
+                })}
+              </div>
             )}
           </Card>
         </div>
