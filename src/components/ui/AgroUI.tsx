@@ -109,9 +109,10 @@ interface BtnProps {
 const BTN_VARIANTS = {
     // Verde difuminado en todo el sitio; las acciones peligrosas (danger) siguen en rojo solido
     primary: 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100',
-    secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-    outline: 'border border-border bg-white text-foreground hover:bg-muted',
-    ghost: 'bg-transparent text-foreground hover:bg-muted',
+    secondary: 'border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100',
+    // Acciones secundarias (Ver, Editar, Actualizar...): azul cielo difuminado
+    outline: 'border border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100',
+    ghost: 'border border-transparent bg-transparent text-foreground hover:bg-muted',
     danger: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
 };
 
@@ -139,7 +140,7 @@ export const Btn = ({
         title={title}
         aria-label={title}
         data-variant={variant}
-        className={`inline-flex items-center gap-2 rounded-lg font-semibold transition-all ${BTN_VARIANTS[variant]} ${BTN_SIZES[size]} ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
+        className={`inline-flex items-center gap-2 rounded-lg font-semibold transition-all hover:shadow-sm active:scale-[0.98] ${BTN_VARIANTS[variant]} ${BTN_SIZES[size]} ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
     >
         {children}
     </button>
