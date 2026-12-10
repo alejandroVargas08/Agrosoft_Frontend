@@ -4,6 +4,7 @@ import { AlertCircle, Bell, Menu } from 'lucide-react';
 import { InicioUsuario } from '../../hooks/useAuth';
 import { usePermisos } from '../../hooks/permisos/usePermisos';
 import { misFichasApi } from '../../api/instructor';
+import { Select } from '../ui/AgroUI';
 
 interface HeaderProps {
     onMenuClick: () => void;
@@ -70,17 +71,16 @@ export default function Header({ onMenuClick, unreadNotifications }: HeaderProps
 
                 {/* Salto rápido a una ficha, solo si tiene más de una */}
                 {esInstructor && fichas.length > 1 && (
-                    <select
+                    // El mismo desplegable redondeado del resto del sitio, no el del navegador
+                    <Select
                         value=""
-                        onChange={(e) => { if (e.target.value) navigate('/mis-fichas/' + e.target.value); }}
-                        className="hidden rounded-lg border border-border bg-card px-2 py-1.5 text-sm font-medium text-foreground transition focus:outline-none focus:ring-2 focus:ring-primary/30 sm:block"
-                        aria-label="Ir a una de mis fichas"
-                    >
-                        <option value="">Todas mis fichas</option>
-                        {fichas.map((f) => (
-                            <option key={f.id} value={f.id}>Ficha: {f.ficha}</option>
-                        ))}
-                    </select>
+                        onChange={(v) => { if (v) navigate('/mis-fichas/' + v); }}
+                        options={[
+                            { value: '', label: 'Todas mis fichas' },
+                            ...fichas.map((f) => ({ value: String(f.id), label: 'Ficha ' + f.ficha })),
+                        ]}
+                        className="hidden w-48 text-sm sm:flex"
+                    />
                 )}
 
                 <Link
