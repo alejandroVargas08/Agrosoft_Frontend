@@ -40,7 +40,7 @@ const MODULOS: Record<string, { icono: Icono; tono: string }> = {
 };
 const modulo = (nombre: string) => MODULOS[nombre.toLowerCase()] ?? { icono: Shield, tono: 'bg-muted text-muted-foreground' };
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, Input, Modal, PageHeader } from '../../components/ui/AgroUI';
+import { Btn, Card, EmptyState, Input, Modal, PageHeader, Cargando } from '../../components/ui/AgroUI';
 import { useRolesPermisos } from '../../hooks/admin/useRolesPermisos';
 
 const RolesPermisos = () => {
@@ -82,7 +82,7 @@ const RolesPermisos = () => {
                 )}
 
                 {cargando ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando...</p>
+                    <Cargando texto="Cargando..." />
                 ) : roles.length === 0 ? (
                     <EmptyState icon={Shield} title="Sin roles" description="Todavía no hay roles registrados." />
                 ) : (

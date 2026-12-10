@@ -3,6 +3,7 @@ import { usePermisos } from '../hooks/permisos/usePermisos';
 import Inicio from './inicio';
 import InicioInstructor from './instructor/InicioInstructor';
 import InicioAprendiz from './aprendiz/InicioAprendiz';
+import { Cargando } from '../components/ui/AgroUI';
 
 const GESTIONAR_USUARIOS = 'usuarios.gestionar';
 const ASIGNAR_ACTIVIDADES = 'actividades.asignar';
@@ -20,7 +21,7 @@ const InicioSegunRol = () => {
         return (
             <DashboardLayout>
                 <div className="max-w-7xl mx-auto p-4 sm:p-6">
-                    <p className="text-sm text-muted-foreground">Cargando tu inicio...</p>
+                    <Cargando texto="Cargando tu inicio..." />
                 </div>
             </DashboardLayout>
         );

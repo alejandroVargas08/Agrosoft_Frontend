@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { GraduationCap } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Badge, Btn, Card, EmptyState, PageHeader, StatusBadge } from '../../components/ui/AgroUI';
+import { Badge, Btn, Card, EmptyState, PageHeader, StatusBadge, Cargando } from '../../components/ui/AgroUI';
 import { useMisFichas } from '../../hooks/instructor/useMisFichas';
 import type { FichaConResumen } from '../../hooks/instructor/useMisFichas';
 
@@ -68,7 +68,7 @@ const MisFichas = () => {
                 )}
 
                 {cargando ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando tus fichas...</p>
+                    <Cargando texto="Cargando tus fichas..." />
                 ) : total === 0 ? (
                     <EmptyState
                         icon={GraduationCap}

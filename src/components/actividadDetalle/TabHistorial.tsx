@@ -1,6 +1,6 @@
 import { Clock } from 'lucide-react';
 import { useActividadHistorial } from '../../hooks/Historial/useActividadHistorial';
-import { Card, EmptyState } from '../ui/AgroUI';
+import { Card, EmptyState, Cargando } from '../ui/AgroUI';
 
 const fecha = (valor: string | Date) =>
     new Date(valor).toLocaleString('es-CO', {
@@ -14,7 +14,7 @@ const texto = (valor: unknown) =>
 export function TabHistorial({ actividadId }: { actividadId: number | undefined }) {
     const { historial, loading, error } = useActividadHistorial(actividadId);
 
-    if (loading) return <p className="py-6 text-center text-sm text-muted-foreground">Cargando el historial...</p>;
+    if (loading) return <Cargando texto="Cargando el historial..." />;
     if (error) return <p className="py-6 text-center text-sm text-red-600">{error}</p>;
 
     if (historial.length === 0) {

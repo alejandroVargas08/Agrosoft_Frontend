@@ -529,3 +529,19 @@ export const BarraProgreso = ({ porcentaje, className = '' }: { porcentaje: numb
         </div>
     );
 };
+
+/** Mientras carga: bloques grises animados con la forma de una lista, en vez de solo texto. */
+export const Cargando = ({ texto = 'Cargando...', filas = 3 }: { texto?: string; filas?: number }) => (
+    <div role="status" aria-live="polite" className="space-y-3">
+        <span className="sr-only">{texto}</span>
+        {Array.from({ length: filas }).map((_, i) => (
+            <div key={i} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
+                <div className="h-10 w-10 shrink-0 animate-pulse rounded-lg bg-muted" />
+                <div className="flex-1 space-y-2">
+                    <div className="h-3 animate-pulse rounded bg-muted" style={{ width: `${60 - i * 10}%` }} />
+                    <div className="h-2.5 animate-pulse rounded bg-muted/70" style={{ width: `${40 - i * 5}%` }} />
+                </div>
+            </div>
+        ))}
+    </div>
+);

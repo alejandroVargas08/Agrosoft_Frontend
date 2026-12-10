@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, DollarSign, Mail, Phone, Plus, ShoppingCart } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, Input, Modal, PageHeader, Select, StatCard, StatusBadge, Tab } from '../components/ui/AgroUI';
+import { Btn, Card, EmptyState, Input, Modal, PageHeader, Select, StatCard, StatusBadge, Tab, Cargando } from '../components/ui/AgroUI';
 import { useVentas } from '../hooks/useVentas';
 import type { Venta } from '../types/ventas';
 
@@ -72,7 +72,7 @@ const Ventas = () => {
                             <StatCard icon={DollarSign} label="Ingresos" value={fmtPesos(ingresos)} color="amber" />
                         </div>
 
-                        {cargando && <p className="text-sm text-muted-foreground">Cargando ventas...</p>}
+                        {cargando && <Cargando texto="Cargando ventas..." />}
 
                         {!cargando && ventas.length === 0 ? (
                             <EmptyState

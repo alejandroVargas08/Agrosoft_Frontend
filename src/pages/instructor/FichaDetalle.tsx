@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle, ClipboardList, Copy, ExternalLink, GraduationCap, Key, MapPin, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, Modal, PageHeader, SearchBar, StatCard, StatusBadge, Tab } from '../../components/ui/AgroUI';
+import { Btn, Card, EmptyState, Modal, PageHeader, SearchBar, StatCard, StatusBadge, Tab, Cargando } from '../../components/ui/AgroUI';
 import { useFichaDetalle } from '../../hooks/instructor/useFichaDetalle';
 
 const PESTANAS = ['Aprendices', 'Actividades', 'Lotes'];
@@ -95,7 +95,7 @@ const FichaDetalle = () => {
                         </div>
 
                         {cargando ? (
-                            <p className="py-16 text-center text-sm text-muted-foreground">Cargando aprendices...</p>
+                            <Cargando texto="Cargando aprendices..." />
                         ) : aprendices.length === 0 ? (
                             <EmptyState
                                 icon={Users}
@@ -246,7 +246,7 @@ const FichaDetalle = () => {
 
                         <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6">
                             {cargandoCodigo ? (
-                                <p className="text-sm text-muted-foreground">Cargando...</p>
+                                <Cargando texto="Cargando..." />
                             ) : codigo ? (
                                 <p className="text-4xl font-bold font-mono text-primary tracking-widest">{codigo.codigo}</p>
                             ) : (

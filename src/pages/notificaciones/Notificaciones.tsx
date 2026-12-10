@@ -7,7 +7,7 @@ import {
 import { useNotificacionesContext } from '../../context/NotificacionesContext';
 import { tiempoRelativo } from '../../utils/tiempoRelativo';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Btn, EmptyState } from '../../components/ui/AgroUI';
+import { Btn, EmptyState, Cargando } from '../../components/ui/AgroUI';
 
 interface EstiloTipo {
     icono: LucideIcon;
@@ -192,7 +192,7 @@ export default function Notificaciones() {
                     ))}
                 </div>
 
-                {cargando && <p className="text-sm text-muted-foreground">Cargando...</p>}
+                {cargando && <Cargando texto="Cargando..." />}
                 {error && <p className="text-sm text-red-600">{error}</p>}
                 {!cargando && !error && visibles.length === 0 && (
                     <EmptyState

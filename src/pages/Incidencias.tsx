@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AlertTriangle, Bug, CloudRain, Leaf, Microscope, Plus, Sprout, type LucideIcon } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Badge, Btn, Card, Input, Modal, PageHeader, Select } from '../components/ui/AgroUI';
+import { Badge, Btn, Card, Input, Modal, PageHeader, Select, Cargando } from '../components/ui/AgroUI';
 import { useIncidencias } from '../hooks/useIncidencias';
 import { usePermisos } from '../hooks/permisos/usePermisos';
 import { useUnidadesProductivas } from '../hooks/useUnidadesProductivas';
@@ -119,7 +119,7 @@ const Incidencias = () => {
                     ))}
                 </div>
 
-                {cargando && <p className="text-sm text-muted-foreground">Cargando incidencias...</p>}
+                {cargando && <Cargando texto="Cargando incidencias..." />}
                 {error && (
                     <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium">{error}</div>
                 )}

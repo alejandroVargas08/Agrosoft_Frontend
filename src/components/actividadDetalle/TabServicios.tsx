@@ -3,7 +3,7 @@ import { Clock, Plus, Trash2, Truck } from 'lucide-react';
 import { useActividadServicios } from '../../hooks/Actividades/useActividadServicios';
 import { useQuery } from '@tanstack/react-query';
 import { proveedoresApi } from '../../api/inventario';
-import { Btn, Card, EmptyState, Input, Modal, Select } from '../ui/AgroUI';
+import { Btn, Card, EmptyState, Input, Modal, Select, Cargando } from '../ui/AgroUI';
 
 const pesos = (valor: number) =>
     '$ ' + new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }).format(valor || 0);
@@ -66,7 +66,7 @@ export function TabServicio({ actividadId }: { actividadId: number | undefined }
     const costoEstimado = (Number(form.horas) || 0) * (Number(form.precioHora) || 0);
 
     if (loading) {
-        return <p className="py-6 text-center text-sm text-muted-foreground">Cargando los servicios...</p>;
+        return <Cargando texto="Cargando los servicios..." />;
     }
 
     return (

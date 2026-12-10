@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Plus, Sprout, MapPin, Scale, Calendar } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import { iconoCultivo } from '../components/cultivos/iconoCultivo';
-import { Btn, Card, EmptyState, PageHeader, SearchBar, Select, StatusBadge } from '../components/ui/AgroUI';
+import { Btn, Card, EmptyState, PageHeader, SearchBar, Select, StatusBadge, Cargando } from '../components/ui/AgroUI';
 import { useUnidadesProductivas } from '../hooks/useUnidadesProductivas';
 import type { EstadoCultivo } from '../types/produccion';
 
@@ -50,12 +50,12 @@ const UnidadesProductivas = () => {
                     />
                 </div>
 
-                {cargando && <p className="text-sm text-muted-foreground">Cargando unidades...</p>}
+                {cargando && <Cargando texto="Cargando unidades..." />}
                 {error && (
                     <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium">{error}</div>
                 )}
 
-                {!cargando && !error && unidades.length === 0 ? (
+                {cargando ? null : !error && unidades.length === 0 ? (
                     <EmptyState
                         icon={Sprout}
                         title="Sin unidades"

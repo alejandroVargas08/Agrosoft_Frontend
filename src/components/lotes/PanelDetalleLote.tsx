@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Coins, Crop, Leaf, Scale, Sprout, TrendingDown, TrendingUp, Wallet, Warehouse, Wheat } from 'lucide-react';
-import { Card, EmptyState, StatCard, StatusBadge, Tab } from '../ui/AgroUI';
+import { Card, EmptyState, StatCard, StatusBadge, Tab, Cargando } from '../ui/AgroUI';
 import { useDetalleLote } from '../../hooks/useDetalleLote';
 import { useVistaPorRol } from '../../hooks/permisos/useVistaPorRol';
 import { mensajeError } from '../../api/errores/errores';
@@ -59,7 +59,7 @@ const PanelDetalleLote = ({ loteId, nombreLote, subLoteId, nombreSublote }: Prop
             <div className="p-3 sm:p-4">
                 <Tab tabs={pestanas} active={pestana} onChange={setElegida} />
 
-                {cargando && <p className="text-sm text-muted-foreground">Cargando información...</p>}
+                {cargando && <Cargando texto="Cargando información..." />}
                 {error && (
                     <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium">
                         {mensajeError(error, 'No se pudo cargar la información del lote')}

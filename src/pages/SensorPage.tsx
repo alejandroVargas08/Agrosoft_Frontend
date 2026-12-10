@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, Cpu, Edit2, Plus, Settings, Sun, Wifi, WifiOff } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, Modal, PageHeader, StatCard, StatusBadge, Tab } from '../components/ui/AgroUI';
+import { Btn, Card, EmptyState, Modal, PageHeader, StatCard, StatusBadge, Tab, Cargando } from '../components/ui/AgroUI';
 import ConfigIotModal from '../components/sensores/ConfigIotModal';
 import EditarRangosEstacion from '../components/sensores/EditarRangosEstacion';
 import EstacionCard from '../components/sensores/EstacionCard';
@@ -217,7 +217,7 @@ export default function SensorPage() {
                 </div>
 
                 {cargando ? (
-                    <p className="text-sm text-muted-foreground">Cargando sensores…</p>
+                    <Cargando texto="Cargando sensores…" />
                 ) : estaciones.length === 0 && !error ? (
                     <EmptyState
                         icon={Cpu}

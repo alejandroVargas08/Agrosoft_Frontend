@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Package, Plus, Trash2 } from 'lucide-react';
 import { insumosApi } from '../../api/inventario';
 import { useActividadInsumoReserva } from '../../hooks/Actividades/useActividadInsumoReserva';
-import { Btn, EmptyState } from '../ui/AgroUI';
+import { Btn, EmptyState, Cargando } from '../ui/AgroUI';
 import ModalProductos from './ModalProductos';
 
 export function TabReservas({ actividadId }: { actividadId: number | undefined }) {
@@ -61,7 +61,7 @@ export function TabReservas({ actividadId }: { actividadId: number | undefined }
             )}
 
             {loading ? (
-                <p className="py-6 text-center text-sm text-muted-foreground">Cargando reservas…</p>
+                <Cargando texto="Cargando reservas…" />
             ) : reservas.length === 0 ? (
                 <EmptyState
                     icon={Package}

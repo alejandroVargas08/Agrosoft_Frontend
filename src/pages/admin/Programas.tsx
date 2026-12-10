@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AlertTriangle, GraduationCap, Plus, UserCheck, Users, X, XCircle } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Badge, Btn, Card, EmptyState, Input, Modal, PageHeader, SearchBar, Select, StatusBadge } from '../../components/ui/AgroUI';
+import { Badge, Btn, Card, EmptyState, Input, Modal, PageHeader, SearchBar, Select, StatusBadge, Cargando } from '../../components/ui/AgroUI';
 import { useAprendicesDeFicha, useProgramas } from '../../hooks/admin/useProgramas';
 import type { ProgramaConResumen } from '../../api/programa_formacion/programasFormacion';
 
@@ -82,7 +82,7 @@ const Programas = () => {
                 )}
 
                 {cargando ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando programas...</p>
+                    <Cargando texto="Cargando programas..." />
                 ) : programas.length === 0 ? (
                     <EmptyState
                         icon={GraduationCap}
@@ -174,7 +174,7 @@ const Programas = () => {
                     title={verAprendices ? 'Aprendices — Ficha ' + verAprendices.ficha : ''}
                 >
                     {cargandoAprendices ? (
-                        <p className="py-6 text-center text-sm text-muted-foreground">Cargando...</p>
+                        <Cargando texto="Cargando..." />
                     ) : aprendices.length === 0 ? (
                         <p className="py-6 text-center text-sm text-muted-foreground">
                             Esta ficha todavía no tiene aprendices registrados.

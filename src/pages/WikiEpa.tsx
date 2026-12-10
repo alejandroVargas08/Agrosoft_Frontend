@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AlertCircle, AlertTriangle, BookOpen, Bug, CheckCircle, ImageOff, Microscope, Sprout } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Badge, Btn, Card, EmptyState, PageHeader, SearchBar } from '../components/ui/AgroUI';
+import { Badge, Btn, Card, EmptyState, PageHeader, SearchBar, Cargando } from '../components/ui/AgroUI';
 import { FILTROS, useWikiEpa } from '../hooks/useWikiEpa';
 import type { Epa, TipoEpa } from '../types/wikiEpa';
 import { BASE_URL } from '../api/client';
@@ -253,7 +253,7 @@ const WikiEpa = () => {
                     </div>
                 </div>
 
-                {cargando && <p className="text-sm text-muted-foreground">Cargando la wiki...</p>}
+                {cargando && <Cargando texto="Cargando la wiki..." />}
 
                 {!cargando && !error && entradas.length === 0 ? (
                     <EmptyState

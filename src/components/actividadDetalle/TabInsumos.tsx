@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Beaker, Plus, Trash2 } from 'lucide-react';
 import { insumosApi } from '../../api/inventario';
 import { useActividadInsumos } from '../../hooks/Actividades/useActividadInsumos';
-import { Btn, Card, EmptyState, Input, Modal, Select } from '../ui/AgroUI';
+import { Btn, Card, EmptyState, Input, Modal, Select, Cargando } from '../ui/AgroUI';
 
 const FORM_VACIO = { insumoId: '', cantidadUsada: '', unidad: '', costoUnitario: '' };
 
@@ -82,7 +82,7 @@ export function TabInsumos({ actividadId, editable = true }: { actividadId: numb
             )}
 
             {loading ? (
-                <p className="py-10 text-center text-sm text-muted-foreground">Cargando insumos…</p>
+                <Cargando texto="Cargando insumos…" />
             ) : insumos.length === 0 ? (
                 <EmptyState
                     icon={Beaker}

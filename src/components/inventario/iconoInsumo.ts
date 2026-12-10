@@ -19,7 +19,8 @@ const ICONO_INSUMO: { claves: string[]; icono: Icono; color: string }[] = [
 ];
 
 export const iconoInsumo = (nombre: string, categoria: string, esHerramienta: boolean): { icono: Icono; color: string } => {
-    const texto = `${nombre} ${categoria}`.toLowerCase();
+    // Sin tildes: "orgánico" y "organico" encuentran el mismo icono
+    const texto = `${nombre} ${categoria}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const hallado = ICONO_INSUMO.find((i) => i.claves.some((c) => texto.includes(c)));
     if (hallado) return hallado;
     return esHerramienta

@@ -11,7 +11,7 @@ import { useMisNovedades } from '../hooks/novedades/useMisNovedades';
 import { useMisFichas } from '../hooks/instructor/useMisFichas';
 import { usePerfil } from '../hooks/usePerfil';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Badge, Btn, Card, PageHeader, StatusBadge } from '../components/ui/AgroUI';
+import { Badge, Btn, Card, PageHeader, StatusBadge, Cargando } from '../components/ui/AgroUI';
 
 const fecha = (valor?: string) => {
     if (!valor) return 'No registrada';
@@ -170,7 +170,7 @@ export default function Perfil() {
     const { perfil, cargando, error } = usePerfil();
 
     const contenido = () => {
-        if (cargando) return <p className="text-sm text-muted-foreground">Cargando tu perfil...</p>;
+        if (cargando) return <Cargando texto="Cargando tu perfil..." />;
 
         if (error) {
             return (

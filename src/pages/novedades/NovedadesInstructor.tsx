@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AlertCircle, MessageCircle, Package, Sprout, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Badge, Btn, Card, EmptyState, Modal, PageHeader, Tab, Textarea } from '../../components/ui/AgroUI';
+import { Badge, Btn, Card, EmptyState, Modal, PageHeader, Tab, Textarea, Cargando } from '../../components/ui/AgroUI';
 import { useNovedadesInstructor } from '../../hooks/novedades/useNovedadesInstructor';
 import type { PestanaNovedad } from '../../hooks/novedades/useNovedadesInstructor';
 import type { Novedad, TipoNovedad, UrgenciaNovedad } from '../../types/novedades';
@@ -90,7 +90,7 @@ const NovedadesInstructor = () => {
                 />
 
                 {cargando ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando novedades...</p>
+                    <Cargando texto="Cargando novedades..." />
                 ) : novedades.length === 0 ? (
                     <EmptyState
                         icon={AlertCircle}

@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Clock, Plus, Trash2, Wrench } from 'lucide-react';
 import { insumosApi } from '../../api/inventario';
 import { useActividadHerramientas } from '../../hooks/Actividades/useActividadHerramientas';
-import { Btn, Card, EmptyState, Input, Modal, Select } from '../ui/AgroUI';
+import { Btn, Card, EmptyState, Input, Modal, Select, Cargando } from '../ui/AgroUI';
 
 const FORM_VACIO = { insumoId: '', activoFijoId: '', horasEstimadas: '' };
 
@@ -94,7 +94,7 @@ export function TabHerramientas({ actividadId, editable = true }: { actividadId:
             )}
 
             {loading ? (
-                <p className="py-10 text-center text-sm text-muted-foreground">Cargando herramientas…</p>
+                <Cargando texto="Cargando herramientas…" />
             ) : herramientas.length === 0 ? (
                 <EmptyState
                     icon={Wrench}

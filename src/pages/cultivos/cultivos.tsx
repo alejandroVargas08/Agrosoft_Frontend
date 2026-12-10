@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Calendar, Crop, Leaf, MapPin, Plus, Scale, X } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Btn, EmptyState, Input, Modal, PageHeader, Select, StatusBadge } from '../../components/ui/AgroUI';
+import { Btn, EmptyState, Input, Modal, PageHeader, Select, StatusBadge, Cargando } from '../../components/ui/AgroUI';
 import { useCultivosConCosechas } from '../../hooks/cultivos/useCultivosConCosechas';
 import { useCultivoForm } from '../../hooks/cultivos/useCultivosForm';
 import PanelCultivo from '../../components/cultivos/PanelCultivo';
@@ -108,7 +108,7 @@ const Cultivos = () => {
                 </div>
 
                 {error && <p className="text-red-600 mb-4 text-sm">{error}</p>}
-                {cargando && <p className="text-muted-foreground text-sm mb-4">Cargando cultivos...</p>}
+                {cargando && <Cargando texto="Cargando cultivos..." />}
 
                 {pestana === 'Cultivo' && (
                     <div>

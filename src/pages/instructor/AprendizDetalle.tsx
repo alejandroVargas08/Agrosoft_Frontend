@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { AlertCircle, AlertTriangle, CheckCircle, Clock, FileText, GraduationCap, Phone, RotateCcw, Users } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, PageHeader, StatCard, StatusBadge } from '../../components/ui/AgroUI';
+import { Btn, Card, EmptyState, PageHeader, StatCard, StatusBadge, Cargando } from '../../components/ui/AgroUI';
 import { useAprendizDetalle } from '../../hooks/instructor/useAprendizDetalle';
 import type { Asignacion } from '../../types/instructor';
 
@@ -79,7 +79,7 @@ const AprendizDetalle = () => {
                 )}
 
                 {cargando || !aprendiz ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando...</p>
+                    <Cargando texto="Cargando..." />
                 ) : (
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                         <Card className="lg:col-span-1">

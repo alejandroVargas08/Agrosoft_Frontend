@@ -6,7 +6,7 @@ import { urlArchivo } from '../utils/urlArchivo';
 import { usePerfil } from '../hooks/usePerfil';
 import { InicioUsuario } from '../hooks/useAuth';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Btn, Card, Input, PageHeader } from '../components/ui/AgroUI';
+import { Btn, Card, Input, PageHeader, Cargando } from '../components/ui/AgroUI';
 import { mensajeError } from '../api/errores/errores';
 
 function inicial(nombre?: string) {
@@ -111,7 +111,7 @@ export default function EditarPerfil() {
                 <PageHeader title="Editar Perfil" onBack={volver} />
 
                 {cargando ? (
-                    <p className="text-sm text-muted-foreground">Cargando tu perfil...</p>
+                    <Cargando texto="Cargando tu perfil..." />
                 ) : (
                     <Card>
                         <div className="text-center mb-6">

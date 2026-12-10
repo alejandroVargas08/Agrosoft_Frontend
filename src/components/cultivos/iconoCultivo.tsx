@@ -26,7 +26,7 @@ const CULTIVOS: { claves: string[]; icono: Icono; tono: string; hex: string }[] 
 ];
 
 export const iconoCultivo = (nombre: string): { icono: Icono; tono: string; hex: string } => {
-    const n = nombre.toLowerCase();
+    const n = nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     return CULTIVOS.find((c) => c.claves.some((k) => n.includes(k)))
         ?? { icono: Leaf, tono: 'bg-icon-bg text-primary', hex: '#2d7a3e' };
 };

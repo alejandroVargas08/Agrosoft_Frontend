@@ -498,3 +498,11 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--muted-f
     .entrada-pagina { animation: none; }
     .hover\:shadow-md:hover { transform: none; }
 }
+
+/* Campos que Chrome autocompleta: sin el fondo azulado, del tono del tema */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--card) inset !important;
+    -webkit-text-fill-color: var(--foreground) !important;
+    caret-color: var(--foreground);
+    transition: background-color 9999s ease-out 0s;
+}

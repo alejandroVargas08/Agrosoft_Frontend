@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, RotateCcw, Users } from 'lucide-react';
 import { asignacionesApi, revisionApi } from '../../api/instructor';
 import { mensajeError } from '../../api/errores/errores';
-import { Btn, Card, EmptyState, Modal, StatusBadge, Textarea } from '../ui/AgroUI';
+import { Btn, Card, EmptyState, Modal, StatusBadge, Textarea, Cargando } from '../ui/AgroUI';
 
 /** "2026-10-30" es solo fecha: new Date() la lee en UTC y en Colombia sale un día antes. */
 const aFecha = (valor: string) => {
@@ -47,7 +47,7 @@ export function TabAprendices({ actividadId }: { actividadId: number | undefined
     const procesando = aprobarMutation.isPending || devolverMutation.isPending;
 
     if (asignacionesQuery.isLoading) {
-        return <p className="py-6 text-center text-sm text-muted-foreground">Cargando los aprendices...</p>;
+        return <Cargando texto="Cargando los aprendices..." />;
     }
 
     if (asignaciones.length === 0) {

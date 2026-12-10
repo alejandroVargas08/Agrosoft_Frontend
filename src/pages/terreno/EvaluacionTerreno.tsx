@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { AlertTriangle, Ban, CloudRain, Home, Layers, Leaf, Loader2, Mountain, Sprout, TrendingUp } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Badge, Card, PageHeader } from '../../components/ui/AgroUI';
+import { Badge, Card, PageHeader, Cargando } from '../../components/ui/AgroUI';
 import { MapaSatelital } from '../../components/mapa/MapaSatelital';
 import { AjustarVista, Circulo, Lineas, Poligono } from '../../components/mapa/FigurasMapa';
 import { disenoTerrenoApi } from '../../api/disenoTerreno/disenoTerreno';
@@ -339,7 +339,7 @@ const EvaluacionTerreno = () => {
                     onBack={() => navigate('/territorio')}
                 />
 
-                {isLoading && <p className="text-sm text-muted-foreground">Cargando evaluación...</p>}
+                {isLoading && <Cargando texto="Cargando evaluación..." />}
                 {error && (
                     <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700">
                         {mensajeError(error, 'No se pudo cargar la evaluación')}

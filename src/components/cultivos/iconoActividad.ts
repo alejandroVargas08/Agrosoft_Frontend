@@ -16,7 +16,7 @@ const ACTIVIDADES: { claves: string[]; icono: LucideIcon; tono: string }[] = [
 ];
 
 export const iconoActividad = (tipo: string): { icono: LucideIcon; tono: string } => {
-    const t = (tipo ?? '').toLowerCase();
+    const t = (tipo ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     return ACTIVIDADES.find((a) => a.claves.some((k) => t.includes(k)))
         ?? { icono: ClipboardList, tono: 'bg-icon-bg text-primary' };
 };

@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { FlaskConical, Plus } from 'lucide-react';
 import { insumosApi } from '../../api/inventario';
 import { useActividadInsumoUso } from '../../hooks/Actividades/useActividadInsumoUso';
-import { Btn, Card, EmptyState, Input, Modal, Select } from '../ui/AgroUI';
+import { Btn, Card, EmptyState, Input, Modal, Select, Cargando } from '../ui/AgroUI';
 
 const FORM_VACIO = { insumoId: '', cantidadUso: '', costoUnitarioUso: '' };
 
@@ -88,7 +88,7 @@ export function TabUsos({ actividadId, editable = true }: { actividadId: number 
             )}
 
             {loading ? (
-                <p className="py-10 text-center text-sm text-muted-foreground">Cargando usos…</p>
+                <Cargando texto="Cargando usos…" />
             ) : usos.length === 0 ? (
                 <EmptyState
                     icon={FlaskConical}

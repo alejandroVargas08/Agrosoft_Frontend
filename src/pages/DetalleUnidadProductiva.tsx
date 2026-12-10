@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Edit2, AlertTriangle, Crop, User, Clock } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, Input, Modal, PageHeader, Select, StatusBadge, Tab, Textarea } from '../components/ui/AgroUI';
+import { Btn, Card, EmptyState, Input, Modal, PageHeader, Select, StatusBadge, Tab, Textarea, Cargando } from '../components/ui/AgroUI';
 import { useUnidadProductiva } from '../hooks/useUnidadProductiva';
 import { useIncidencias } from '../hooks/useIncidencias';
 import type { HistorialCultivo } from '../types/produccion';
@@ -64,7 +64,7 @@ const DetalleUnidadProductiva = () => {
         return (
             <DashboardLayout>
                 <div className="max-w-7xl mx-auto p-4 sm:p-6">
-                    <p className="text-sm text-muted-foreground">Cargando unidad...</p>
+                    <Cargando texto="Cargando unidad..." />
                 </div>
             </DashboardLayout>
         );

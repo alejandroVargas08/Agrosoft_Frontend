@@ -5,7 +5,7 @@ import {
 import type { ComponentType } from 'react';
 import { iconoInsumo } from '../components/inventario/iconoInsumo';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { EmptyState, PageHeader } from '../components/ui/AgroUI';
+import { EmptyState, PageHeader, Cargando } from '../components/ui/AgroUI';
 import { useAlertas } from '../hooks/useAlertas';
 import type { Alerta, SeveridadAlerta } from '../types/alertas';
 
@@ -68,7 +68,7 @@ const Alertas = () => {
                     <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700">{error}</div>
                 )}
 
-                {cargando && <p className="text-sm text-muted-foreground">Cargando alertas...</p>}
+                {cargando && <Cargando texto="Cargando alertas..." />}
 
                 {!cargando && !error && alertas.length === 0 ? (
                     <EmptyState

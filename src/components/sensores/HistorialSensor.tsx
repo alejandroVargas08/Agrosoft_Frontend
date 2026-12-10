@@ -8,6 +8,7 @@ import { sensorLecturasApi } from '../../api/sensores';
 import { useQuery } from '@tanstack/react-query';
 import type { Sensor } from '../../types/sensor';
 import { COLOR_GRAFICA, fmtLux, fmtNumero, nivelLuz } from './medidas';
+import { Cargando } from '../ui/AgroUI';
 
 type Rango = '6h' | '24h' | '7d';
 
@@ -119,7 +120,7 @@ export default function HistorialSensor({ sensor, titulo }: Props) {
             )}
 
             {isLoading ? (
-                <p className="py-10 text-center text-sm text-muted-foreground">Cargando lecturas…</p>
+                <Cargando texto="Cargando lecturas…" />
             ) : isError ? (
                 <p className="py-10 text-center text-sm text-red-600">No se pudieron cargar las lecturas.</p>
             ) : puntos.length === 0 ? (

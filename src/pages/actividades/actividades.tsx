@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ClipboardList, Plus, UserCheck, PackagePlus } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { BarraProgreso, Btn, EmptyState, Input, Modal, PageHeader, Select, Textarea } from '../../components/ui/AgroUI';
+import { BarraProgreso, Btn, EmptyState, Input, Modal, PageHeader, Select, Textarea, Cargando } from '../../components/ui/AgroUI';
 import ModalProductos from '../../components/actividadDetalle/ModalProductos';
 import { useActividadInsumoReserva } from '../../hooks/Actividades/useActividadInsumoReserva';
 import { actividadInsumoReservaApi } from '../../api/actividades/actividadInsumoReserva';
@@ -240,7 +240,7 @@ const Actividades = () => {
                 )}
 
                 {loading ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando actividades…</p>
+                    <Cargando texto="Cargando actividades…" />
                 ) : actividades.length === 0 ? (
                     <EmptyState
                         icon={ClipboardList}

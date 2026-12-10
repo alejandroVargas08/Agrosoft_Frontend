@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Bug, Microscope, Plus, SprayCan, Target, type LucideIcon } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Btn, Card, Input, Modal, PageHeader, Select, StatusBadge } from '../components/ui/AgroUI';
+import { Btn, Card, Input, Modal, PageHeader, Select, StatusBadge, Cargando } from '../components/ui/AgroUI';
 import { useTratamientos } from '../hooks/useTratamientos';
 import { usePermisos } from '../hooks/permisos/usePermisos';
 import type { EstadoTratamiento } from '../types/tratamientos';
@@ -54,7 +54,7 @@ const Tratamientos = () => {
                     action={puede('incidencias.gestionar') ? <Btn onClick={() => setShowNew(true)}><Plus size={16} />Nuevo</Btn> : undefined}
                 />
 
-                {cargando && <p className="text-sm text-muted-foreground">Cargando tratamientos...</p>}
+                {cargando && <Cargando texto="Cargando tratamientos..." />}
                 {error && (
                     <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium">{error}</div>
                 )}

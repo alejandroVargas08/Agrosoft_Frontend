@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ClipboardList, Coins, History as IconoHistorial, User } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Badge, Card, EmptyState, PageHeader, SearchBar } from '../../components/ui/AgroUI';
+import { Badge, Card, EmptyState, PageHeader, SearchBar, Cargando } from '../../components/ui/AgroUI';
 import { useHistorialGeneral, type EventoHistorial, type FuenteHistorial } from '../../hooks/Historial/useHistorialGeneral';
 
 const TABS = ['Todo', 'Actividades', 'Precios'];
@@ -108,7 +108,7 @@ const Historial = () => {
                 </div>
 
                 {cargando ? (
-                    <p className="py-10 text-center text-sm text-muted-foreground">Cargando historial…</p>
+                    <Cargando texto="Cargando historial…" />
                 ) : visibles.length === 0 ? (
                     <EmptyState
                         icon={IconoHistorial}

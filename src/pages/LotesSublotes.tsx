@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Map as MapIcon, Pencil, Plus, Sprout } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, PageHeader, StatusBadge, Tab } from '../components/ui/AgroUI';
+import { Btn, Card, EmptyState, PageHeader, StatusBadge, Tab, Cargando } from '../components/ui/AgroUI';
 import { useTerritorio } from '../hooks/useTerritorio';
 import type { Lote, SubLote } from '../types/territorio';
 import { MapaSatelital } from '../components/mapa/MapaSatelital';
@@ -77,7 +77,7 @@ const LotesSublotes = () => {
             <div className="max-w-7xl mx-auto p-4 sm:p-6">
                 <PageHeader title="Lotes y Sublotes" subtitle="Georreferenciación de la finca" action={accionNuevo} />
 
-                {loading && <p className="text-sm text-muted-foreground">Cargando lotes...</p>}
+                {loading && <Cargando texto="Cargando lotes..." />}
                 {error && (
                     <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium">{error}</div>
                 )}

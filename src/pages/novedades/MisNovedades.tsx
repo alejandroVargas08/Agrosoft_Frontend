@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { AlertCircle, MessageCircle, Package, Plus, Sprout, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, Modal, PageHeader, Select, StatusBadge, Textarea } from '../../components/ui/AgroUI';
+import { Btn, Card, EmptyState, Modal, PageHeader, Select, StatusBadge, Textarea, Cargando } from '../../components/ui/AgroUI';
 import { useMisNovedades } from '../../hooks/novedades/useMisNovedades';
 import type { TipoNovedad, UrgenciaNovedad } from '../../types/novedades';
 
@@ -116,7 +116,7 @@ const MisNovedades = () => {
                 )}
 
                 {cargando ? (
-                    <p className="text-sm text-muted-foreground">Cargando tus novedades...</p>
+                    <Cargando texto="Cargando tus novedades..." />
                 ) : novedades.length === 0 ? (
                     <EmptyState
                         icon={AlertCircle}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { HardDrive, Info, RadioTower, Server, ShieldCheck } from 'lucide-react';
-import { Btn, Card, Input, PageHeader, Select, Tab } from '../../components/ui/AgroUI';
+import { Btn, Card, Input, PageHeader, Select, Tab, Cargando } from '../../components/ui/AgroUI';
 import { Aviso, PaginaAdmin } from '../../components/admin/ComponentesAdmin';
 import { iotConfigApi, lotesAdminApi } from '../../api/admin/admin';
 import { sublotesApi } from '../../api/territorio';
@@ -200,7 +200,7 @@ const PestanaIot = () => {
                     <Input label="Prefijo de temas" value={prefijo} onChange={setPrefijo} placeholder="agrosoft" />
                     <div className="p-3 bg-muted rounded-xl text-xs space-y-1">
                         <p className="font-semibold text-foreground mb-1.5">Estaciones registradas:</p>
-                        {configs.isLoading && <p className="text-muted-foreground">Cargando...</p>}
+                        {configs.isLoading && <Cargando texto="Cargando..." />}
                         {!configs.isLoading && (configs.data ?? []).length === 0 && <p className="text-muted-foreground">Aún no hay estaciones</p>}
                         {(configs.data ?? []).map((c) => (
                             <div key={c.id} className="flex items-center gap-2 flex-wrap bg-white border border-border rounded-lg px-2.5 py-2">

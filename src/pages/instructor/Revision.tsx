@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Calendar, Check, CheckCircle, ChevronDown, Image as Imagen, Upload, X } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Badge, Btn, Card, EmptyState, Modal, PageHeader, Textarea } from '../../components/ui/AgroUI';
+import { Badge, Btn, Card, EmptyState, Modal, PageHeader, Textarea, Cargando } from '../../components/ui/AgroUI';
 import { VisorEvidencias } from '../../components/instructor/GaleriaEvidencias';
 import { useRevision } from '../../hooks/instructor/useRevision';
 import type { EntregaPorRevisar } from '../../hooks/instructor/useRevision';
@@ -107,7 +107,7 @@ const Revision = () => {
                 )}
 
                 {cargando ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando entregas...</p>
+                    <Cargando texto="Cargando entregas..." />
                 ) : entregas.length === 0 ? (
                     <EmptyState
                         icon={CheckCircle}

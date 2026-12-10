@@ -4,9 +4,7 @@ import {
     ArrowUp, ArrowDown, Minus, Truck,
 } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import {
-    Badge, Btn, Card, EmptyState, Input, Modal, PageHeader, SearchBar, Select, Tab,
-} from '../components/ui/AgroUI';
+import { Badge, Btn, Card, EmptyState, Input, Modal, PageHeader, SearchBar, Select, Tab, Cargando } from '../components/ui/AgroUI';
 import { useInventario } from '../hooks/useInventario';
 import { usePermisos } from '../hooks/permisos/usePermisos';
 import FormularioInsumo from '../components/inventario/FormularioInsumo';
@@ -71,7 +69,7 @@ const Inventario = () => {
                     </div>
                 )}
 
-                {loading && <p className="text-sm text-muted-foreground mb-4">Cargando inventario...</p>}
+                {loading && <Cargando texto="Cargando inventario..." />}
                 {error && (
                     <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium">{error}</div>
                 )}

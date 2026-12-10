@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Clock, Edit2, GraduationCap, Key, MoreVertical, Plus, Shield, ToggleLeft, Trash2, Users, X } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Badge, Btn, Card, EmptyState, Input, Modal, PageHeader, SearchBar, Select, StatusBadge, Textarea } from '../../components/ui/AgroUI';
+import { Badge, Btn, Card, EmptyState, Input, Modal, PageHeader, SearchBar, Select, StatusBadge, Textarea, Cargando } from '../../components/ui/AgroUI';
 import { useFichasACargo, useUsuarios } from '../../hooks/admin/useUsuarios';
 import type { Usuario } from '../../api/usuarios/usuarios';
 import type { ProgramaFormacion } from '../../api/programa_formacion/programasFormacion';
@@ -70,7 +70,7 @@ const FichasACargo = ({ usuario, programas, cambiarFicha, procesando }: {
 }) => {
     const { fichas, cargando } = useFichasACargo(usuario.id);
 
-    if (cargando) return <p className="py-6 text-center text-sm text-muted-foreground">Cargando...</p>;
+    if (cargando) return <Cargando texto="Cargando..." />;
 
     const activos = programas.filter((p) => p.estado === 'activo');
 
@@ -258,7 +258,7 @@ const Usuarios = () => {
                 </div>
 
                 {cargando ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando usuarios...</p>
+                    <Cargando texto="Cargando usuarios..." />
                 ) : usuarios.length === 0 ? (
                     <EmptyState
                         icon={Users}

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Package, Search, X } from 'lucide-react';
 import { categoriasApi, insumosApi } from '../../api/inventario';
-import { Btn } from '../ui/AgroUI';
+import { Btn, Cargando } from '../ui/AgroUI';
 import type { Insumo } from '../../types/inventario';
 import { iconoInsumo } from '../inventario/iconoInsumo';
 
@@ -113,7 +113,7 @@ export default function ModalProductos({ abierto, onCerrar, yaReservados, onConf
 
                 <div className="flex-1 space-y-2 overflow-y-auto p-4">
                     {insumosQuery.isLoading ? (
-                        <p className="py-12 text-center text-sm text-muted-foreground">Cargando insumos…</p>
+                        <Cargando texto="Cargando insumos…" />
                     ) : insumosQuery.isError ? (
                         <p className="py-12 text-center text-sm text-red-600">No se pudo cargar el inventario.</p>
                     ) : visibles.length === 0 ? (

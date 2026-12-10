@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Calendar, Check, CheckCircle2, ChevronDown, ClipboardList, Image as Imagen, Info, Leaf, Play, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, Input, Modal, PageHeader, StatusBadge, Tab, Textarea } from '../../components/ui/AgroUI';
+import { Btn, Card, EmptyState, Input, Modal, PageHeader, StatusBadge, Tab, Textarea, Cargando } from '../../components/ui/AgroUI';
 import { VisorEvidencias } from '../../components/instructor/GaleriaEvidencias';
 import { ActividadEvidenciaApi } from '../../api/actividades/actividadEvidencias';
 import { mensajeError } from '../../api/errores/errores';
@@ -87,7 +87,7 @@ const FotosDeLaTarea = ({ tarea, puedeSubir }: { tarea: TareaPropia; puedeSubir:
             </div>
 
             {evidencias.isLoading ? (
-                <p className="text-sm text-muted-foreground">Cargando fotos...</p>
+                <Cargando texto="Cargando fotos..." />
             ) : fotos.length === 0 ? (
                 <p className="text-sm text-muted-foreground">
                     {puedeSubir
@@ -195,7 +195,7 @@ const MisTareas = () => {
                 />
 
                 {cargando ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando tus tareas...</p>
+                    <Cargando texto="Cargando tus tareas..." />
                 ) : tareas.length === 0 ? (
                     <EmptyState
                         icon={ClipboardList}

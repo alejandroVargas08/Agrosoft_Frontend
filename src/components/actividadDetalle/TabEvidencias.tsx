@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Camera, ImagePlus, Trash2, Upload } from 'lucide-react';
 import { useActividadEvidencias } from '../../hooks/Actividades/useActividadEvidencias';
-import { Btn, EmptyState, Input, Modal } from '../ui/AgroUI';
+import { Btn, EmptyState, Input, Modal, Cargando } from '../ui/AgroUI';
 import type { ActividadEvidencia } from '../../types/actividadDetalle';
 
 /** editable: si se muestran los botones de agregar, editar y quitar (depende del permiso). */
@@ -65,7 +65,7 @@ export function TabEvidencias({ actividadId, editable = true }: { actividadId: n
             )}
 
             {loading ? (
-                <p className="py-10 text-center text-sm text-muted-foreground">Cargando evidencias…</p>
+                <Cargando texto="Cargando evidencias…" />
             ) : evidencias.length === 0 ? (
                 <EmptyState
                     icon={Camera}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { UserCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Badge, Btn, Card, EmptyState, Modal, PageHeader, Textarea } from '../components/ui/AgroUI';
+import { Badge, Btn, Card, EmptyState, Modal, PageHeader, Textarea, Cargando } from '../components/ui/AgroUI';
 import { useSolicitudes } from '../hooks/useSolicitudes';
 import type { SolicitudAcceso } from '../api/usuarios/solicitudes';
 
@@ -84,7 +84,7 @@ const SolicitudesAcceso = () => {
                 )}
 
                 {cargando ? (
-                    <p className="py-16 text-center text-sm text-muted-foreground">Cargando solicitudes...</p>
+                    <Cargando texto="Cargando solicitudes..." />
                 ) : solicitudes.length === 0 ? (
                     <EmptyState
                         icon={UserCheck}
