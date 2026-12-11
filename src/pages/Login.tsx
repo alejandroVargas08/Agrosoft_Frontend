@@ -99,7 +99,7 @@ function Login() {
 
     return (
         <div className="flex min-h-screen w-full flex-col lg:flex-row">
-            <aside className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-green-800 via-green-700 to-green-900 px-6 py-8 lg:sticky lg:top-0 lg:h-screen lg:w-1/2 lg:px-12 lg:py-16">
+            <aside className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#1a4d2e] via-[#2d7a3e] to-[#3a9c50] px-6 py-8 lg:sticky lg:top-0 lg:h-screen lg:w-1/2 lg:px-12 lg:py-16">
                 <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-white/5" />
                 <div className="pointer-events-none absolute -bottom-28 -right-16 h-96 w-96 rounded-full bg-white/5" />
 
