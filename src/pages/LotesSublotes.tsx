@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Map as MapIcon, Pencil, Plus, Sprout } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import { Btn, Card, EmptyState, PageHeader, StatusBadge, Tab, Cargando } from '../components/ui/AgroUI';
+import { Btn, Card, EmptyState, PageHeader, Select, StatusBadge, Tab, Cargando } from '../components/ui/AgroUI';
 import { useTerritorio } from '../hooks/useTerritorio';
 import type { Lote, SubLote } from '../types/territorio';
 import { MapaSatelital } from '../components/mapa/MapaSatelital';
@@ -92,13 +92,12 @@ const LotesSublotes = () => {
                             <div className="space-y-4">
                                 <div className="flex items-center gap-3">
                                     <MapIcon size={16} className="text-primary shrink-0" />
-                                    <select
+                                    <Select
                                         value={loteSeleccionadoId || String(lotes[0]?.id ?? '')}
-                                        onChange={(e) => { setLoteSeleccionadoId(e.target.value); setSubloteResaltado(null); }}
-                                        className="flex-1 sm:flex-none sm:w-64 px-3 py-2 rounded-lg border border-border bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
-                                    >
-                                        {lotes.map((l) => <option key={l.id} value={l.id}>{l.nombre}</option>)}
-                                    </select>
+                                        onChange={(v) => { setLoteSeleccionadoId(v); setSubloteResaltado(null); }}
+                                        options={lotes.map((l) => ({ value: String(l.id), label: l.nombre }))}
+                                        className="flex-1 sm:flex-none sm:w-64"
+                                    />
                                     {loteActivo && <StatusBadge status={loteActivo.estado} />}
                                 </div>
 

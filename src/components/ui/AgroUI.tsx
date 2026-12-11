@@ -445,7 +445,7 @@ export const Select = ({ label, value, onChange, options, className = '' }: Sele
                         position: 'fixed', left: posicion.left, width: posicion.width,
                         top: posicion.top, maxHeight: posicion.alto,
                     }}
-                    className="z-[60] overflow-y-auto rounded-xl border border-border bg-white p-1 shadow-lg"
+                    className="z-[1100] overflow-y-auto rounded-xl border border-border bg-white p-1 shadow-lg"
                 >
                     {opciones.map((o, i) => {
                         const activa = o.value === value;

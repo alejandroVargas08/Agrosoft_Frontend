@@ -515,3 +515,9 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
     caret-color: var(--foreground);
     transition: background-color 9999s ease-out 0s;
 }
+
+/* Listas nativas que queden (registro): opciones oscuras en modo nocturno */
+.dark select option {
+    background-color: #1b251d;
+    color: #e3ece4;
+}
