@@ -58,7 +58,7 @@ const AuthBrandPanel = () => (
         <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-white/5" />
         <div className="absolute top-1/2 -right-8 w-32 h-32 rounded-full bg-white/5" />
 
-        <LogoAgroSoft className="w-28 h-28 rounded-3xl shadow-2xl mb-6" />
+        <LogoAgroSoft className="w-28 h-28 shadow-2xl ring-1 ring-white/30 mb-6" />
         <h1 className="text-4xl font-bold text-white mb-2 tracking-tight" style={{ fontFamily: 'Poppins,sans-serif' }}>AgroSoft</h1>
         <p className="text-white/70 text-base text-center mb-12 max-w-xs leading-relaxed">Sistema de Gestión Agrícola para el Sector Agropecuario</p>
 
