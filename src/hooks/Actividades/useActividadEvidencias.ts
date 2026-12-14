@@ -41,18 +41,21 @@ export function useActividadEvidencias(actividadId: number | undefined) {
     const invalidar = () =>
         queryClient.invalidateQueries({ queryKey: ['actividad-evidencias', actividadId] });
 
+    // Con foto va por multipart (el backend la guarda en uploads); sin foto, solo la nota
     const registrarMutation = useMutation({
-        mutationFn: (payload: CrearActividadEvidenciaPayload) =>
-            ActividadEvidenciaApi.registrar(actividadId!, {
-                ...payload,
-                asignacionId: payload.asignacionId ?? miEntregaId,
-            }),
+        mutationFn: ({ foto, ...payload }: CrearActividadEvidenciaPayload & { foto?: File }) =>
+            foto
+                ? ActividadEvidenciaApi.subirFoto(actividadId!, foto, payload.asignacionId ?? miEntregaId, payload.descripcion)
+                : ActividadEvidenciaApi.registrar(actividadId!, {
+                    ...payload,
+                    asignacionId: payload.asignacionId ?? miEntregaId,
+                }),
     onSuccess: invalidar,
     });
 
     const agregarImagenMutation = useMutation({
-        mutationFn: ({id, url} : {id: number; url: string}) =>
-            ActividadEvidenciaApi.agregarImagen(actividadId!, id, url),
+        mutationFn: ({id, foto} : {id: number; foto: File}) =>
+            ActividadEvidenciaApi.agregarFoto(actividadId!, id, foto),
     onSuccess: invalidar,
     });
 
@@ -71,8 +74,9 @@ export function useActividadEvidencias(actividadId: number | undefined) {
         registrar: registrarMutation.mutate,
         registrando: registrarMutation.isPending,
         errorRegistrar: registrarMutation.error ? mensajeError(registrarMutation.error) : null,
-        agregarImagen: (id: number, url: string) => agregarImagenMutation.mutate({ id, url}),
+        agregarImagen: (id: number, foto: File) => agregarImagenMutation.mutate({ id, foto }),
         agregandoImagen: agregarImagenMutation.isPending,
+        errorAgregarImagen: agregarImagenMutation.error ? mensajeError(agregarImagenMutation.error) : null,
         eliminar: eliminarMutation.mutate,
         eliminando: eliminarMutation.isPending,
     };
